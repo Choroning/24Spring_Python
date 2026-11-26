@@ -60,13 +60,13 @@
 
 ```plaintext
 24Spring_Python
-├── Lecture-Notes               강의 노트, 보충 단원, 연습 문제, 풀이
-├── Coursework                  단원별 파이썬 실습 코드와 해설, 자율 발표 프로그램
-├── images                      강의 노트의 그림
-├── Course-Information.ko.md    수업 운영 정보
+├── Lecture-Notes               Lecture notes, supplementary units, exercises, and solutions
+├── Coursework                  Python lab code by unit with explanations, and the voluntary presentation program
+├── images                      Figures in the lecture notes
+├── Course-Information.ko.md    Course operations
 ├── Course-Information.md
-├── LICENSE                     문서 라이선스 (CC BY-NC-SA 4.0)
-├── LICENSE-CODE                코드 라이선스 (PolyForm Noncommercial 1.0.0)
+├── LICENSE                     Documentation license (CC BY-NC-SA 4.0)
+├── LICENSE-CODE                Code license (PolyForm Noncommercial 1.0.0)
 ├── README.ko.md
 └── README.md
 ```

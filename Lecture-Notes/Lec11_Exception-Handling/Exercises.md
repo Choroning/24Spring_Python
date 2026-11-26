@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 Exercises 1 and 3 read tracebacks and orders of execution, and Exercises 2, 4, and 5 handle failures of input, computation, and files with `try` statements. Exercises 6-8 build user-defined exceptions, exception chaining, and context managers.
 
@@ -63,7 +63,7 @@ ValueError: invalid literal for int() with base 10: '7O'
 
 **Sample Run:** The output of the fixed program.
 
-```text
+```text wide-ok
 Kim: A
 Lee: B
 Park: 점수 오류('7O')
@@ -81,7 +81,7 @@ Park: 점수 오류('7O')
 
 **Sample Run:** The result of entering `삼월`, `13`, and `3` in turn.
 
-```text
+```text wide-ok
 월을 입력하시오 (1~12): 삼월
 정수를 입력해야 한다: '삼월'
 월을 입력하시오 (1~12): 13
@@ -100,7 +100,7 @@ Park: 점수 오류('7O')
 
 **Problem:** Write the output of the following program without running it. `print(..., end=" ")` prints one space without ending the line.
 
-```python
+```python wide-ok
 def check(x):
     try:
         print("가", end=" ")
@@ -142,7 +142,7 @@ except TypeError:
 
 **Sample Run:**
 
-```text
+```text wide-ok
 3 + 4 => 7.0
 10 / 4 => 2.5
 1 / 0 => 오류: 0으로 나눌 수 없다
@@ -192,7 +192,7 @@ Save `10`, `20`, and a blank line to `a.txt`, and `1.5`, `둘`, and `2.5` to `b.
 
 **Sample Run:**
 
-```text
+```text wide-ok
 {'name': 'Kim', 'age': 20} -> 통과
 {'name': '', 'age': 20} -> 빈 칸: name
 {'name': 'Lee', 'age': 200} -> 검증 실패: age: 값 200, 허용 범위 0~150
@@ -223,7 +223,7 @@ The caller handles only `ConfigError`, printing the message together with the cl
 
 **Sample Run:**
 
-```text
+```text wide-ok
 ('example.com', 8080)
 설정 오류: port는 정수여야 한다: 'eighty' | 원인: ValueError
 설정 오류: port 설정이 없다 | 원인: KeyError
@@ -248,7 +248,7 @@ Using this context manager, write `transfer(amount)`, which moves money from the
 
 **Sample Run:**
 
-```text
+```text wide-ok
 [70, 80]
 롤백: ValueError
 이체 실패: 잔액 부족

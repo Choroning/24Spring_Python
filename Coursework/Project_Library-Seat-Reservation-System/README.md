@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -83,7 +83,7 @@ flowchart TD
 
 A run that reserves seat 4 of Reading Room 1 for three hours, then enters the nonexistent seat 9 in Reading Room 3 and the nonexistent Reading Room 4, and quits. The name and student number are example values. Identical status screens after the second one are omitted.
 
-```text
+```text wide-ok
 =======================================================
             [ 세종학술정보원 열람실 예약 시스템 ]
 
@@ -147,7 +147,7 @@ The improvement items listed in the self-feedback of the presentation and the li
 
 The following example rewrites the seat selection part to reflect items 3 and 4.
 
-```python
+```python wide-ok
 seats = [["○"] * 8 for _ in range(3)]       # 3 reading rooms x 8 seats
 
 room = seats[libnum - 1]                     # seat list of the chosen room

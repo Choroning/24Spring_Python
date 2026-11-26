@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -141,7 +141,7 @@ for i in range(10):
 
 **코드:**
 
-```python
+```python wide-ok
 PI = 3.14159265358979          # global constant
 
 def main():
@@ -160,13 +160,13 @@ main()
 
 **실행 결과:** 첫 번째 실행은 실행 예시의 입력이고, 두 번째 실행은 반지름을 실수 2.5로 입력한 경우이다.
 
-```text
+```text wide-ok
 원의 반지름을 입력하시오: 10
 원의 면적: 314.159265358979
 원의 둘레: 62.8318530717958
 ```
 
-```text
+```text wide-ok
 원의 반지름을 입력하시오: 2.5
 원의 면적: 19.634954084936187
 원의 둘레: 15.70796326794895
@@ -283,8 +283,8 @@ print(get_max3(7, 7, 3))
 
 ```text
 cals_demo/
-├── cals.py     모듈: add(), sub(), mul(), div()를 정의한다
-└── main.py     프로그램: import cals로 모듈을 불러와 계산한다
+├── cals.py     module: defines add(), sub(), mul(), div()
+└── main.py     program: imports the module with import cals and computes
 ```
 
 *그림 1. 계산기 모듈과 프로그램의 폴더 배치*

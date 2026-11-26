@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Explain the components of the von Neumann architecture and the stored-program concept
@@ -299,7 +299,7 @@ Characters are also stored in bits. Each character is assigned an integer number
 
 A Python 3 string (Lecture 3) is a sequence of Unicode characters. `ord()` returns the number of a single character, and `chr()` returns the character for a number.
 
-```pycon
+```pycon wide-ok
 >>> ord("A")
 65
 >>> ord("a")
@@ -440,13 +440,13 @@ The two `LOAD_NAME` instructions push the values of `a` and `b` in turn onto the
 
 The fact that there are two stages shows in when errors are found. The following two files are wrong only in their second lines.
 
-```python
+```python wide-ok
 # check1.py: the parenthesis on the second line is not closed
 print("first line")
 print("second line"
 ```
 
-```python
+```python wide-ok
 # check2.py: the name on the second line is misspelled
 print("first line")
 print(totl)
@@ -454,14 +454,14 @@ print(totl)
 
 Passing the contents of each file to the interpreter as standard input (`python3 < check1.py`) prints the following. When the file is run in IDLE or with `python3 check1.py`, the path of the source file appears in place of `<stdin>`, and the traceback of the second file also shows the code of the line where the error occurred.
 
-```text
+```text wide-ok
   File "<stdin>", line 2
     print("second line"
          ^
 SyntaxError: '(' was never closed
 ```
 
-```text
+```text wide-ok
 first line
 Traceback (most recent call last):
   File "<stdin>", line 2, in <module>
@@ -666,7 +666,7 @@ The bottom of Figure 10 shows images of handwritten digits from 0 to 9. The MNIS
 
 10. **Kinds of errors:** What does running the following file print? How does the result change if the third line is `print(total`, with the parenthesis left unclosed?
 
-    ```python
+    ```python wide-ok
     print("시작")
     total = 10
     print(totl)

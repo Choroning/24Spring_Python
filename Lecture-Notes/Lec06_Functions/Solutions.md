@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -141,7 +141,7 @@ for i in range(10):
 
 **Code:**
 
-```python
+```python wide-ok
 PI = 3.14159265358979          # global constant
 
 def main():
@@ -160,13 +160,13 @@ main()
 
 **Output:** The first run uses the input of the sample run, and the second run enters the real number 2.5 as the radius.
 
-```text
+```text wide-ok
 원의 반지름을 입력하시오: 10
 원의 면적: 314.159265358979
 원의 둘레: 62.8318530717958
 ```
 
-```text
+```text wide-ok
 원의 반지름을 입력하시오: 2.5
 원의 면적: 19.634954084936187
 원의 둘레: 15.70796326794895

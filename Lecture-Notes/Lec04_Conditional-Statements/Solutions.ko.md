@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -34,7 +34,7 @@
 
 **코드:**
 
-```python
+```python wide-ok
 age = int(input("나이를 입력하시오: "))
 if age >= 15:
     print("이 영화를 보실 수 있습니다.")
@@ -48,19 +48,19 @@ else:
 
 **실행 결과:**
 
-```text
+```text wide-ok
 나이를 입력하시오: 19
 이 영화를 보실 수 있습니다.
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 14
 이 영화를 보실 수 없습니다.
 ```
 
 경계값 15를 입력하면 `15 >= 15`가 참이므로 관람할 수 있다.
 
-```text
+```text wide-ok
 나이를 입력하시오: 15
 이 영화를 보실 수 있습니다.
 ```
@@ -86,7 +86,7 @@ else:
 
 **코드:**
 
-```python
+```python wide-ok
 import turtle
 t = turtle.Turtle()
 t.shape("turtle")
@@ -145,7 +145,7 @@ turtle.done()
 
 **코드:**
 
-```python
+```python wide-ok
 import random
 
 print("동전 던지기 게임을 시작합니다.")
@@ -164,20 +164,20 @@ print("게임이 종료되었습니다.")
 
 **실행 결과:** 실행할 때마다 둘 중 하나가 무작위로 나온다.
 
-```text
+```text wide-ok
 동전 던지기 게임을 시작합니다.
 앞면입니다.
 게임이 종료되었습니다.
 ```
 
-```text
+```text wide-ok
 동전 던지기 게임을 시작합니다.
 뒷면입니다.
 게임이 종료되었습니다.
 ```
 
 > **참고:** 사용자가 나온 면을 맞히는 게임으로 확장하려면, 동전을 던진 뒤 사용자의 예측을 정수로 입력받아 `coin`과 비교한다.
-> ```python
+> ```python wide-ok
 > import random
 >
 > print("동전 던지기 게임을 시작합니다.")
@@ -189,7 +189,7 @@ print("게임이 종료되었습니다.")
 >     print("틀렸습니다.")
 > print("게임이 종료되었습니다.")
 > ```
-> ```text
+> ```text wide-ok
 > 동전 던지기 게임을 시작합니다.
 > 앞면은 0, 뒷면은 1입니다. 어느 면이 나왔을까요? 1
 > 맞았습니다.
@@ -210,7 +210,7 @@ print("게임이 종료되었습니다.")
 
 **코드:**
 
-```python
+```python wide-ok
 import random
 time = random.randint(1, 24)
 print("좋은 아침입니다. 지금 시각은 " + str(time) + "시 입니다.")
@@ -235,19 +235,19 @@ else:
 
 **실행 결과:** 시각과 날씨는 실행할 때마다 달라진다. 다음은 세 번 실행한 예이다.
 
-```text
+```text wide-ok
 좋은 아침입니다. 지금 시각은 7시 입니다.
 현재 날씨가 화창합니다.
 종달새가 노래를 한다.
 ```
 
-```text
+```text wide-ok
 좋은 아침입니다. 지금 시각은 1시 입니다.
 현재 날씨가 화창하지 않습니다.
 종달새가 노래를 하지 않는다.
 ```
 
-```text
+```text wide-ok
 좋은 아침입니다. 지금 시각은 9시 입니다.
 현재 날씨가 화창합니다.
 종달새가 노래를 하지 않는다.
@@ -271,7 +271,7 @@ else:
 
 **코드:**
 
-```python
+```python wide-ok
 id = "ilovepython"
 s = input("아이디를 입력하시오: ")
 if s == id:
@@ -285,19 +285,19 @@ else:
 
 **실행 결과:**
 
-```text
+```text wide-ok
 아이디를 입력하시오: ilovepython
 환영합니다.
 ```
 
-```text
+```text wide-ok
 아이디를 입력하시오: iloveruby
 아이디를 찾을 수 없습니다.
 ```
 
 문자열 비교는 대문자와 소문자를 구별하므로 `ILovePython`을 입력해도 일치하지 않는다.
 
-```text
+```text wide-ok
 아이디를 입력하시오: ILovePython
 아이디를 찾을 수 없습니다.
 ```
@@ -323,7 +323,7 @@ else:
 
 **코드:**
 
-```python
+```python wide-ok
 import turtle
 t = turtle.Turtle()
 t.shape("turtle")
@@ -391,7 +391,7 @@ turtle.done()
 
 **코드:**
 
-```python
+```python wide-ok
 import random
 val = random.randint(1, 10)
 guess = int(input("1~10: "))
@@ -411,19 +411,19 @@ print("답은 %s입니다." % val)
 
 **실행 결과:** 정답은 실행할 때마다 달라진다. 다음은 정답이 4, 9, 6이었던 세 번의 실행이다.
 
-```text
+```text wide-ok
 1~10: 7
 입력 값보다 작습니다.
 답은 4입니다.
 ```
 
-```text
+```text wide-ok
 1~10: 2
 입력 값보다 큽니다.
 답은 9입니다.
 ```
 
-```text
+```text wide-ok
 1~10: 6
 맞습니다.
 답은 6입니다.
@@ -484,7 +484,7 @@ flowchart TD
 
 **코드:**
 
-```python
+```python wide-ok
 priceA = 2500    # price of one americano
 priceL = 3000    # price of one cafe latte
 priceC = 3000    # price of one cappuccino
@@ -516,7 +516,7 @@ else:
 
 **실행 결과:** 15000원을 내면 거스름돈은 15000 - 14000 = 1000원이다.
 
-```text
+```text wide-ok
 아메리카노 2500원, 카페라테 3000원, 카푸치노 3000원
 주문할 음료를 말씀하세요.
 아메리카노 개수 (잔) : 2
@@ -529,7 +529,7 @@ else:
 
 금액이 부족한 경우와, 총금액과 같은 금액을 낸 경계의 경우도 시험한다. 경계의 경우는 `14000 < 14000`이 거짓이므로 거스름돈 0원을 출력한다.
 
-```text
+```text wide-ok
 아메리카노 2500원, 카페라테 3000원, 카푸치노 3000원
 주문할 음료를 말씀하세요.
 아메리카노 개수 (잔) : 2
@@ -540,7 +540,7 @@ else:
 금액이 부족합니다.
 ```
 
-```text
+```text wide-ok
 아메리카노 2500원, 카페라테 3000원, 카푸치노 3000원
 주문할 음료를 말씀하세요.
 아메리카노 개수 (잔) : 2
@@ -567,7 +567,7 @@ else:
 
 **코드:**
 
-```python
+```python wide-ok
 kor = int(input("국어 점수 : "))
 eng = int(input("영어 점수 : "))
 his = int(input("한국사 점수 : "))
@@ -589,7 +589,7 @@ else:
 
 **실행 결과:** 첫 번째 실행은 평균이 (50 + 60 + 70 + 58 + 63) / 5 = 301 / 5 = 60.2이고 모든 과목이 40점 이상이므로 과락이 아니다. 두 번째 실행은 평균이 78.0으로 높지만 한국사가 35점이므로 과락이다.
 
-```text
+```text wide-ok
 국어 점수 : 50
 영어 점수 : 60
 한국사 점수 : 70
@@ -599,7 +599,7 @@ else:
 과락 아님
 ```
 
-```text
+```text wide-ok
 국어 점수 : 85
 영어 점수 : 90
 한국사 점수 : 35
@@ -611,7 +611,7 @@ else:
 
 경계값 40점은 40점 미만이 아니므로 과락이 아니다.
 
-```text
+```text wide-ok
 국어 점수 : 40
 영어 점수 : 40
 한국사 점수 : 40

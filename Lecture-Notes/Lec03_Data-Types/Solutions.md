@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -34,7 +34,7 @@
 
 **Code:**
 
-```python
+```python wide-ok
 import turtle
 t = turtle.Turtle()
 t.shape("turtle")
@@ -78,7 +78,7 @@ turtle.done()
 
 **Code:**
 
-```python
+```python wide-ok
 print('안녕하세요?')
 name = input('이름이 어떻게 되시나요? ')
 
@@ -99,7 +99,7 @@ print("내년이면", str(age+1), "이 되시는군요.")
 
 **Output:**
 
-```text
+```text wide-ok
 안녕하세요?
 이름이 어떻게 되시나요? 홍길동
 만나서 반갑습니다. 홍길동씨
@@ -109,11 +109,11 @@ print("내년이면", str(age+1), "이 되시는군요.")
 ```
 
 > **Note:** The `str()` on line 9 is unnecessary, because `print()` converts the values it receives with commas to strings itself ([Lecture 3, Section 3.2](Concepts_Lecture.md#32-converting-numbers-to-strings)). To print a natural sentence without the space between `22` and `이`, use a format specifier ([Lecture 3, Section 4.3](Concepts_Lecture.md#43-string-formatting)). `age + 1` must be enclosed in parentheses so that the addition is computed before the `%` operation.
-> ```python
+> ```python wide-ok
 > age = int(input("나이가 어떻게 되나요? "))
 > print("내년이면 %d살이 되시는군요." % (age + 1))
 > ```
-> ```text
+> ```text wide-ok
 > 나이가 어떻게 되나요? 21
 > 내년이면 22살이 되시는군요.
 > ```
@@ -136,7 +136,7 @@ print("내년이면", str(age+1), "이 되시는군요.")
 
 **Code:**
 
-```python
+```python wide-ok
 friend_list = [ ]
 
 friend = input("친구의 이름을 입력하시오: ")
@@ -159,7 +159,7 @@ print(friend_list)
 
 **Output:**
 
-```text
+```text wide-ok
 친구의 이름을 입력하시오: 홍길동
 친구의 이름을 입력하시오: 강감찬
 친구의 이름을 입력하시오: 이순신
@@ -169,7 +169,7 @@ print(friend_list)
 ```
 
 > **Note:** Instead of writing the same two lines five times, a loop lets the code be written once with only the count specified. `for i in range(5):` runs the two indented lines five times; loops are covered in Lecture 5. The output is the same as above.
-> ```python
+> ```python wide-ok
 > friend_list = []
 > for i in range(5):
 >     friend = input("친구의 이름을 입력하시오: ")
@@ -195,7 +195,7 @@ print(friend_list)
 
 **Code:**
 
-```python
+```python wide-ok
 nlist = []
 
 n = int(input("숫자입력:"))
@@ -212,7 +212,7 @@ print("평균:", sum(nlist) / 4)
 
 **Output:**
 
-```text
+```text wide-ok
 숫자입력:10
 숫자입력:20
 숫자입력:30
@@ -222,7 +222,7 @@ print("평균:", sum(nlist) / 4)
 
 An average that is not an integer is also computed exactly. Entering 1, 2, 3, and 5 gives a sum of 11, so 11 / 4 = 2.75 is printed as follows.
 
-```text
+```text wide-ok
 숫자입력:1
 숫자입력:2
 숫자입력:3

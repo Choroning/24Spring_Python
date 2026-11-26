@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 Exercises 1-5 are lab problems that represent real-world things as classes and create and use objects, and Exercise 6 is a challenge problem that solves the same problem with a class and with lists and compares the two.
 
@@ -29,7 +29,7 @@ Exercises 1-5 are lab problems that represent real-world things as classes and c
 
 **Sample Run:**
 
-```text
+```text wide-ok
 원의 반지름= 10
 원의 넓이= 314.1592653589793
 원의 둘레= 62.83185307179586
@@ -47,7 +47,7 @@ Exercises 1-5 are lab problems that represent real-world things as classes and c
 
 **Sample Run:**
 
-```text
+```text wide-ok
 통장에 100원이 입금되었음
 통장에서 10원이 출금되었음
 ```
@@ -81,7 +81,7 @@ Lucky 5
 
 **Sample Run:**
 
-```text
+```text wide-ok
 (100, 100, 100)
 상자의 부피는 1000000
 ```

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 Exercises 1-4 are lab problems that apply list comprehensions, sets, and dictionaries one at a time, and Exercises 5-6 are challenge problems that combine lists, loops, and the `random` module.
 
@@ -57,12 +57,12 @@ partyB = set(["Park", "Choi"])
 
 **Sample Run:**
 
-```text
+```text wide-ok
 2개의 파티에 모두 참석한 사람은 다음과 같습니다.
 {'Park'}
 ```
 
-```text
+```text wide-ok
 한 파티 이상 참석: ['Choi', 'Kim', 'Lee', 'Park']
 A 파티에만 참석: ['Kim', 'Lee']
 ```
@@ -77,18 +77,18 @@ A 파티에만 참석: ['Kim', 'Lee']
 
 **Problem:** The stock of the items sold at a convenience store is stored in the following dictionary. Write a program that reads the name of an item and prints its stock. The program must not stop with an error even when the name of an item that is not sold is entered.
 
-```python
+```python wide-ok
 items = {"커피음료": 7, "펜": 3, "종이컵": 2, "우유": 1, "콜라": 4, "책": 5}
 ```
 
 **Sample Run:**
 
-```text
+```text wide-ok
 물건의 이름을 입력하시오: 콜라
 4
 ```
 
-```text
+```text wide-ok
 물건의 이름을 입력하시오: 라면
 라면은(는) 판매하지 않는 물건입니다.
 ```
@@ -105,12 +105,12 @@ items = {"커피음료": 7, "펜": 3, "종이컵": 2, "우유": 1, "콜라": 4, 
 
 **Sample Run:** These are the results of running the program twice, entering `one` and `two`, respectively.
 
-```text
+```text wide-ok
 단어를 입력하시오: one
 하나
 ```
 
-```text
+```text wide-ok
 단어를 입력하시오: two
 둘
 ```
@@ -127,7 +127,7 @@ items = {"커피음료": 7, "펜": 3, "종이컵": 2, "우유": 1, "콜라": 4, 
 
 **Sample Run:**
 
-```text
+```text wide-ok
 정수를 입력하시오: 1
 정수를 입력하시오: 2
 정수를 입력하시오: 3
@@ -148,7 +148,7 @@ items = {"커피음료": 7, "펜": 3, "종이컵": 2, "우유": 1, "콜라": 4, 
 
 **Sample Run:** Because random numbers are used, the values differ every time the program runs. The following is the result of one run.
 
-```text
+```text wide-ok
 주사위가 1 인 확률은 0.162
 주사위가 2 인 확률은 0.18
 주사위가 3 인 확률은 0.181

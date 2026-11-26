@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -36,7 +36,7 @@
 
 **Code:**
 
-```python
+```python wide-ok
 print("안녕하세요? 여러분")
 print("저는 파이썬을 무척 좋아합니다.")
 print("9*8은", 9*8, "입니다.")
@@ -45,7 +45,7 @@ print("안녕히 계세요.")
 
 **Output:**
 
-```text
+```text wide-ok
 안녕하세요? 여러분
 저는 파이썬을 무척 좋아합니다.
 9*8은 72 입니다.
@@ -74,7 +74,7 @@ print("안녕히 계세요.")
 
 **Code:**
 
-```python
+```python wide-ok
 # Store the user's answers in variables.
 stadium = input("경기장은 어디입니까? ")
 winner = input("이긴 팀은 어디입니까? ")
@@ -94,7 +94,7 @@ print("===========================================")
 
 **Output:**
 
-```text
+```text wide-ok
 경기장은 어디입니까? 서울
 이긴 팀은 어디입니까? 삼성
 진 팀은 어디입니까? LG
@@ -130,7 +130,7 @@ print("===========================================")
 
 **Code:**
 
-```python
+```python wide-ok
 americano_price = 2000
 cafelatte_price = 3000
 cappuccino_price = 3500
@@ -157,7 +157,7 @@ When 10, 20, and 30 are entered, the value of `sales` changes as follows.
 
 **Output:**
 
-```text
+```text wide-ok
 아메리카노 판매 개수: 10
 카페라떼 판매 개수: 20
 카푸치노 판매 개수: 30
@@ -187,7 +187,7 @@ As a check, 4 × 500 + 4 × 100 = 2400.
 
 **Code:**
 
-```python
+```python wide-ok
 money = int(input("투입한 돈: "))
 price = int(input("물건값: "))
 
@@ -208,7 +208,7 @@ print("100원 동전의 개수:", coin100s)
 
 **Output:**
 
-```text
+```text wide-ok
 투입한 돈: 5000
 물건값: 2600
 거스름돈: 2400
@@ -237,7 +237,7 @@ print("100원 동전의 개수:", coin100s)
 
 **Code:**
 
-```python
+```python wide-ok
 x = int(input("첫 번째 수를 입력하시오: "))
 y = int(input("두 번째 수를 입력하시오: "))
 z = int(input("세 번째 수를 입력하시오: "))
@@ -247,7 +247,7 @@ print("평균 =", avg)
 
 **Output:**
 
-```text
+```text wide-ok
 첫 번째 수를 입력하시오: 10
 두 번째 수를 입력하시오: 20
 세 번째 수를 입력하시오: 30
@@ -287,7 +287,7 @@ The average is printed as `20.0` rather than the integer 20 because `/` produces
 
 **Code:**
 
-```python
+```python wide-ok
 name = input("이름을 입력하시오: ")
 print(name, "씨, 안녕하세요?")
 print("파이썬에 오신 것을 환영합니다.")
@@ -303,7 +303,7 @@ print(n1, "과", n2, "의 합은", Sum, "입니다.")
 
 **Output:**
 
-```text
+```text wide-ok
 이름을 입력하시오: 홍길동
 홍길동 씨, 안녕하세요?
 파이썬에 오신 것을 환영합니다.
@@ -314,12 +314,12 @@ print(n1, "과", n2, "의 합은", Sum, "입니다.")
 
 **Another Approach: Formatted String Literals.** The sentence on line 7 can also be built with a **formatted string literal (f-string)**. Putting `f` before the opening quotation mark of a string inserts the value of each variable at the `{variable}` positions inside the string.
 
-```python
+```python wide-ok
 message = f"{n1} 과 {n2} 의 합은 {Sum} 입니다."
 print(message)
 ```
 
-```text
+```text wide-ok
 300 과 400 의 합은 700 입니다.
 ```
 
@@ -349,7 +349,7 @@ In a formatted string literal, spaces appear exactly as written in the string, s
 
 **Code:**
 
-```python
+```python wide-ok
 n1 = int(input("첫 번째 정수를 입력하시오: "))
 n2 = int(input("두 번째 정수를 입력하시오: "))
 S = n1 + n2
@@ -368,7 +368,7 @@ print(n1, "/", n2, "=", Div)
 
 **Output:**
 
-```text
+```text wide-ok
 첫 번째 정수를 입력하시오: 4
 두 번째 정수를 입력하시오: 2
 4 + 2 = 6
@@ -401,7 +401,7 @@ print(n1, "/", n2, "=", Div)
 
 **Code:**
 
-```python
+```python wide-ok
 n = int(input("네 자리 이하의 정수를 입력하시오: "))
 S1 = n // 1000
 R = n - (1000 * S1)
@@ -433,12 +433,12 @@ In `"자릿수의 합=%s" % Sum` on line 10, `%` is not the remainder operator. 
 
 **Output:**
 
-```text
+```text wide-ok
 네 자리 이하의 정수를 입력하시오: 1234
 자릿수의 합=10
 ```
 
-```text
+```text wide-ok
 네 자리 이하의 정수를 입력하시오: 3456
 자릿수의 합=18
 ```
@@ -447,7 +447,7 @@ For 3456, 3 + 4 + 5 + 6 = 18. Entering a number shorter than four digits, such a
 
 **Another Approach: Using the Remainder Operator.** `n - (1000 * S1)` on line 3 equals `n % 1000`, the remainder of `n` divided by 1000. Therefore each digit can be taken out directly with the remainder operator.
 
-```python
+```python wide-ok
 n = int(input("네 자리 이하의 정수를 입력하시오: "))
 Q1 = n // 1000
 Q2 = (n % 1000) // 100
@@ -456,7 +456,7 @@ Q4 = n % 10
 print("자릿수의 합=%s" % (Q1 + Q2 + Q3 + Q4))
 ```
 
-```text
+```text wide-ok
 네 자리 이하의 정수를 입력하시오: 1234
 자릿수의 합=10
 ```

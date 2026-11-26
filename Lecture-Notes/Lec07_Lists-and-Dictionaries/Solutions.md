@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -89,7 +89,7 @@ print(new_list)
 
 **Code (Part 1):**
 
-```python
+```python wide-ok
 partyA = set(["Park", "Kim", "Lee"])
 partyB = set(["Park", "Choi"])
 
@@ -99,14 +99,14 @@ print(partyA.intersection(partyB))
 
 **Output:**
 
-```text
+```text wide-ok
 2개의 파티에 모두 참석한 사람은 다음과 같습니다.
 {'Park'}
 ```
 
 **Code (Part 2):**
 
-```python
+```python wide-ok
 partyA = {"Park", "Kim", "Lee"}
 partyB = {"Park", "Choi"}
 
@@ -119,7 +119,7 @@ print("A 파티에만 참석:", sorted(only_a))
 
 **Output:**
 
-```text
+```text wide-ok
 한 파티 이상 참석: ['Choi', 'Kim', 'Lee', 'Park']
 A 파티에만 참석: ['Kim', 'Lee']
 ```
@@ -144,7 +144,7 @@ A 파티에만 참석: ['Kim', 'Lee']
 
 **Code (Basic):**
 
-```python
+```python wide-ok
 items = {"커피음료": 7, "펜": 3, "종이컵": 2, "우유": 1, "콜라": 4, "책": 5}
 
 item = input("물건의 이름을 입력하시오: ")
@@ -153,7 +153,7 @@ print(items[item])
 
 **Output:**
 
-```text
+```text wide-ok
 물건의 이름을 입력하시오: 콜라
 4
 ```
@@ -165,7 +165,7 @@ If `라면` (ramen), which is not in the dictionary, is entered into this progra
 
 **Code (Handling Missing Items):**
 
-```python
+```python wide-ok
 items = {"커피음료": 7, "펜": 3, "종이컵": 2, "우유": 1, "콜라": 4, "책": 5}
 
 item = input("물건의 이름을 입력하시오: ")
@@ -177,12 +177,12 @@ else:
 
 **Output:**
 
-```text
+```text wide-ok
 물건의 이름을 입력하시오: 콜라
 4
 ```
 
-```text
+```text wide-ok
 물건의 이름을 입력하시오: 라면
 라면은(는) 판매하지 않는 물건입니다.
 ```
@@ -206,7 +206,7 @@ else:
 
 **Code:**
 
-```python
+```python wide-ok
 english_dict = dict()             # empty dictionary
 
 english_dict['one'] = '하나'
@@ -219,12 +219,12 @@ print(english_dict[word])
 
 **Output:**
 
-```text
+```text wide-ok
 단어를 입력하시오: one
 하나
 ```
 
-```text
+```text wide-ok
 단어를 입력하시오: two
 둘
 ```
@@ -237,7 +237,7 @@ This program looks up only one word per run. To look up several words in success
 
 **Code (Repeated Lookup):**
 
-```python
+```python wide-ok
 english_dict = {'one': '하나', 'two': '둘', 'three': '셋'}
 
 while True:
@@ -249,7 +249,7 @@ while True:
 
 **Output:**
 
-```text
+```text wide-ok
 단어를 입력하시오: one
 하나
 단어를 입력하시오: two
@@ -276,7 +276,7 @@ while True:
 
 **Code:**
 
-```python
+```python wide-ok
 numbers = []                      # the five integers are stored here
 
 for i in range(5):
@@ -289,7 +289,7 @@ print("평균=", average)
 
 **Output:**
 
-```text
+```text wide-ok
 정수를 입력하시오: 1
 정수를 입력하시오: 2
 정수를 입력하시오: 3
@@ -304,7 +304,7 @@ print("평균=", average)
 
 Accumulating the sum directly without `sum()` looks as follows. The elements of the list are assigned to the loop variable `n` in turn.
 
-```python
+```python wide-ok
 numbers = []
 
 for i in range(5):
@@ -317,7 +317,7 @@ for n in numbers:                 # add the elements one by one
 print("평균=", total / 5)
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 1
 정수를 입력하시오: 2
 정수를 입력하시오: 3
@@ -344,7 +344,7 @@ print("평균=", total / 5)
 
 **Code:**
 
-```python
+```python wide-ok
 import random
 
 counts = [0] * 6                  # counts[0] for face 1, ..., counts[5] for face 6
@@ -359,7 +359,7 @@ for face in range(1, 7):
 
 **Output:** The values differ on every run; the following is the result of one run. The sum of the six counts 162, 180, 181, 170, 144, 163 is 1000.
 
-```text
+```text wide-ok
 주사위가 1 인 확률은 0.162
 주사위가 2 인 확률은 0.18
 주사위가 3 인 확률은 0.181

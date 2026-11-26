@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -89,7 +89,7 @@ print(new_list)
 
 **코드 (1번):**
 
-```python
+```python wide-ok
 partyA = set(["Park", "Kim", "Lee"])
 partyB = set(["Park", "Choi"])
 
@@ -99,14 +99,14 @@ print(partyA.intersection(partyB))
 
 **실행 결과:**
 
-```text
+```text wide-ok
 2개의 파티에 모두 참석한 사람은 다음과 같습니다.
 {'Park'}
 ```
 
 **코드 (2번):**
 
-```python
+```python wide-ok
 partyA = {"Park", "Kim", "Lee"}
 partyB = {"Park", "Choi"}
 
@@ -119,7 +119,7 @@ print("A 파티에만 참석:", sorted(only_a))
 
 **실행 결과:**
 
-```text
+```text wide-ok
 한 파티 이상 참석: ['Choi', 'Kim', 'Lee', 'Park']
 A 파티에만 참석: ['Kim', 'Lee']
 ```
@@ -144,7 +144,7 @@ A 파티에만 참석: ['Kim', 'Lee']
 
 **코드 (기본):**
 
-```python
+```python wide-ok
 items = {"커피음료": 7, "펜": 3, "종이컵": 2, "우유": 1, "콜라": 4, "책": 5}
 
 item = input("물건의 이름을 입력하시오: ")
@@ -153,7 +153,7 @@ print(items[item])
 
 **실행 결과:**
 
-```text
+```text wide-ok
 물건의 이름을 입력하시오: 콜라
 4
 ```
@@ -165,7 +165,7 @@ print(items[item])
 
 **코드 (없는 물건 처리):**
 
-```python
+```python wide-ok
 items = {"커피음료": 7, "펜": 3, "종이컵": 2, "우유": 1, "콜라": 4, "책": 5}
 
 item = input("물건의 이름을 입력하시오: ")
@@ -177,12 +177,12 @@ else:
 
 **실행 결과:**
 
-```text
+```text wide-ok
 물건의 이름을 입력하시오: 콜라
 4
 ```
 
-```text
+```text wide-ok
 물건의 이름을 입력하시오: 라면
 라면은(는) 판매하지 않는 물건입니다.
 ```
@@ -206,7 +206,7 @@ else:
 
 **코드:**
 
-```python
+```python wide-ok
 english_dict = dict()             # empty dictionary
 
 english_dict['one'] = '하나'
@@ -219,12 +219,12 @@ print(english_dict[word])
 
 **실행 결과:**
 
-```text
+```text wide-ok
 단어를 입력하시오: one
 하나
 ```
 
-```text
+```text wide-ok
 단어를 입력하시오: two
 둘
 ```
@@ -237,7 +237,7 @@ print(english_dict[word])
 
 **코드 (반복 조회):**
 
-```python
+```python wide-ok
 english_dict = {'one': '하나', 'two': '둘', 'three': '셋'}
 
 while True:
@@ -249,7 +249,7 @@ while True:
 
 **실행 결과:**
 
-```text
+```text wide-ok
 단어를 입력하시오: one
 하나
 단어를 입력하시오: two
@@ -276,7 +276,7 @@ while True:
 
 **코드:**
 
-```python
+```python wide-ok
 numbers = []                      # the five integers are stored here
 
 for i in range(5):
@@ -289,7 +289,7 @@ print("평균=", average)
 
 **실행 결과:**
 
-```text
+```text wide-ok
 정수를 입력하시오: 1
 정수를 입력하시오: 2
 정수를 입력하시오: 3
@@ -304,7 +304,7 @@ print("평균=", average)
 
 `sum()`을 쓰지 않고 합을 직접 누적하면 다음과 같다. 루프 변수 `n`에 리스트의 요소가 차례로 대입된다.
 
-```python
+```python wide-ok
 numbers = []
 
 for i in range(5):
@@ -317,7 +317,7 @@ for n in numbers:                 # add the elements one by one
 print("평균=", total / 5)
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 1
 정수를 입력하시오: 2
 정수를 입력하시오: 3
@@ -344,7 +344,7 @@ print("평균=", total / 5)
 
 **코드:**
 
-```python
+```python wide-ok
 import random
 
 counts = [0] * 6                  # counts[0] for face 1, ..., counts[5] for face 6
@@ -359,7 +359,7 @@ for face in range(1, 7):
 
 **실행 결과:** 실행할 때마다 값이 달라지며, 다음은 한 번 실행한 결과이다. 여섯 횟수 162, 180, 181, 170, 144, 163의 합은 1000이다.
 
-```text
+```text wide-ok
 주사위가 1 인 확률은 0.162
 주사위가 2 인 확률은 0.18
 주사위가 3 인 확률은 0.181

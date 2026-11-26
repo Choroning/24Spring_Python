@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 Exercises 1-7 practice the various forms of conditional statements, and Exercises 8 and 9 are comprehensive problems that include input, computation, and decisions. Exercises 2 and 6 use turtle graphics ([Lecture 3, Section 7](../Lec03_Data-Types/Concepts_Lecture.md#7-string-input-and-output-in-turtle-graphics)), and Exercises 3, 4, and 7 use random numbers ([Lecture 4, Section 7](Concepts_Lecture.md#7-random-numbers-and-conditional-statements)).
 
@@ -32,12 +32,12 @@ Exercises 1-7 practice the various forms of conditional statements, and Exercise
 
 **Sample Run:**
 
-```text
+```text wide-ok
 나이를 입력하시오: 19
 이 영화를 보실 수 있습니다.
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 14
 이 영화를 보실 수 없습니다.
 ```
@@ -70,7 +70,7 @@ Exercises 1-7 practice the various forms of conditional statements, and Exercise
 
 **Sample Run:**
 
-```text
+```text wide-ok
 동전 던지기 게임을 시작합니다.
 뒷면입니다.
 게임이 종료되었습니다.
@@ -99,7 +99,7 @@ sunny = random.choice([True, False])
 
 **Sample Run:**
 
-```text
+```text wide-ok
 좋은 아침입니다. 지금 시각은 1시 입니다.
 현재 날씨가 화창하지 않습니다.
 종달새가 노래를 하지 않는다.
@@ -117,12 +117,12 @@ sunny = random.choice([True, False])
 
 **Sample Run:**
 
-```text
+```text wide-ok
 아이디를 입력하시오: ilovepython
 환영합니다.
 ```
 
-```text
+```text wide-ok
 아이디를 입력하시오: iloveruby
 아이디를 찾을 수 없습니다.
 ```
@@ -163,7 +163,7 @@ print(val)
 
 **Sample Run:**
 
-```text
+```text wide-ok
 1~10: 7
 입력 값보다 작습니다.
 답은 4입니다.
@@ -186,7 +186,7 @@ print(val)
 
 **Sample Run:**
 
-```text
+```text wide-ok
 아메리카노 2500원, 카페라테 3000원, 카푸치노 3000원
 주문할 음료를 말씀하세요.
 아메리카노 개수 (잔) : 2
@@ -209,7 +209,7 @@ print(val)
 
 **Sample Run:**
 
-```text
+```text wide-ok
 국어 점수 : 50
 영어 점수 : 60
 한국사 점수 : 70

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -83,7 +83,7 @@ flowchart TD
 
 제1열람실 4번 좌석을 3시간 예약한 뒤, 제3열람실에 없는 9번 좌석과 없는 4번 열람실을 차례로 입력하고 종료한 실행입니다. 성명과 학번은 예시 값입니다. 두 번째 현황 이후의 같은 화면은 생략했습니다.
 
-```text
+```text wide-ok
 =======================================================
             [ 세종학술정보원 열람실 예약 시스템 ]
 
@@ -147,16 +147,16 @@ flowchart TD
 
 다음은 3번과 4번을 반영하여 좌석 선택 부분을 다시 쓴 예입니다.
 
-```python
-seats = [["○"] * 8 for _ in range(3)]       # 열람실 3곳 x 좌석 8개
+```python wide-ok
+seats = [["○"] * 8 for _ in range(3)]       # 3 reading rooms x 8 seats
 
-room = seats[libnum - 1]                     # 고른 열람실의 좌석 리스트
+room = seats[libnum - 1]                     # seat list of the chosen room
 if select == 0:
     empty = [i + 1 for i in range(8) if room[i] == "○"]
     if not empty:
         print("빈 좌석이 없습니다.")
         continue
-    select = random.choice(empty)            # 빈 좌석 중에서만 고름
+    select = random.choice(empty)            # pick only among empty seats
 ```
 
 `["○"] * 8 for _ in range(3)`은 열람실마다 새 리스트를 만들므로, 한 열람실의 좌석을 바꾸어도 다른 열람실에 영향을 주지 않습니다.

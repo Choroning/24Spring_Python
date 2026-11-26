@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 반복 구조가 필요한 이유를 설명하고 횟수 제어 반복과 조건 제어 반복을 구분할 수 있다
@@ -68,7 +68,7 @@
 
 회사에 중요한 손님이 와서 대형 전광판에 환영 문구를 5번 출력해야 한다고 가정한다. 지금까지 배운 문법만으로는 같은 `print()`문을 복사하여 5줄을 붙여 넣는 방법밖에 없다.
 
-```python
+```python wide-ok
 print("방문을 환영합니다!")
 print("방문을 환영합니다!")
 print("방문을 환영합니다!")
@@ -76,7 +76,7 @@ print("방문을 환영합니다!")
 print("방문을 환영합니다!")
 ```
 
-```text
+```text wide-ok
 방문을 환영합니다!
 방문을 환영합니다!
 방문을 환영합니다!
@@ -86,7 +86,7 @@ print("방문을 환영합니다!")
 
 5번이면 이 방법도 쓸 수 있지만, 1000번 출력해야 한다면 같은 줄을 1000번 붙여 넣어야 한다. 프로그램이 불필요하게 길어지고, 붙여 넣은 횟수를 틀리기 쉬우며, 문구를 바꾸려면 1000줄을 모두 고쳐야 한다. 이런 경우에는 **반복 구조**를 사용한다. 다음 두 줄은 환영 문구를 1000번 출력한다.
 
-```python
+```python wide-ok
 for i in range(1000):
     print("방문을 환영합니다!")
 ```
@@ -115,8 +115,8 @@ for i in range(1000):
 파이썬에서 횟수 제어 반복은 **`for` 루프**라고도 부르는 `for`문으로 작성한다. 기본 형태는 다음과 같다.
 
 ```python
-for 변수 in 시퀀스:
-    문장
+for variable in sequence:
+    statement
 ```
 
 - **머리(header):** `for` 키워드, 변수 이름, `in` 키워드, 값들의 묶음을 차례로 쓰고 끝에 콜론(`:`)을 붙인다. 콜론은 이어지는 줄부터 본체가 시작됨을 나타낸다.
@@ -125,12 +125,12 @@ for 변수 in 시퀀스:
 
 `in` 뒤에는 리스트(3강)처럼 요소가 순서대로 늘어선 값의 묶음, 즉 **시퀀스(sequence)** 를 쓴다. 더 일반적으로는 요소를 하나씩 꺼내 줄 수 있는 모든 **반복 가능한 객체(iterable)** 를 쓸 수 있다 [2]. 다음 프로그램은 리스트 `[1, 2, 3, 4, 5]`의 요소 수만큼, 즉 5번 본체를 실행한다.
 
-```python
-for i in [1, 2, 3, 4, 5]:          # 끝에 콜론(:)이 있어야 한다
-    print("방문을 환영합니다!")    # 들여쓰기를 해야 한다
+```python wide-ok
+for i in [1, 2, 3, 4, 5]:          # the header must end with a colon (:)
+    print("방문을 환영합니다!")    # the body must be indented
 ```
 
-```text
+```text wide-ok
 방문을 환영합니다!
 방문을 환영합니다!
 방문을 환영합니다!
@@ -213,13 +213,13 @@ for i in [1, 2, 3, 4, 5]:
 
 루프 변수는 반복이 끝난 뒤에도 사라지지 않고 마지막에 대입된 값을 유지한다.
 
-```python
+```python wide-ok
 for i in [1, 2, 3]:
     print("반복 중:", i)
 print("반복이 끝난 뒤:", i)
 ```
 
-```text
+```text wide-ok
 반복 중: 1
 반복 중: 2
 반복 중: 3
@@ -237,18 +237,18 @@ print("반복이 끝난 뒤:", i)
 반복 횟수가 커지면 `[1, 2, 3, 4, 5]`처럼 요소를 모두 적은 리스트를 만들기 어렵다. 내장 함수 `range()`는 일정한 간격으로 늘어선 정수의 범위를 만들어 주므로, `for`문과 함께 횟수 제어 반복에 가장 많이 쓰인다.
 
 ```python
-for 변수 in range(종료값):
-    문장
+for variable in range(stop):
+    statement
 ```
 
 `range(종료값)`은 0부터 (종료값 - 1)까지의 정수를 차례로 내놓는다. 따라서 위 형태의 반복은 종료값이 양수이면 정확히 종료값만큼 실행되고, 0 이하이면 한 번도 실행되지 않는다. 다음 프로그램은 `range(5)`가 내놓는 0, 1, 2, 3, 4를 차례로 `i`에 대입하며 본체를 5번 실행한다.
 
-```python
+```python wide-ok
 for i in range(5):
     print("방문을 환영합니다!")
 ```
 
-```text
+```text wide-ok
 방문을 환영합니다!
 방문을 환영합니다!
 방문을 환영합니다!
@@ -292,7 +292,7 @@ for i in range(1, 6, 1):
 1부터 9까지 2씩 증가시키려면 증가값을 2로 준다.
 
 ```python
-for i in range(1, 10, 2):    # 1부터 9까지 2씩 증가시키면서 반복
+for i in range(1, 10, 2):    # from 1 to 9, increasing by 2
     print(i)
 ```
 
@@ -313,7 +313,7 @@ for i in range(1, 10, 2):    # 1부터 9까지 2씩 증가시키면서 반복
 증가값을 음수로 주면 수가 줄어드는 범위가 된다. 이때 요소는 $r_k > \text{stop}$인 값들이다. 다음 프로그램은 10부터 2까지 1씩 감소시키며 반복한다.
 
 ```python
-for i in range(10, 1, -1):   # 10부터 2까지 1씩 감소시키면서 반복
+for i in range(10, 1, -1):   # from 10 down to 2, decreasing by 1
     print(i)
 ```
 
@@ -334,7 +334,7 @@ for i in range(10, 1, -1):   # 10부터 2까지 1씩 감소시키면서 반복
 증가값을 생략하면 1이 사용되므로, 시작값이 종료값보다 크거나 같으면 조건을 만족하는 요소가 하나도 없는 **빈 범위**가 된다. 빈 범위로 반복하면 본체가 한 번도 실행되지 않으며, 다음 프로그램은 아무것도 출력하지 않는다.
 
 ```python
-for i in range(10, 0):       # range(10, 0)은 빈 범위이다
+for i in range(10, 0):       # range(10, 0) is an empty range
     print('Hello, world!', i)
 ```
 
@@ -522,15 +522,15 @@ for count in range(6):
 
 1부터 $n$까지의 합을 구하려면 합을 저장할 누적 변수를 0으로 초기화한 뒤, 반복할 때마다 루프 변수의 값을 더한다.
 
-```python
+```python wide-ok
 n = 10
-total = 0                    # 누적 변수는 0으로 시작한다
+total = 0                    # an additive accumulator starts at 0
 for i in range(1, n+1):
-    total = total + i        # 지금까지의 합에 i를 더한다
+    total = total + i        # add i to the running sum
 print("합계:", total)
 ```
 
-```text
+```text wide-ok
 합계: 55
 ```
 
@@ -553,7 +553,7 @@ print("합계:", total)
 양의 정수 $n$의 **팩토리얼(factorial)** $n!$은 1부터 $n$까지의 정수를 모두 곱한 값이다. 즉 $n! = 1 \times 2 \times 3 \times \cdots \times (n-1) \times n$이고, 정의에 따라 $0! = 1$이다. 곱을 누적할 때는 누적 변수를 1로 초기화한다. 0으로 시작하면 무엇을 곱해도 0이 되기 때문이다. 1은 곱셈의 항등원이고 0은 덧셈의 항등원이므로, 누적 변수의 초깃값은 누적하는 연산의 항등원으로 정한다.
 
 ```python
-product = 1                  # 곱의 누적 변수는 1로 시작한다
+product = 1                  # a multiplicative accumulator starts at 1
 for i in range(1, 6):
     product = product * i
 print(product)
@@ -569,7 +569,7 @@ print(product)
 
 누적 변수는 합과 곱 말고도 조건을 만족하는 요소의 개수나 지금까지 본 가장 큰 값을 기억하는 데 쓰인다. 다음 프로그램은 점수 리스트에서 80점 이상인 점수의 개수와 최고점을 함께 구한다.
 
-```python
+```python wide-ok
 scores = [72, 95, 88, 61, 95]
 count = 0
 best = scores[0]
@@ -581,7 +581,7 @@ for s in scores:
 print("80점 이상:", count, "최고점:", best)
 ```
 
-```text
+```text wide-ok
 80점 이상: 3 최고점: 95
 ```
 
@@ -626,8 +626,8 @@ print("80점 이상:", count, "최고점:", best)
 **조건 제어 반복**은 어떤 조건이 만족되는 동안 반복하는 구조이며, 파이썬에서는 `while`문으로 작성한다. 기본 형태는 다음과 같다.
 
 ```python
-while 조건:
-    반복 문장
+while condition:
+    repeated statement
 ```
 
 - **조건:** 반복을 계속할지 정하는 식이다. 조건이 참이면 본체를 실행하고, 거짓이면 `while`문을 빠져나간다.
@@ -641,7 +641,7 @@ while 조건:
 
 그림 4는 `while`문을 순환 도로에 비유한 것이다. 아이는 `response = "아니"`인 상태로 출발하여 순환 도로 입구에서 조건 `response == "아니"`를 검사한다. 조건이 참이면 순환 도로를 한 바퀴 돌며 엄마에게 "엄마, 다 됐어?"라고 묻고(`input()`), 엄마의 대답으로 `response`를 바꾼 뒤 다시 입구로 돌아온다. 대답이 "아니"가 아니게 되어 조건이 거짓이 되면 순환 도로를 빠져나가 `print("먹자")`에 도착한다.
 
-```python
+```python wide-ok
 response = "아니"
 while response == "아니":
     response = input("엄마, 다됐어? ")
@@ -650,7 +650,7 @@ print("먹자")
 
 다음은 "아니"를 두 번 입력한 뒤 "응"을 입력했을 때의 실행 결과이다.
 
-```text
+```text wide-ok
 엄마, 다됐어? 아니
 엄마, 다됐어? 아니
 엄마, 다됐어? 응
@@ -673,14 +673,14 @@ flowchart TD
 
 사용자가 암호를 입력하고, 프로그램이 암호가 맞는지 확인한다고 가정한다. 사용자가 몇 번 만에 올바른 암호를 입력할지는 미리 알 수 없으므로 반복 횟수를 정할 수 없다. 이런 경우에 `while`문을 사용한다.
 
-```python
+```python wide-ok
 password = ""
 while password != "pythonisfun":
     password = input("암호를 입력하시오: ")
 print("로그인 성공")
 ```
 
-```text
+```text wide-ok
 암호를 입력하시오: idontknow
 암호를 입력하시오: 12345678
 암호를 입력하시오: password
@@ -694,7 +694,7 @@ print("로그인 성공")
 
 `while`문으로 횟수를 세며 반복할 수도 있다. 이때 반복 횟수를 세는 변수를 **카운터(counter)** 라고 한다. 다음 프로그램은 1부터 10까지의 합을 `while`문으로 계산한다.
 
-```python
+```python wide-ok
 count = 1
 sum = 0
 while count <= 10:
@@ -703,7 +703,7 @@ while count <= 10:
 print("합계는", sum)
 ```
 
-```text
+```text wide-ok
 합계는 55
 ```
 
@@ -745,17 +745,17 @@ while count <= 5:
 
 반대로 일부러 무한 루프를 만들고 본체 안에서 반복을 끝내는 방법도 있다. 조건 자리에 항상 참인 `True`를 쓰고, 끝낼 조건이 만족되면 `break`문(9.1절)으로 반복을 빠져나간다. 다음 프로그램은 0이 입력될 때까지 정수를 입력받아 합계를 구한다.
 
-```python
+```python wide-ok
 total = 0
-while True:                          # 조건이 항상 참인 반복
+while True:                          # the condition is always true
     n = int(input("정수(0이면 끝): "))
     if n == 0:
-        break                        # 0을 입력하면 반복을 끝낸다
+        break                        # entering 0 ends the loop
     total = total + n
 print("합계:", total)
 ```
 
-```text
+```text wide-ok
 정수(0이면 끝): 3
 정수(0이면 끝): 5
 정수(0이면 끝): -2
@@ -769,7 +769,7 @@ print("합계:", total)
 
 `while`문은 반복 횟수를 미리 알 수 없을 때 알맞다. 정수의 자릿수의 합을 구하는 문제가 그 예이다. 자릿수가 몇 개인지 모르더라도, 10으로 나눈 나머지 `n % 10`은 일의 자리 숫자이고 10으로 나눈 몫 `n // 10`은 일의 자리를 없앤 수라는 사실(2강 10절)을 이용하면, 수가 0이 될 때까지 일의 자리를 하나씩 떼어 더할 수 있다.
 
-```python
+```python wide-ok
 n = 1234
 total = 0
 while n > 0:
@@ -780,7 +780,7 @@ while n > 0:
 print("자릿수의 합:", total)
 ```
 
-```text
+```text wide-ok
 4 4 123
 3 7 12
 2 9 1
@@ -863,8 +863,8 @@ while i < 5:
 반복문의 본체 안에 다른 반복문을 넣은 구조를 **중첩 반복(nested loop)** 이라고 한다. 바깥 반복이 한 번 실행될 때마다 안쪽 반복은 처음부터 끝까지 모두 실행된다. 다음 프로그램은 2단과 3단의 앞부분을 출력한다.
 
 ```python
-for dan in range(2, 4):              # 바깥 반복: 단
-    for i in range(1, 4):            # 안쪽 반복: 곱하는 수
+for dan in range(2, 4):              # outer loop: the table (dan)
+    for i in range(1, 4):            # inner loop: the multiplier
         print(dan, "*", i, "=", dan*i)
     print("---")
 ```
@@ -910,9 +910,9 @@ flowchart TD
 
 ```python
 for i in range(10):
-    if i == 5: break                 # i가 5가 되면 반복을 끝낸다
+    if i == 5: break                 # end the loop when i becomes 5
     print(i)
-print("End of Program")              # 반복이 끝난 뒤 'End of Program' 출력
+print("End of Program")              # printed after the loop ends
 ```
 
 ```text
@@ -932,9 +932,9 @@ End of Program
 
 ```python
 for i in range(10):
-    if i == 5: continue              # i가 5이면 i를 출력하지 않는다
+    if i == 5: continue              # skip printing when i is 5
     print(i)
-print("End of Program")              # 반복이 끝난 뒤 'End of Program' 출력
+print("End of Program")              # printed after the loop ends
 ```
 
 ```text
@@ -958,7 +958,7 @@ End of Program
 
 파이썬의 `for`문과 `while`문에는 `else` 절을 붙일 수 있다. `else` 절은 반복이 `break`로 중단되지 않고 정상적으로 끝났을 때만 실행된다 [2]. 원하는 값을 찾다가 끝내 찾지 못한 경우를 처리할 때 유용하다.
 
-```python
+```python wide-ok
 for n in [3, 5, 7]:
     if n % 2 == 0:
         print("짝수 발견:", n)
@@ -967,7 +967,7 @@ else:
     print("짝수가 없다")
 ```
 
-```text
+```text wide-ok
 짝수가 없다
 ```
 
@@ -1008,7 +1008,7 @@ for n in [9, 7]:
 
 `while`문의 `else` 절도 같은 규칙을 따른다. 조건이 거짓이 되어 반복이 끝나면 실행되고, `break`로 빠져나가면 실행되지 않는다 [2]. 다음 프로그램은 비밀번호를 세 번까지 입력받는다.
 
-```python
+```python wide-ok
 attempts = 0
 while attempts < 3:
     pw = input("비밀번호: ")
@@ -1021,14 +1021,14 @@ else:
 print("시도 횟수:", attempts)
 ```
 
-```text
+```text wide-ok
 비밀번호: aaa
 비밀번호: 1234
 로그인 성공
 시도 횟수: 2
 ```
 
-```text
+```text wide-ok
 비밀번호: a
 비밀번호: b
 비밀번호: c
@@ -1210,7 +1210,7 @@ print(i, j, found)
 
 8. **else 절의 추적:** 다음 프로그램의 출력을 쓰라. `nums`를 `[4, 6, 9]`로 바꾸면 출력은 어떻게 되는가?
 
-   ```python
+   ```python wide-ok
    nums = [4, 6, 8]
    for x in nums:
        if x % 2 == 1:

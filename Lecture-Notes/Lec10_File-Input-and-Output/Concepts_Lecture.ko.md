@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 텍스트 파일과 이진 파일을 구분하고, 문자열이 UTF-8과 cp949로 인코딩되어 바이트가 되는 과정을 계산할 수 있다
@@ -93,7 +93,7 @@
 
 파이썬의 문자열은 유니코드(Unicode) 문자의 나열이다. 유니코드는 세계의 문자마다 코드 포인트(code point)라는 번호를 붙인 표준이며, 예를 들어 `A`는 U+0041, `가`는 U+AC00이다. 같은 코드 포인트를 바이트로 저장하는 규칙은 여럿이고, 오늘날 가장 널리 쓰이는 규칙이 **UTF-8**이다. 한국어 Windows가 오래 써 온 규칙은 **cp949**(EUC-KR을 확장한 Microsoft의 코드 페이지 949)이다 [2].
 
-```python
+```python wide-ok
 s = "A가"
 b = s.encode("utf-8")
 print(type(s), type(b))
@@ -106,7 +106,7 @@ print(b.decode("utf-8"), c.decode("cp949"))
 print(len("한글 파이썬".encode("utf-8")), len("한글 파이썬".encode("cp949")))
 ```
 
-```text
+```text wide-ok
 <class 'str'> <class 'bytes'>
 b'A\xea\xb0\x80' 2 4
 [65, 234, 176, 128]
@@ -135,13 +135,13 @@ UTF-8은 코드 포인트의 크기에 따라 1\~4바이트를 쓰는 가변 길
 `가`(U+AC00)는 세 번째 범위이므로 3바이트이다. 코드 포인트 `0xAC00`을 16비트 2진수로 쓰고 앞에서부터 4, 6, 6비트로 나누어 비트 배치의 `x` 자리에 채우면 `EA B0 80`이 된다.
 
 ```text
-U+AC00 = 1010 1100 0000 0000 (2진수 16비트)
+U+AC00 = 1010 1100 0000 0000 (16 binary bits)
 
-             ┌─4비트┐    ┌─6비트┐       ┌─6비트┐
-  나눈 비트      1010      110000         000000
-  틀         1110xxxx    10xxxxxx       10xxxxxx
-  결과       11101010    10110000       10000000
-  16진수        EA          B0             80
+                 ┌4 bits┐    ┌6 bits┐       ┌6 bits┐
+  split bits         1010      110000         000000
+  template       1110xxxx    10xxxxxx       10xxxxxx
+  result         11101010    10110000       10000000
+  hexadecimal       EA          B0             80
 ```
 
 *그림 1. 가(U+AC00)를 UTF-8의 3바이트로 인코딩하는 과정*
@@ -152,7 +152,7 @@ U+AC00 = 1010 1100 0000 0000 (2진수 16비트)
 
 바이트에는 어떤 인코딩으로 썼는지가 적혀 있지 않다. 쓸 때와 다른 인코딩으로 읽으면 글자가 깨지거나 오류가 난다. 다음 `mismatch.py`로 두 경우를 확인한다.
 
-```python
+```python wide-ok
 data = "한글".encode("utf-8")
 print(data.hex(" "))
 print(data.decode("cp949", errors="replace"))
@@ -161,7 +161,7 @@ print(legacy.hex(" "))
 legacy.decode("utf-8")
 ```
 
-```text
+```text wide-ok
 ed 95 9c ea b8 80
 �븳湲�
 c7 d1 b1 db
@@ -177,7 +177,7 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc7 in position 0: invalid 
 
 파일을 열 때도 같은 일이 생긴다. `open()`에 `encoding`을 주지 않으면 파이썬 3.13은 운영체제의 로캘 인코딩을 쓴다 [1]. macOS와 대부분의 리눅스에서 이 값은 UTF-8이지만, 한국어 Windows에서는 cp949이다. 다음 `win_default.py`는 UTF-8로 쓴 파일을 cp949로 읽는 상황을 `encoding="cp949"`로 재현한다.
 
-```python
+```python wide-ok
 with open("memo.txt", "w", encoding="utf-8") as f:
     f.write("첫째 줄\n둘째 줄\n")
 
@@ -207,7 +207,7 @@ macOS에서 `encoding` 없이 저장한 파일을 한국어 Windows에서 `encod
 
 파일을 쓰는 과정은 항상 세 단계이다. 파일을 **열고**, 읽거나 **쓰고**, **닫는다**.
 
-```python
+```python wide-ok
 f = open("memo.txt", "w", encoding="utf-8")
 n1 = f.write("첫째 줄\n")
 n2 = f.write("둘째 줄\n")
@@ -221,7 +221,7 @@ print(repr(text))
 print(text, end="")
 ```
 
-```text
+```text wide-ok
 5 5
 '첫째 줄\n둘째 줄\n'
 첫째 줄
@@ -255,7 +255,7 @@ print(text, end="")
 
 `"w"`와 `"a"`의 차이는 다음 프로그램에서 드러난다.
 
-```python
+```python wide-ok
 with open("log.txt", "w", encoding="utf-8") as f:
     f.write("1번째 실행\n")
 with open("log.txt", "w", encoding="utf-8") as f:
@@ -266,7 +266,7 @@ with open("log.txt", encoding="utf-8") as f:
     print(f.read(), end="")
 ```
 
-```text
+```text wide-ok
 2번째 실행
 3번째 실행
 ```
@@ -288,7 +288,7 @@ FileNotFoundError: [Errno 2] No such file or directory: 'no_such_file.txt'
 
 `[Errno 2]`는 운영체제가 알려 준 오류 번호이다. `"x"` 모드는 실수로 기존 파일을 덮어쓰는 것을 막는다.
 
-```python
+```python wide-ok
 with open("report.txt", "x", encoding="utf-8") as f:
     f.write("처음 만든 보고서\n")
 print("report.txt를 만들었다")
@@ -296,7 +296,7 @@ with open("report.txt", "x", encoding="utf-8") as f:
     f.write("덮어쓰려는 내용\n")
 ```
 
-```text
+```text wide-ok
 report.txt를 만들었다
 Traceback (most recent call last):
   File "exclusive.py", line 4, in <module>
@@ -324,7 +324,7 @@ print(repr(first))
 f.read()
 ```
 
-```text
+```text wide-ok
 False
 True
 '첫째 줄\n'
@@ -470,13 +470,13 @@ with open("scores.txt", encoding="utf-8") as f:
 
 파일에서 읽은 것은 항상 문자열이다. `85`라는 점수도 `'85'`라는 문자열로 읽히므로 계산하려면 `int()`로 바꾸어야 한다([3강](../Lec03_Data-Types/Concepts_Lecture.ko.md)). 다음 프로그램은 빈 줄을 건너뛰며 점수의 평균을 구한다.
 
-```python
+```python wide-ok
 total = 0
 count = 0
 with open("scores.txt", encoding="utf-8") as f:
     for line in f:
         line = line.strip()
-        if line == "":                   # 빈 줄은 건너뛴다
+        if line == "":                   # skip blank lines
             continue
         name, score = line.split()
         total += int(score)
@@ -485,7 +485,7 @@ with open("scores.txt", encoding="utf-8") as f:
 print("평균:", total / count)
 ```
 
-```text
+```text wide-ok
 Kim 85
 Lee 92
 Park 78
@@ -542,7 +542,7 @@ TypeError: write() argument must be str, not float
 
 `print()`에 `file=파일 객체`를 주면 화면 대신 그 파일에 쓴다. 값 사이의 공백, 끝의 줄바꿈, 숫자의 문자열 변환을 `print()`가 해 주므로, 여러 값을 섞어 쓸 때는 `write()`보다 편하다.
 
-```python
+```python wide-ok
 with open("table.txt", "w", encoding="utf-8") as f:
     for i in range(1, 4):
         print(i, "x 7 =", i * 7, file=f)
@@ -553,7 +553,7 @@ with open("table.txt", encoding="utf-8") as f:
     print(f.read(), end="")
 ```
 
-```text
+```text wide-ok
 1 x 7 = 7
 2 x 7 = 14
 3 x 7 = 21
@@ -576,7 +576,7 @@ with open("memo_numbered.txt", encoding="utf-8") as f:
     print(f.read(), end="")
 ```
 
-```text
+```text wide-ok
 1: 첫째 줄
 2: 둘째 줄
 ```
@@ -622,7 +622,7 @@ b'a\r\nb\r\n'
 
 `write()`를 호출할 때마다 디스크에 바로 쓰면 매우 느리다. 디스크 접근은 메모리 접근보다 훨씬 오래 걸리기 때문이다. 그래서 파일 객체는 쓸 데이터를 메모리의 **버퍼(buffer)** 에 모아 두었다가, 버퍼가 차거나 파일을 닫을 때 한꺼번에 운영체제에 넘긴다. `flush()`는 버퍼에 모인 데이터를 즉시 내보낸다 [6].
 
-```python
+```python wide-ok
 f = open("buf.txt", "w", encoding="utf-8")
 f.write("저장할 내용\n")
 
@@ -635,7 +635,7 @@ with open("buf.txt", encoding="utf-8") as g:
 f.close()
 ```
 
-```text
+```text wide-ok
 ''
 '저장할 내용\n'
 ```
@@ -654,7 +654,7 @@ f.close()
 
 모드에 `b`를 붙이면 이진 모드로 열린다. 이진 모드에서는 인코딩과 줄바꿈 변환이 없고, `read()`는 `bytes`를 반환하며, `write()`는 `bytes`를 받는다 [5]. 다음 프로그램은 PNG 그림 파일의 시작 부분을 흉내 낸 파일을 만들어 읽는다. 모든 PNG 파일은 정해진 8바이트 `89 50 4E 47 0D 0A 1A 0A`로 시작하며, 프로그램은 이 서명(signature)을 보고 파일이 PNG인지 판단한다 [7].
 
-```python
+```python wide-ok
 header = b"\x89PNG\r\n\x1a\n"
 with open("fake.png", "wb") as f:
     f.write(header + bytes([0, 0, 0, 13]) + "데이터".encode("utf-8"))
@@ -671,7 +671,7 @@ with open("fake.png", "rb") as f:
     print(f.read().decode("utf-8"))
 ```
 
-```text
+```text wide-ok
 b'\x89PNG\r\n\x1a\n'
 True 8
 b'\x00\x00\x00\r\xeb\x8d\xb0\xec\x9d\xb4\xed\x84\xb0' 13
@@ -686,7 +686,7 @@ b'\x89PNG'
 
 이진 모드와 텍스트 모드를 섞어 쓰면 오류가 난다.
 
-```python
+```python wide-ok
 with open("fake.png", "rb") as f:
     data = f.read()
 print(type(data), data[0], data[1:4])
@@ -694,7 +694,7 @@ with open("copy.png", "wb") as f:
     f.write("문자열")
 ```
 
-```text
+```text wide-ok
 <class 'bytes'> 137 b'PNG'
 Traceback (most recent call last):
   File "bin_err.py", line 5, in <module>
@@ -711,12 +711,12 @@ TypeError: a bytes-like object is required, not 'str'
 
 `f.tell()`은 현재 파일 위치를, `f.seek(오프셋, 기준)`은 파일 위치를 옮긴다. 기준이 0이면 파일의 처음, 1이면 현재 위치, 2이면 파일의 끝에서 센다. 5.1절의 `f.seek(0)`은 처음으로 돌아가는 것이고, `f.seek(-9, 2)`는 파일 끝에서 9바이트 앞으로 옮기는 것이다.
 
-```text
-바이트 위치  0                       8           12                          21
-             ├─────서명 8바이트──────┼──길이 4───┼──"데이터" UTF-8 9바이트───┤
+```text wide-ok
+byte offset  0                       8           12                          21
+             ├──signature, 8 bytes───┼─length 4──┼──"데이터" UTF-8, 9 bytes──┤
               89 50 4E 47 0D 0A 1A 0A 00 00 00 0D EB 8D B0 EC 9D B4 ED 84 B0
              ▲                                   ▲                           ▲
-          seek(0)                           seek(-9, 2)                   파일 끝
+          seek(0)                           seek(-9, 2)                 end of file
 ```
 
 *그림 2. 21바이트 파일에서 seek()가 옮기는 파일 위치*
@@ -733,7 +733,7 @@ def copy_file(src_path, dst_path, chunk_size=4):
     with open(src_path, "rb") as src, open(dst_path, "wb") as dst:
         while True:
             chunk = src.read(chunk_size)
-            if not chunk:               # 빈 bytes면 파일 끝이다
+            if not chunk:               # empty bytes means end of file
                 break
             dst.write(chunk)
             count += 1
@@ -826,7 +826,7 @@ True
 
 `Path`는 폴더를 만들고, 폴더 안을 살피고, 파일을 읽고 쓰고 지우는 메서드를 가진다 [8].
 
-```python
+```python wide-ok
 from pathlib import Path
 
 folder = Path("data") / "2024"
@@ -844,7 +844,7 @@ print(sorted([p.name for p in folder.iterdir()]))
 print((folder / "a.txt").stat().st_size)
 ```
 
-```text
+```text wide-ok
 ['a.txt', 'b.txt', 'c.csv']
 ['a.txt', 'b.txt']
 a.txt의 내용
@@ -874,7 +874,7 @@ True True
 
 ### 7.2 csv.writer와 csv.reader
 
-```python
+```python wide-ok
 import csv
 
 rows = [
@@ -891,7 +891,7 @@ with open("scores.csv", encoding="utf-8", newline="") as f:
     print(repr(f.read()))
 ```
 
-```text
+```text wide-ok
 '이름,점수,메모\r\nKim,85,성실함\r\n"Lee, Jr.",92,"별명은 ""번개"""\r\nPark,78,"두 줄\n메모"\r\n'
 ```
 
@@ -915,7 +915,7 @@ with open("scores.csv", encoding="utf-8", newline="") as f:
 print(lines[2].split(","))
 ```
 
-```text
+```text wide-ok
 ['이름', '점수', '메모']
 ['Kim', '85', '성실함']
 ['Lee, Jr.', '92', '별명은 "번개"']
@@ -995,7 +995,7 @@ JSON의 문자열은 반드시 큰따옴표로 감싸고, 참과 거짓은 소�
 
 `json.dump(값, 파일)`은 파이썬 값을 JSON 텍스트로 파일에 쓰고, `json.load(파일)`은 파일의 JSON 텍스트를 읽어 파이썬 값으로 돌려준다. 파일 대신 문자열을 주고받는 `json.dumps()`와 `json.loads()`도 있다(이름 끝의 `s`는 string의 뜻). JSON 파일은 UTF-8로 쓰고 읽는다 [5].
 
-```python
+```python wide-ok
 import json
 
 profile = {
@@ -1019,7 +1019,7 @@ with open("profile.json", encoding="utf-8") as f:
 print(loaded == profile, type(loaded["scores"]))
 ```
 
-```text
+```text wide-ok
 {"name": "\ud64d\uae38\ub3d9", "age": 20, "scores": [85, 92], "graduated": false, "advisor": null}
 {"name": "홍길동", "age": 20, "scores": [85, 92], "graduated": false, "advisor": null}
 {
@@ -1146,7 +1146,7 @@ False
 
 3. **with문:** 다음 코드에서 `f.write()` 다음 줄의 `int("x")`에서 오류가 나 프로그램이 멈추었다. `with`문을 쓰지 않고 `f = open(...)`과 `f.close()`로 같은 일을 했다면 무엇이 달라지는지 설명하라.
 
-   ```python
+   ```python wide-ok
    with open("out.txt", "w", encoding="utf-8") as f:
        f.write("결과\n")
        n = int("x")

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -35,7 +35,7 @@
 
 **Code:**
 
-```python
+```python wide-ok
 import math
 
 class Circle:
@@ -64,7 +64,7 @@ print("원의 둘레=", c1.calcCircum())
 
 **Output:**
 
-```text
+```text wide-ok
 원의 반지름= 10
 원의 넓이= 314.1592653589793
 원의 둘레= 62.83185307179586
@@ -107,7 +107,7 @@ When the setter changes the radius to 2.5, the area and circumference are comput
 
 **Code:**
 
-```python
+```python wide-ok
 class BankAccount:
     def __init__(self):
         self.__balance = 0             # every new account starts with 0
@@ -129,7 +129,7 @@ a.withdraw(10)
 
 **Output:**
 
-```text
+```text wide-ok
 통장에 100원이 입금되었음
 통장에서 10원이 출금되었음
 ```
@@ -140,7 +140,7 @@ a.withdraw(10)
 
 > **Caution:** This `withdraw()` withdraws even an amount larger than the balance, making the balance negative. To behave like a real account, it must check the balance before withdrawing. Because the balance is private, putting this check in the single place `withdraw()` applies it to every withdrawal.
 
-```python
+```python wide-ok
 class BankAccount:
     def __init__(self):
         self.__balance = 0
@@ -164,7 +164,7 @@ print("잔액:", a.withdraw(10))
 print("잔액:", a.withdraw(500))
 ```
 
-```text
+```text wide-ok
 통장에 100원이 입금되었음
 잔액: 100
 통장에서 10원이 출금되었음
@@ -251,7 +251,7 @@ Lucky 5
 
 **Code:**
 
-```python
+```python wide-ok
 class Box:
     def __init__(self, width=0, length=0, height=0):
         self.__width = width
@@ -280,7 +280,7 @@ print('상자의 부피는', box.getVolume())
 
 **Output:**
 
-```text
+```text wide-ok
 (100, 100, 100)
 상자의 부피는 1000000
 ```

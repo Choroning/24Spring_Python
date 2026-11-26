@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -33,7 +33,7 @@
 
 **Code:**
 
-```python
+```python wide-ok
 class Employee:
     def __init__(self, name, salary):
         self.name = name
@@ -63,7 +63,7 @@ print("총 급여: " + str(total) + "원")
 
 **Output:**
 
-```text
+```text wide-ok
 Kim: 3000000원
 Lee: 5000000원
 총 급여: 8000000원
@@ -122,7 +122,7 @@ C.f > A.f > B.g
 
 **Code:**
 
-```python
+```python wide-ok
 import math
 from abc import ABC, abstractmethod
 
@@ -172,7 +172,7 @@ print(isinstance(Square(3), Rectangle), issubclass(Square, Shape))
 
 **Output:**
 
-```text
+```text wide-ok
 Circle: 넓이 7.07, 둘레 9.42
 Square: 넓이 9.00, 둘레 12.00
 Rectangle: 넓이 10.00, 둘레 14.00
@@ -277,7 +277,7 @@ Base.setup
 
 **Code:**
 
-```python
+```python wide-ok
 import sys
 
 def save_report(lines, out):
@@ -310,7 +310,7 @@ print(w2.chars)
 
 **Output:**
 
-```text
+```text wide-ok
 1분기 매출 120
 2분기 매출 150
 ['1분기 매출 120\n', '2분기 매출 150\n']
@@ -335,7 +335,7 @@ print(w2.chars)
 
 **Code:**
 
-```python
+```python wide-ok
 class Song:
     def __init__(self, title, seconds):
         self.title = title
@@ -376,7 +376,7 @@ print(len(p), bool(Playlist("빈 목록")))
 
 **Output:**
 
-```text
+```text wide-ok
 출근길 (3곡, 10분 44초)
 Song C
 3 False

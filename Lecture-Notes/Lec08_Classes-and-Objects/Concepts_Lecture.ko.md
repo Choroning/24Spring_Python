@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 관련된 데이터를 여러 리스트에 나누어 저장할 때 생기는 문제를 설명하고 데이터를 하나로 묶는 방법을 비교할 수 있다
@@ -80,12 +80,12 @@ Park 20 181
 ```
 
 ```text
-           0        1        2             인덱스
+           0        1        2             index
 names    [ "Kim",   "Lee",   "Park" ]
 ages     [ 30,      50,      20     ]
 heights  [ 175,     168,     181    ]
            ▲
-           └── 인덱스 0의 세 값이 한 사람(Kim)의 정보이다
+           └── the three values at index 0 are one person's (Kim's) record
 ```
 
 *그림 1. 같은 인덱스로 한 사람의 정보를 나타내는 병렬 리스트*
@@ -111,8 +111,8 @@ heights  [ 175,     168,     181    ]
 ```python
 def bubble_sort(a):
     n = len(a)
-    for p in range(n - 1):             # p+1회전
-        for i in range(n - 1 - p):     # 이웃한 a[i]와 a[i+1]을 비교한다
+    for p in range(n - 1):             # pass p+1
+        for i in range(n - 1 - p):     # compare neighbours a[i], a[i+1]
             if a[i] > a[i + 1]:
                 a[i], a[i + 1] = a[i + 1], a[i]
         print("pass", p + 1, ":", a)
@@ -137,7 +137,7 @@ pass 4 : [1, 3, 4, 5, 7]
 
 정렬 함수를 만드는 방법은 여러 가지이다. 다음 `sort_func_v1`은 이웃한 요소만 비교하는 대신 모든 인덱스 쌍 `(i, j)`를 비교하여, `list_[i] < list_[j]`이면 두 요소를 교환하는 더 단순한 방법이다.
 
-```python
+```python wide-ok
 def sort_func_v1(list_):
     temp = 0
     for i in range(len(list_)):
@@ -160,7 +160,7 @@ for i in range(num_p):
 sort_func_v1(age_list)
 ```
 
-```text
+```text wide-ok
 숫자를 입력하시오: 30
 숫자를 입력하시오: 50
 숫자를 입력하시오: 20
@@ -272,7 +272,7 @@ print(names)
 ```python
 people = [["Kim", 30, 175], ["Lee", 50, 168], ["Park", 20, 181]]
 
-people.sort(key=lambda p: p[1])     # 1번 열(나이)을 기준으로 행을 정렬한다
+people.sort(key=lambda p: p[1])     # sort the rows by age (column 1)
 for p in people:
     print(p[0], p[1], p[2])
 ```
@@ -370,10 +370,10 @@ graph LR
 클래스는 `class` 키워드로 정의하며, 클래스 안에 메서드들을 `def`로 정의한다.
 
 ```python
-class 클래스_이름:
-    def 메서드1(self, ...):
+class ClassName:
+    def method1(self, ...):
         ...
-    def 메서드2(self, ...):
+    def method2(self, ...):
         ...
 ```
 
@@ -434,11 +434,11 @@ myCar  ──▶ [Car] speed = 60, color = "blue",   model = "E-class"
 
 ```python
 class Car:
-    wheels = 4                 # 클래스 변수
-    count = 0                  # 클래스 변수
+    wheels = 4                 # class variable
+    count = 0                  # class variable
 
     def __init__(self, model):
-        self.model = model     # 인스턴스 변수
+        self.model = model     # instance variable
         Car.count += 1
 
 a = Car("A6")
@@ -464,9 +464,9 @@ print(a.__dict__, b.__dict__)
 
 클래스 변수가 리스트처럼 가변 객체이면, 대입이 아니라 메서드로 그 내용을 바꾸므로 모든 객체가 같은 리스트를 바꾸게 된다. 객체마다 따로 기록하려던 내용이 섞이는 흔한 실수이다 [3].
 
-```python
+```python wide-ok
 class Club:
-    members = []               # 모든 Club 객체가 함께 쓰는 리스트
+    members = []               # a list shared by every Club object
 
     def __init__(self, name):
         self.name = name
@@ -482,7 +482,7 @@ print(a.members)
 print(b.members is a.members)
 ```
 
-```text
+```text wide-ok
 ['민수', '지영']
 True
 ```
@@ -519,7 +519,7 @@ class Counter:
 
 ### 4.2 객체 생성과 메서드 호출
 
-```python
+```python wide-ok
 a = Counter()
 
 a.reset()
@@ -527,12 +527,12 @@ a.increment()
 print("카운터 a의 값은", a.get())
 ```
 
-```text
+```text wide-ok
 카운터 a의 값은 1
 ```
 
 ```text
-a ──▶ ┌───────────────┐         Counter 클래스
+a ──▶ ┌───────────────┐         class Counter
       │ count │   1   │  ─────▶  reset(), increment(), get()
       └───────────────┘
 ```
@@ -551,7 +551,7 @@ a ──▶ ┌───────────────┐         Counter 
 메서드를 정의할 때는 매개변수에 `self`가 있지만, 호출할 때는 `a.increment()`처럼 `self`에 해당하는 인수를 쓰지 않는다. `a.increment()`는 파이썬이 다음과 같이 바꾸어 실행하기 때문이다 [3].
 
 ```python
-Counter.increment(a)     # a.increment()와 같다: self에 a가 전달된다
+Counter.increment(a)     # same as a.increment(): a is passed to self
 ```
 
 즉 점 앞의 객체 `a`가 첫 번째 인수로 자동 전달되어 매개변수 `self`에 들어간다. 그래서 메서드 안의 `self.count`는 메서드를 호출한 바로 그 객체의 `count`이다. 같은 메서드라도 `b.increment()`로 호출하면 `self`는 `b`가 된다.
@@ -626,8 +626,8 @@ b ──▶ ┌───────────────┐
 공장에서 막 나온 자동차에 도색 작업자가 색을 입힌 뒤 출고하는 것처럼, 생성자는 새로 만들어진 객체를 사용할 수 있는 상태로 준비한다. `__init__`의 앞뒤에는 밑줄이 두 개씩 붙는다.
 
 ```python
-class 클래스_이름:
-    def __init__(self, ...):    # 생성자: 객체의 초기화를 담당한다
+class ClassName:
+    def __init__(self, ...):    # constructor: initializes the object
         ...
 ```
 
@@ -644,7 +644,7 @@ class Counter:
     def get(self):
         return self.count
 
-c = Counter()          # 여기서 __init__이 실행된다
+c = Counter()          # __init__ runs here
 c.increment()
 print(c.get())
 ```
@@ -661,7 +661,7 @@ print(c.get())
 
 생성자에 매개변수를 더하면 객체마다 다른 초기값을 줄 수 있다. 객체를 만들 때 클래스 이름 뒤의 괄호에 넣은 인수가 `self` 다음의 매개변수에 차례로 전달된다.
 
-```python
+```python wide-ok
 class Car:
     def __init__(self, speed, color, model):
         self.speed = speed
@@ -682,7 +682,7 @@ myCar.drive()
 print("자동차의 속도는", myCar.speed)
 ```
 
-```text
+```text wide-ok
 자동차 객체를 생성하였습니다.
 자동차의 속도는 0
 자동차의 색상은 blue
@@ -710,9 +710,9 @@ print("자동차의 속도는", myCar.speed)
 ```python
 class Television:
     def __init__(self, channel, volume, on):
-        self.channel = channel      # 인스턴스 변수 정의
-        self.volume = volume        # 인스턴스 변수 정의
-        self.on = on                # 인스턴스 변수 정의
+        self.channel = channel      # instance variable definition
+        self.volume = volume        # instance variable definition
+        self.on = on                # instance variable definition
 
     def show(self):
         print(self.channel, self.volume, self.on)
@@ -848,7 +848,7 @@ True
 
 내장 함수 `len()`은 객체의 `__len__()`을 호출한다. `__len__()`을 정의하면 `len()`을 쓸 수 있을 뿐 아니라, 참거짓을 직접 정하는 특수 메서드 `__bool__()`이 없는 한 조건식에서 길이가 0인 객체가 거짓으로 판단된다(4강 2.1절) [4].
 
-```pycon
+```pycon wide-ok
 >>> class Bag:
 ...     def __init__(self):
 ...         self.items = []
@@ -951,7 +951,7 @@ class Student:
 obj = Student()
 print(obj.__dict__)
 print(obj._Student__age)
-obj.__age = 100            # 클래스 정의 밖이므로 이름이 바뀌지 않는다
+obj.__age = 100            # outside a class body: no name mangling
 print(obj.__age)
 print(obj.__dict__)
 ```
@@ -1008,12 +1008,12 @@ Hong
 
 설정자를 두면 값을 저장하기 전에 올바른지 검사할 수 있다. 다음 `setAge()`는 음수 나이를 거부한다. 생성자도 이 설정자를 거치게 하면 처음 만들 때의 값도 같은 규칙으로 검사된다.
 
-```python
+```python wide-ok
 class Student:
     def __init__(self, name=None, age=0):
         self.__name = name
         self.__age = 0
-        self.setAge(age)            # 설정자의 검사를 재사용한다
+        self.setAge(age)            # reuse the check in the setter
 
     def getAge(self):
         return self.__age
@@ -1029,7 +1029,7 @@ s.setAge(-5)
 print(s.getAge())
 ```
 
-```text
+```text wide-ok
 나이는 음수일 수 없습니다.
 20
 ```
@@ -1055,11 +1055,11 @@ class Person:
 
 people = [Person("Kim", 30, 175), Person("Lee", 50, 168), Person("Park", 20, 181)]
 
-people.sort(key=lambda p: p.age)     # 나이순으로 정렬한다
+people.sort(key=lambda p: p.age)     # sort by age
 for p in people:
     print(p.name, p.age, p.height)
 
-people.sort(key=lambda p: p.name)    # 이름순으로 정렬한다
+people.sort(key=lambda p: p.name)    # sort by name
 for p in people:
     print(p.name, p.age, p.height)
 ```

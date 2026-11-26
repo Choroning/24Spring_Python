@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 상속으로 기존 클래스를 확장하는 하위 클래스를 정의하고, 속성을 찾는 과정이 객체에서 하위 클래스, 상위 클래스로 진행됨을 설명할 수 있다
@@ -62,7 +62,7 @@
 
 [8강](../Lec08_Classes-and-Objects/Concepts_Lecture.ko.md)에서는 사람의 정보를 클래스로 묶었다. 학교의 정보를 다루는 프로그램이라면 사람 가운데서도 학생과 교수를 구분해야 한다. 학생은 사람이 가진 이름과 나이에 더해 학번을 가지고 공부를 한다. 교수는 이름과 나이에 더해 전공을 가진다. 지금까지 배운 방법만으로 학생 클래스를 만들면 다음과 같다.
 
-```python
+```python wide-ok
 class Person:
     def __init__(self, name, age):
         self.name = name
@@ -116,13 +116,13 @@ flowchart BT
 하위 클래스는 `class` 문에서 클래스 이름 뒤의 괄호에 상위 클래스를 적어 정의한다.
 
 ```python
-class 하위클래스(상위클래스):
-    본체
+class SubClass(SuperClass):
+    body
 ```
 
 1.1절의 `Student`를 상속으로 다시 쓰면 다음과 같다.
 
-```python
+```python wide-ok
 class Person:
     def __init__(self, name, age):
         self.name = name
@@ -149,7 +149,7 @@ print(Student.__bases__)
 print(Person.__bases__)
 ```
 
-```text
+```text wide-ok
 이름: Kim, 나이: 45
 이름: Lee, 나이: 20
 Lee 학생이 공부한다
@@ -187,18 +187,18 @@ True
 ```
 
 ```text
-s.introduce 를 찾는 과정
+Looking up s.introduce
 
-  ① 객체 s의 __dict__       {'name', 'age', 'student_id'}     없음
+  (1) __dict__ of object s  {'name', 'age', 'student_id'}     not found
           │
           ▼
-  ② 클래스 Student          __init__, study                   없음
+  (2) class Student         __init__, study                   not found
           │
           ▼
-  ③ 상위 클래스 Person      __init__, introduce               있음 → Person.introduce를 사용
+  (3) superclass Person     __init__, introduce               found → use Person.introduce
           │
           ▼
-  ④ object                  (③에서 찾았으므로 보지 않음)
+  (4) object                (not examined, found at (3))
 ```
 
 *그림 2. 학생 객체에서 introduce를 찾는 순서*
@@ -221,13 +221,13 @@ s.introduce 를 찾는 과정
 
 학생의 자기소개에는 학번이 먼저 나오게 하려면 `Student`에 `introduce()`를 새로 정의한다.
 
-```python
+```python wide-ok
 class Student(Person):
     def __init__(self, name, age, student_id):
         super().__init__(name, age)
         self.student_id = student_id
 
-    def introduce(self):                       # 재정의
+    def introduce(self):                       # overriding
         return "학번: " + self.student_id + ", 이름: " + self.name
 
 p = Person("Kim", 45)
@@ -237,7 +237,7 @@ print(s.introduce())
 print(Person.introduce(s))
 ```
 
-```text
+```text wide-ok
 이름: Kim, 나이: 45
 학번: 2024001, 이름: Lee
 이름: Lee, 나이: 20
@@ -253,7 +253,7 @@ print(Person.introduce(s))
 
 2.1절의 재정의는 상위 클래스의 동작을 **대체**한다. 상위 클래스의 동작을 그대로 쓰면서 무엇인가를 **덧붙이고** 싶을 때가 더 많다. 이때 하위 클래스의 메서드 안에서 `super()`를 통해 상위 클래스의 같은 메서드를 호출한다.
 
-```python
+```python wide-ok
 class Student(Person):
     def __init__(self, name, age, student_id):
         super().__init__(name, age)
@@ -274,7 +274,7 @@ print(Student("Lee", 20, "2024001").introduce())
 print(Professor("Park", 52, "Computer Science").introduce())
 ```
 
-```text
+```text wide-ok
 이름: Lee, 나이: 20, 학번: 2024001
 이름: Park, 나이: 52, 전공: Computer Science
 ```
@@ -297,7 +297,7 @@ class Person:
 
 class Student(Person):
     def __init__(self, name, age, student_id):
-        self.student_id = student_id         # super().__init__()을 빠뜨림
+        self.student_id = student_id         # super().__init__() is missing
 
 s = Student("Lee", 20, "2024001")
 print(s.__dict__)
@@ -317,7 +317,7 @@ AttributeError: 'Student' object has no attribute 'name'
 
 반대로 하위 클래스가 `__init__()`을 정의하지 않으면 1.4절의 탐색에 따라 상위 클래스의 `__init__()`이 쓰인다. 다음 `inherit_init.py`에서 `Student`는 `study()`만 더했다.
 
-```python
+```python wide-ok
 class Person:
     def __init__(self, name, age):
         self.name = name
@@ -332,7 +332,7 @@ print(s.study())
 t = Student("Choi", 21, "2024002")
 ```
 
-```text
+```text wide-ok
 Lee 학생이 공부한다
 Traceback (most recent call last):
   File "inherit_init.py", line 12, in <module>
@@ -415,7 +415,7 @@ True 0
 
 다음 프로그램은 원, 직사각형, 삼각형을 `Shape`의 하위 클래스로 정의하고, 세 도형을 한 리스트에 담아 같은 코드로 처리한다.
 
-```python
+```python wide-ok
 import math
 
 class Shape:
@@ -463,7 +463,7 @@ for s in shapes:
 print(round(total, 2))
 ```
 
-```text
+```text wide-ok
 원의 넓이는 3.14
 직사각형의 넓이는 12
 삼각형의 넓이는 15.0
@@ -497,7 +497,7 @@ print(len("hello"), len([1, 2, 3]), len({"a": 1}), len(range(10)))
 
 이름은 "오리처럼 걷고 오리처럼 꽥꽥거리면 오리이다"라는 표현에서 왔다. 다음 `duck.py`의 세 클래스는 서로 상속 관계가 없다.
 
-```python
+```python wide-ok
 class Duck:
     def speak(self):
         return "꽥꽥"
@@ -521,7 +521,7 @@ for x in [Duck(), Robot(), Person("Kim")]:
 make_it_speak(42)
 ```
 
-```text
+```text wide-ok
 꽥꽥
 삐빅
 안녕하세요, Kim입니다
@@ -593,7 +593,7 @@ True False
 
 파이썬의 클래스는 상위 클래스를 둘 이상 가질 수 있다. 이것을 **다중 상속(multiple inheritance)** 이라고 하며, `class 하위클래스(상위클래스1, 상위클래스2):`처럼 괄호 안에 상위 클래스를 쉼표로 나열한다.
 
-```python
+```python wide-ok
 class Flyer:
     def fly(self):
         return "날아간다"
@@ -617,7 +617,7 @@ print(d.move())
 print(Duck.__mro__)
 ```
 
-```text
+```text wide-ok
 날아간다 헤엄친다
 하늘로 이동한다
 (<class '__main__.Duck'>, <class '__main__.Flyer'>, <class '__main__.Swimmer'>, <class 'object'>)
@@ -699,7 +699,7 @@ L[X] = X + \mathrm{merge}(L[P_1], L[P_2], \ldots, [P_1, P_2, \ldots])
 
 2.2절에서 `super()`는 "현재 클래스의 다음 클래스부터" 찾는다고 했다. 여기서 "다음"은 바로 위의 상위 클래스가 아니라 **처음 메서드를 호출한 객체의 MRO에서 현재 클래스의 다음 클래스**이다. 다이아몬드의 모든 클래스가 생성자에서 `super().__init__()`을 호출하는 다음 프로그램으로 확인한다.
 
-```python
+```python wide-ok
 class A:
     def __init__(self):
         print("A.__init__")
@@ -727,7 +727,7 @@ print("---")
 B()
 ```
 
-```text
+```text wide-ok
 D.__init__ 시작
 B.__init__ 시작
 C.__init__ 시작
@@ -822,7 +822,7 @@ TypeError: Cannot create a consistent method resolution order (MRO) for bases X,
 
 3.1절의 `Shape.area()`는 0을 반환했다. 하위 클래스가 `area()`를 재정의하지 않으면 모든 도형의 넓이가 조용히 0이 되어, 잘못을 알아채기 어렵다. 상위 클래스의 메서드에서 `NotImplementedError` 예외를 일으키게 하면 적어도 호출할 때 알 수 있다.
 
-```python
+```python wide-ok
 class Shape:
     def area(self):
         raise NotImplementedError("하위 클래스가 area()를 정의해야 한다")
@@ -831,7 +831,7 @@ class Square(Shape):
     def __init__(self, side):
         self.side = side
 
-    def are(self):                     # 이름을 잘못 썼다
+    def are(self):                     # misspelled name
         return self.side ** 2
 
 sq = Square(3)
@@ -839,7 +839,7 @@ print("객체 생성 성공")
 print(sq.area())
 ```
 
-```text
+```text wide-ok
 객체 생성 성공
 Traceback (most recent call last):
   File "not_implemented.py", line 14, in <module>
@@ -858,7 +858,7 @@ NotImplementedError: 하위 클래스가 area()를 정의해야 한다
 
 표준 모듈 `abc`의 `ABC` 클래스를 상속하고, 하위 클래스가 반드시 정의해야 할 메서드 앞에 `@abstractmethod`를 붙인다 [5]. `def` 위의 `@이름` 줄을 **데코레이터(decorator)** 라고 하며, 바로 아래에 정의한 함수에 정해진 처리를 덧씌운다. `@abstractmethod`는 그 메서드를 **추상 메서드(abstract method)** 로 표시한다.
 
-```python
+```python wide-ok
 from abc import ABC, abstractmethod
 
 class Shape(ABC):
@@ -881,7 +881,7 @@ print(isinstance(Square(3), Shape))
 Shape()
 ```
 
-```text
+```text wide-ok
 Square의 넓이: 9
 True
 Traceback (most recent call last):
@@ -940,7 +940,7 @@ TypeError: Can't instantiate abstract class BadSquare without an implementation 
 
 > **용어 정의:** **합성(composition)** 은 한 클래스의 객체가 다른 클래스의 객체를 인스턴스 변수로 가지고, 필요한 일을 그 객체에 맡겨(위임하여) 기능을 구성하는 방식이다.
 
-```python
+```python wide-ok
 class Engine:
     def __init__(self, horsepower):
         self.horsepower = horsepower
@@ -952,7 +952,7 @@ class Engine:
 class Car:
     def __init__(self, model, horsepower):
         self.model = model
-        self.engine = Engine(horsepower)     # 자동차가 엔진을 가진다
+        self.engine = Engine(horsepower)     # a Car has an Engine
 
     def start(self):
         self.engine.start()
@@ -963,7 +963,7 @@ print(c.start(), c.engine.running)
 print(isinstance(c, Engine))
 ```
 
-```text
+```text wide-ok
 A6 출발 (265마력) True
 False
 ```
@@ -994,7 +994,7 @@ s.push(1)
 s.push(2)
 s.push(3)
 print(s.peek(), len(s))
-s.insert(0, 99)          # 스택에 없어야 할 연산
+s.insert(0, 99)          # an operation a stack should not have
 print(s)
 print(s.pop(0))
 ```
@@ -1237,7 +1237,7 @@ TypeError: '<=' not supported between instances of 'Version' and 'Version'
 
 객체의 진릿값은 다음 순서로 정해진다 [6]. 클래스에 `__bool__()`이 있으면 그 반환값을 쓰고, 없으면 `__len__()`의 결과가 0이 아닌지를 보며, 둘 다 없으면 모든 객체가 참이다. 8강 6.5절의 `Bag`은 두 번째 경우였다.
 
-```python
+```python wide-ok
 class Playlist:
     def __init__(self, name, songs):
         self.name = name
@@ -1264,7 +1264,7 @@ if not e:
     print(e.name + "은 비어 있다")
 ```
 
-```text
+```text wide-ok
 2 0
 아침 (2곡)
 아침 (2곡)
@@ -1281,7 +1281,7 @@ True False
 
 `__bool__()`이 `__len__()`보다 먼저 쓰인다는 것은 두 메서드가 서로 다른 답을 내는 클래스로 확인할 수 있다.
 
-```python
+```python wide-ok
 class Wallet:
     def __init__(self, balance, history):
         self.balance = balance
@@ -1421,7 +1421,7 @@ TypeError: unsupported operand type(s) for +: 'Vector' and 'int'
 
 1. **속성 탐색:** 다음 코드의 출력을 쓰고, `c.who()`에서 `who`와 `self.name()`을 각각 어느 클래스에서 찾는지 설명하라.
 
-   ```python
+   ```python wide-ok
    class A:
        def who(self):
            return "A가 정의한 who, 이름은 " + self.name()

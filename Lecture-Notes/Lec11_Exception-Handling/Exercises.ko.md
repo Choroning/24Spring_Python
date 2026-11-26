@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 연습 문제 1과 3은 트레이스백과 실행 순서를 읽는 문제이고, 연습 문제 2, 4, 5는 `try`문으로 입력, 계산, 파일의 실패를 처리하는 문제이다. 연습 문제 6~8은 사용자 정의 예외, 예외의 연결, 컨텍스트 관리자를 직접 만드는 문제이다.
 
@@ -63,7 +63,7 @@ ValueError: invalid literal for int() with base 10: '7O'
 
 **실행 예시:** 고친 프로그램의 출력이다.
 
-```text
+```text wide-ok
 Kim: A
 Lee: B
 Park: 점수 오류('7O')
@@ -81,7 +81,7 @@ Park: 점수 오류('7O')
 
 **실행 예시:** `삼월`, `13`, `3`을 차례로 입력한 결과이다.
 
-```text
+```text wide-ok
 월을 입력하시오 (1~12): 삼월
 정수를 입력해야 한다: '삼월'
 월을 입력하시오 (1~12): 13
@@ -100,7 +100,7 @@ Park: 점수 오류('7O')
 
 **문제:** 다음 프로그램의 출력을 실행하지 않고 쓰라. `print(..., end=" ")`는 줄을 바꾸지 않고 공백 하나를 출력한다.
 
-```python
+```python wide-ok
 def check(x):
     try:
         print("가", end=" ")
@@ -142,7 +142,7 @@ except TypeError:
 
 **실행 예시:**
 
-```text
+```text wide-ok
 3 + 4 => 7.0
 10 / 4 => 2.5
 1 / 0 => 오류: 0으로 나눌 수 없다
@@ -192,7 +192,7 @@ abc * 2 => 오류: could not convert string to float: 'abc'
 
 **실행 예시:**
 
-```text
+```text wide-ok
 {'name': 'Kim', 'age': 20} -> 통과
 {'name': '', 'age': 20} -> 빈 칸: name
 {'name': 'Lee', 'age': 200} -> 검증 실패: age: 값 200, 허용 범위 0~150
@@ -223,7 +223,7 @@ abc * 2 => 오류: could not convert string to float: 'abc'
 
 **실행 예시:**
 
-```text
+```text wide-ok
 ('example.com', 8080)
 설정 오류: port는 정수여야 한다: 'eighty' | 원인: ValueError
 설정 오류: port 설정이 없다 | 원인: KeyError
@@ -248,7 +248,7 @@ abc * 2 => 오류: could not convert string to float: 'abc'
 
 **실행 예시:**
 
-```text
+```text wide-ok
 [70, 80]
 롤백: ValueError
 이체 실패: 잔액 부족

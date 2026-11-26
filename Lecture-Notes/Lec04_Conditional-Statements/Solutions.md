@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -34,7 +34,7 @@
 
 **Code:**
 
-```python
+```python wide-ok
 age = int(input("나이를 입력하시오: "))
 if age >= 15:
     print("이 영화를 보실 수 있습니다.")
@@ -48,19 +48,19 @@ else:
 
 **Output:**
 
-```text
+```text wide-ok
 나이를 입력하시오: 19
 이 영화를 보실 수 있습니다.
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 14
 이 영화를 보실 수 없습니다.
 ```
 
 If the boundary value 15 is entered, `15 >= 15` is true, so the user may watch.
 
-```text
+```text wide-ok
 나이를 입력하시오: 15
 이 영화를 보실 수 있습니다.
 ```
@@ -86,7 +86,7 @@ If the boundary value 15 is entered, `15 >= 15` is true, so the user may watch.
 
 **Code:**
 
-```python
+```python wide-ok
 import turtle
 t = turtle.Turtle()
 t.shape("turtle")
@@ -145,7 +145,7 @@ turtle.done()
 
 **Code:**
 
-```python
+```python wide-ok
 import random
 
 print("동전 던지기 게임을 시작합니다.")
@@ -164,20 +164,20 @@ print("게임이 종료되었습니다.")
 
 **Output:** Each run gives one of the two at random.
 
-```text
+```text wide-ok
 동전 던지기 게임을 시작합니다.
 앞면입니다.
 게임이 종료되었습니다.
 ```
 
-```text
+```text wide-ok
 동전 던지기 게임을 시작합니다.
 뒷면입니다.
 게임이 종료되었습니다.
 ```
 
 > **Note:** To extend the program into a game in which the user guesses the face, read the user's prediction as an integer after tossing the coin and compare it with `coin` ("Heads is 0 and tails is 1. Which face came up?", "Correct.", "Wrong.").
-> ```python
+> ```python wide-ok
 > import random
 >
 > print("동전 던지기 게임을 시작합니다.")
@@ -189,7 +189,7 @@ print("게임이 종료되었습니다.")
 >     print("틀렸습니다.")
 > print("게임이 종료되었습니다.")
 > ```
-> ```text
+> ```text wide-ok
 > 동전 던지기 게임을 시작합니다.
 > 앞면은 0, 뒷면은 1입니다. 어느 면이 나왔을까요? 1
 > 맞았습니다.
@@ -210,7 +210,7 @@ print("게임이 종료되었습니다.")
 
 **Code:**
 
-```python
+```python wide-ok
 import random
 time = random.randint(1, 24)
 print("좋은 아침입니다. 지금 시각은 " + str(time) + "시 입니다.")
@@ -235,19 +235,19 @@ else:
 
 **Output:** The time and weather change on every run. The following are three example runs.
 
-```text
+```text wide-ok
 좋은 아침입니다. 지금 시각은 7시 입니다.
 현재 날씨가 화창합니다.
 종달새가 노래를 한다.
 ```
 
-```text
+```text wide-ok
 좋은 아침입니다. 지금 시각은 1시 입니다.
 현재 날씨가 화창하지 않습니다.
 종달새가 노래를 하지 않는다.
 ```
 
-```text
+```text wide-ok
 좋은 아침입니다. 지금 시각은 9시 입니다.
 현재 날씨가 화창합니다.
 종달새가 노래를 하지 않는다.
@@ -271,7 +271,7 @@ In the third run the weather is sunny, but 9 o'clock does not satisfy `time < 9`
 
 **Code:**
 
-```python
+```python wide-ok
 id = "ilovepython"
 s = input("아이디를 입력하시오: ")
 if s == id:
@@ -285,19 +285,19 @@ else:
 
 **Output:**
 
-```text
+```text wide-ok
 아이디를 입력하시오: ilovepython
 환영합니다.
 ```
 
-```text
+```text wide-ok
 아이디를 입력하시오: iloveruby
 아이디를 찾을 수 없습니다.
 ```
 
 String comparison distinguishes uppercase from lowercase, so entering `ILovePython` does not match either.
 
-```text
+```text wide-ok
 아이디를 입력하시오: ILovePython
 아이디를 찾을 수 없습니다.
 ```
@@ -323,7 +323,7 @@ String comparison distinguishes uppercase from lowercase, so entering `ILovePyth
 
 **Code:**
 
-```python
+```python wide-ok
 import turtle
 t = turtle.Turtle()
 t.shape("turtle")
@@ -391,7 +391,7 @@ The y-coordinate of the vertex (50, 86.6) of the equilateral triangle is its hei
 
 **Code:**
 
-```python
+```python wide-ok
 import random
 val = random.randint(1, 10)
 guess = int(input("1~10: "))
@@ -411,19 +411,19 @@ print("답은 %s입니다." % val)
 
 **Output:** The answer changes on every run. The following are three runs in which the answer was 4, 9, and 6.
 
-```text
+```text wide-ok
 1~10: 7
 입력 값보다 작습니다.
 답은 4입니다.
 ```
 
-```text
+```text wide-ok
 1~10: 2
 입력 값보다 큽니다.
 답은 9입니다.
 ```
 
-```text
+```text wide-ok
 1~10: 6
 맞습니다.
 답은 6입니다.
@@ -484,7 +484,7 @@ flowchart TD
 
 **Code:**
 
-```python
+```python wide-ok
 priceA = 2500    # price of one americano
 priceL = 3000    # price of one cafe latte
 priceC = 3000    # price of one cappuccino
@@ -516,7 +516,7 @@ else:
 
 **Output:** Paying 15000 won gives 15000 - 14000 = 1000 won in change.
 
-```text
+```text wide-ok
 아메리카노 2500원, 카페라테 3000원, 카푸치노 3000원
 주문할 음료를 말씀하세요.
 아메리카노 개수 (잔) : 2
@@ -529,7 +529,7 @@ else:
 
 The case of an insufficient amount and the boundary case of paying exactly the total are also tested. In the boundary case, `14000 < 14000` is false, so change of 0 won is printed.
 
-```text
+```text wide-ok
 아메리카노 2500원, 카페라테 3000원, 카푸치노 3000원
 주문할 음료를 말씀하세요.
 아메리카노 개수 (잔) : 2
@@ -540,7 +540,7 @@ The case of an insufficient amount and the boundary case of paying exactly the t
 금액이 부족합니다.
 ```
 
-```text
+```text wide-ok
 아메리카노 2500원, 카페라테 3000원, 카푸치노 3000원
 주문할 음료를 말씀하세요.
 아메리카노 개수 (잔) : 2
@@ -567,7 +567,7 @@ The case of an insufficient amount and the boundary case of paying exactly the t
 
 **Code:**
 
-```python
+```python wide-ok
 kor = int(input("국어 점수 : "))
 eng = int(input("영어 점수 : "))
 his = int(input("한국사 점수 : "))
@@ -589,7 +589,7 @@ else:
 
 **Output:** In the first run the average is (50 + 60 + 70 + 58 + 63) / 5 = 301 / 5 = 60.2 and every subject is 40 or more, so there is no failing score. In the second run the average is a high 78.0, but Korean history is 35, so the result is a failing score.
 
-```text
+```text wide-ok
 국어 점수 : 50
 영어 점수 : 60
 한국사 점수 : 70
@@ -599,7 +599,7 @@ else:
 과락 아님
 ```
 
-```text
+```text wide-ok
 국어 점수 : 85
 영어 점수 : 90
 한국사 점수 : 35
@@ -611,7 +611,7 @@ else:
 
 The boundary value 40 is not below 40, so it is not a failing score.
 
-```text
+```text wide-ok
 국어 점수 : 40
 영어 점수 : 40
 한국사 점수 : 40

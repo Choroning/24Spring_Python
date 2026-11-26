@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Create lists and look up, add, change, and remove elements with indexing, slicing, and methods
@@ -98,7 +98,7 @@ list_name = [value1, value2, ...]
 
 For example, a checklist of four heroes and the scores of 10 students can each be stored in one list as follows.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "토르", "헐크", "스칼렛 위치"]
 scores = [32, 56, 64, 72, 12, 37, 98, 77, 59, 69]
 print(heroes)
@@ -106,7 +106,7 @@ print(scores)
 print(type(scores))
 ```
 
-```text
+```text wide-ok
 ['아이언맨', '토르', '헐크', '스칼렛 위치']
 [32, 56, 64, 72, 12, 37, 98, 77, 59, 69]
 <class 'list'>
@@ -153,7 +153,7 @@ Every value handled in Python is an **object**. An object bundles related data w
 
 To use a method of an object, write the name of the object, a dot (`.`), and then the name of the method. This notation is called **dot notation**.
 
-```python
+```python wide-ok
 heroes.append("아이언맨")      # calls the append method of the heroes object
 ```
 
@@ -181,7 +181,7 @@ letters = ['A', 'B', 'C', 'D', 'E', 'F']
 
 *Figure 1. Elements of the list `letters` with their positive and negative indices*
 
-```python
+```python wide-ok
 letters = ['A', 'B', 'C', 'D', 'E', 'F']
 print(letters[0])
 print(letters[1])
@@ -193,7 +193,7 @@ shopping_list = ["두부", "양배추", "딸기", "사과", "토마토"]
 print(shopping_list[-1], shopping_list[-5])
 ```
 
-```text
+```text wide-ok
 A
 B
 C
@@ -243,7 +243,7 @@ The boundaries of a slice are easiest to understand as dividers between elements
 ```text
 0     1     2     3     4     5     6     divider number
 │ 'A' │ 'B' │ 'C' │ 'D' │ 'E' │ 'F' │
-      └──── letters[1:4] ───┘
+      └── letters[1:4] ─┘
 ```
 
 *Figure 2. Range of the slice `letters[1:4]` in terms of divider numbers*
@@ -314,7 +314,7 @@ scores  ┌────┬────┬────┬────┬───
 
 A list is a **mutable** data type: its elements can be changed after it is created. Specifying a position with an index and storing a new value with the assignment operator `=` changes the element at that position.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "토르", "헐크", "스칼렛 위치"]
 heroes[1] = "닥터 스트레인지"
 print(heroes)
@@ -324,7 +324,7 @@ squares[7] = 49
 print(squares)
 ```
 
-```text
+```text wide-ok
 ['아이언맨', '닥터 스트레인지', '헐크', '스칼렛 위치']
 49
 [0, 1, 4, 9, 16, 25, 36, 49]
@@ -336,21 +336,21 @@ print(squares)
 
 It is common to start from an empty list and add elements one at a time, like putting items one by one into an empty shopping cart. `append(x)` adds `x` at the end of the list, and `insert(i, x)` inserts `x` at index `i`.
 
-```python
+```python wide-ok
 heroes = []
 print(heroes.append("아이언맨"))
 heroes.append("닥터 스트레인지")
 print(heroes)
 ```
 
-```text
+```text wide-ok
 None
 ['아이언맨', '닥터 스트레인지']
 ```
 
 `append()` changes the list itself and returns no value, so printing its return value shows `None`, which means the absence of a value. This is why entering `heroes.append("아이언맨")` in the interactive shell displays nothing. To see the changed list, print the list separately with `print(heroes)`.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "닥터 스트레인지", "헐크", "스칼렛 위치"]
 heroes.append("스파이더맨")
 print(heroes)
@@ -365,7 +365,7 @@ a.append([5, 6])
 print(a)
 ```
 
-```text
+```text wide-ok
 ['아이언맨', '닥터 스트레인지', '헐크', '스칼렛 위치', '스파이더맨']
 ['아이언맨', '배트맨', '닥터 스트레인지', '헐크', '스칼렛 위치', '스파이더맨']
 ['아이언맨', '배트맨', '닥터 스트레인지', '헐크', '스칼렛 위치', '스파이더맨', '슈퍼맨']
@@ -380,7 +380,7 @@ print(a)
 
 There are three ways to remove an element: `remove()`, which finds the element by value; the `del` statement, which removes by index; and `pop()`, which removes an element while taking it out.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "토르", "헐크", "스칼렛 위치"]
 heroes.remove("스칼렛 위치")
 print(heroes)
@@ -398,7 +398,7 @@ first = heroes.pop(0)
 print(first, heroes)
 ```
 
-```text
+```text wide-ok
 ['아이언맨', '토르', '헐크']
 ['아이언맨', '토르', '헐크']
 ['토르', '헐크', '스칼렛 위치']
@@ -430,7 +430,7 @@ print(first, heroes)
 
 `index(x)` returns the index of the element whose value is `x`. If several elements are equal to `x`, it returns the index of the first one, and if none is, it raises `ValueError`. Use `count(x)` when the number of occurrences is needed.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "토르", "헐크", "스칼렛 위치"]
 print(heroes.index("헐크"))
 print("토르" in heroes, "슈퍼맨" in heroes, "슈퍼맨" not in heroes)
@@ -448,7 +448,7 @@ True False True
 
 What `index()` does internally is a **sequential search**: it compares the elements one by one from the front and stops at the first match. Written as a function, the same behavior looks like this.
 
-```python
+```python wide-ok
 def find_index(items, target):
     for i in range(len(items)):
         if items[i] == target:
@@ -498,7 +498,7 @@ apple
 
 `sort()` is a method that sorts the elements of a list in ascending order. Like lining people up from shortest to tallest, it rearranges the elements so that smaller values come first. It does not create a new list but rearranges the elements of the original list (in-place sorting), and its return value is `None`.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "토르", "헐크", "스칼렛 위치"]
 heroes.sort()
 print(heroes)
@@ -513,7 +513,7 @@ print(data, new)
 print(sorted(["b", "B", "a", "A"]))
 ```
 
-```text
+```text wide-ok
 ['스칼렛 위치', '아이언맨', '토르', '헐크']
 None [1, 2, 5, 9]
 [9, 5, 2, 1]
@@ -532,7 +532,7 @@ None [1, 2, 5, 9]
 
 `sort()` and `sorted()` can also sort by some other value instead of comparing the elements themselves. If a function is given as the keyword argument `key`, Python applies that function once to each element and uses the result as the basis of comparison [3]. The elements themselves are not changed; only their order follows that basis.
 
-```pycon
+```pycon wide-ok
 >>> words = ["banana", "Apple", "cherry", "fig"]
 >>> sorted(words)
 ['Apple', 'banana', 'cherry', 'fig']
@@ -896,7 +896,7 @@ Tuples also support indexing and slicing, and the result of slicing is a new tup
 
 Assigning the elements of a tuple to the same number of variables at once is called **tuple unpacking** or tuple assignment.
 
-```python
+```python wide-ok
 student1 = ("철수", 19, "CS")
 (name, age, major) = student1
 print(name)
@@ -907,7 +907,7 @@ a, b = b, a
 print(a, b)
 ```
 
-```text
+```text wide-ok
 철수
 19
 CS
@@ -922,7 +922,7 @@ CS
 
 The immutability of tuples allows them to be used as dictionary keys and set elements (Sections 10 and 11). To find elements and keys quickly, sets and dictionaries decide where to store each value by its **hash value**, an integer computed from the value, and if the contents changed after storing so that the hash value differed, the value could no longer be found. So only **hashable** objects, whose contents do not change and whose hash values are therefore constant, can be keys and elements [6].
 
-```pycon
+```pycon wide-ok
 >>> point = (3, 4)
 >>> d = {point: "A 지점", (0, 0): "원점"}
 >>> d[(3, 4)]
@@ -1009,7 +1009,7 @@ For strings, `in` tests not only for a single element but also for a contiguous 
 
 To join two lists, use the **concatenation operator** `+`; to join the same list several times, use the **repetition operator** `*`. Both operations leave their operands unchanged and create a new list.
 
-```python
+```python wide-ok
 marvel_heroes = ["스파이더맨", "헐크", "아이언맨"]
 dc_heroes = ["슈퍼맨", "배트맨", "원더우먼"]
 heroes = marvel_heroes + dc_heroes
@@ -1019,7 +1019,7 @@ print(values)
 print([0] * 5)
 ```
 
-```text
+```text wide-ok
 ['스파이더맨', '헐크', '아이언맨', '슈퍼맨', '배트맨', '원더우먼']
 [1, 2, 3, 1, 2, 3, 1, 2, 3]
 [0, 0, 0, 0, 0]
@@ -1337,7 +1337,7 @@ print(type({}), type(set()))
 
 The `in` operator tests whether an element is in a set, and a `for` statement traverses all elements.
 
-```python
+```python wide-ok
 numbers = {2, 1, 3}
 if 1 in numbers:
     print("집합 안에 1이 있습니다.")
@@ -1346,7 +1346,7 @@ for x in numbers:
 print()
 ```
 
-```text
+```text wide-ok
 집합 안에 1이 있습니다.
 1 2 3
 ```
@@ -1460,7 +1460,7 @@ The result of a difference depends on the order: `A - B` is `{1, 2}` and `B - A`
 
 Replacing the brackets of a list comprehension (Section 5) with braces gives a **set comprehension**, which makes a set from the results of the expression. Because the result is a set, duplicates are kept only once.
 
-```pycon
+```pycon wide-ok
 >>> nums = [3, 1, 3, 2, 1]
 >>> {n * n for n in nums}
 {9, 4, 1}
@@ -1520,7 +1520,7 @@ graph LR
 
 A dictionary is written with `key: value` pairs separated by commas inside braces, or by creating an empty dictionary `{}` or `dict()` and then inserting items one at a time with `dictionary[key] = value`.
 
-```python
+```python wide-ok
 phone_book = {}
 phone_book["홍길동"] = "010-1234-5678"
 print(phone_book)
@@ -1531,7 +1531,7 @@ phone_book["이순신"] = "010-1234-5680"
 print(phone_book)
 ```
 
-```text
+```text wide-ok
 {'홍길동': '010-1234-5678'}
 {'홍길동': '010-1234-5678', '강감찬': '010-1234-5679', '이순신': '010-1234-5680'}
 ```
@@ -1545,7 +1545,7 @@ print(phone_book)
 
 `dictionary[key]` returns the value associated with the key. A missing key raises `KeyError`, so when the key may be missing, use the `get()` method or the `in` operator.
 
-```python
+```python wide-ok
 contacts = {'Kim': '01012345678', 'Park': '01012345679', 'Lee': '01012345680'}
 print(contacts['Kim'])
 print(contacts.get('Kim'))
@@ -1556,7 +1556,7 @@ if "Kim" in contacts:
 print('01012345678' in contacts, '01012345678' in contacts.values())
 ```
 
-```text
+```text wide-ok
 01012345678
 01012345678
 None
@@ -1571,13 +1571,13 @@ False True
 
 The next example stores the information of one student with the names of the fields as keys.
 
-```python
+```python wide-ok
 dict = {'Name': '홍길동', 'Age': 7, 'Class': '초급'}
 print(dict['Name'])
 print(dict['Age'])
 ```
 
-```text
+```text wide-ok
 홍길동
 7
 ```
@@ -1622,7 +1622,7 @@ None
 
 `keys()`, `values()`, and `items()` return **view objects** containing all keys, all values, and all `(key, value)` tuples, respectively. A view is like a window onto the dictionary: when the dictionary changes, the change is reflected in views that were already created.
 
-```python
+```python wide-ok
 phone_book = {"홍길동": "010-1234-5678", "강감찬": "010-1234-5679", "이순신": "010-1234-5680"}
 print(phone_book.keys())
 print(phone_book.values())
@@ -1633,7 +1633,7 @@ for name, number in phone_book.items():
     print(name, number)
 ```
 
-```text
+```text wide-ok
 dict_keys(['홍길동', '강감찬', '이순신'])
 dict_values(['010-1234-5678', '010-1234-5679', '010-1234-5680'])
 dict_items([('홍길동', '010-1234-5678'), ('강감찬', '010-1234-5679'), ('이순신', '010-1234-5680')])

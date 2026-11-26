@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -33,7 +33,7 @@
 
 **Code:**
 
-```python
+```python wide-ok
 def byte_report(text):
     u = text.encode("utf-8")
     c = text.encode("cp949")
@@ -46,7 +46,7 @@ print("한".encode("utf-8").hex(" "), hex(ord("한")))
 
 **Output:**
 
-```text
+```text wide-ok
 Python: 문자 6, UTF-8 6바이트, cp949 6바이트
 파이썬: 문자 3, UTF-8 9바이트, cp949 6바이트
 Py파이썬3: 문자 6, UTF-8 12바이트, cp949 9바이트
@@ -73,7 +73,7 @@ ed 95 9c 0xd55c
 
 **Code:**
 
-```python
+```python wide-ok
 with open("notes.txt", "w", encoding="utf-8") as f:
     f.write("파일은 바이트의 나열이다\n")
     f.write("텍스트 파일은 인코딩을 따른다\n")
@@ -127,7 +127,7 @@ print(count_file("notes.txt"))
 
 **Code:**
 
-```python
+```python wide-ok
 with open("scores.txt", "w", encoding="utf-8") as f:
     f.write("# 이름 점수\n")
     f.write("Kim 85\n")
@@ -160,7 +160,7 @@ with open("result.txt", encoding="utf-8") as f:
 
 **Output:**
 
-```text
+```text wide-ok
 인원: 4
 평균: 86.25
 최고: Lee 92
@@ -185,7 +185,7 @@ with open("result.txt", encoding="utf-8") as f:
 
 **Code:**
 
-```python
+```python wide-ok
 from pathlib import Path
 
 def log(message, path="app.log"):
@@ -206,7 +206,7 @@ print(Path("app.log").read_text(encoding="utf-8"), end="")
 
 **Output:** The result of the first run when no log file exists.
 
-```text
+```text wide-ok
 [001] 프로그램 시작
 [002] 파일 3개 처리
 [003] 프로그램 종료
@@ -230,7 +230,7 @@ print(Path("app.log").read_text(encoding="utf-8"), end="")
 
 **Code:**
 
-```python
+```python wide-ok
 def first_difference(path1, path2):
     with open(path1, encoding="utf-8") as f1, open(path2, encoding="utf-8") as f2:
         no = 0
@@ -257,7 +257,7 @@ print(first_difference("v1.txt", "v3.txt"))
 
 **Output:**
 
-```text
+```text wide-ok
 (3, '포도', '귤')
 None
 (3, '포도', '')
@@ -282,7 +282,7 @@ None
 
 **Code:**
 
-```python
+```python wide-ok
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 UTF8_BOM = b"\xef\xbb\xbf"
 
@@ -320,7 +320,7 @@ for name in ["a.png", "b.txt", "c.txt", "d.txt", "e.txt", "f.bin"]:
 
 **Output:**
 
-```text
+```text wide-ok
 a.png PNG 그림
 b.txt UTF-8 텍스트 (BOM)
 c.txt ASCII 텍스트
@@ -404,7 +404,7 @@ Park,70,65,80,215,71.7
 
 **Code:**
 
-```python
+```python wide-ok
 import copy
 import json
 from pathlib import Path
@@ -434,13 +434,13 @@ print("기본값:", DEFAULTS)
 
 **Output:** The results of the first run and of the second run.
 
-```text
+```text wide-ok
 불러온 설정: {'user': 'guest', 'volume': 5, 'recent': []}
 저장한 설정: {'user': 'guest', 'volume': 6, 'recent': ['보고서6.txt']}
 기본값: {'user': 'guest', 'volume': 5, 'recent': []}
 ```
 
-```text
+```text wide-ok
 불러온 설정: {'user': 'guest', 'volume': 6, 'recent': ['보고서6.txt']}
 저장한 설정: {'user': 'guest', 'volume': 7, 'recent': ['보고서6.txt', '보고서7.txt']}
 기본값: {'user': 'guest', 'volume': 5, 'recent': []}
@@ -448,7 +448,7 @@ print("기본값:", DEFAULTS)
 
 After the second run, `settings.json` is as follows.
 
-```text
+```text wide-ok
 {
   "user": "guest",
   "volume": 7,

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 클래스를 정의하고 객체를 만들어 메서드를 호출할 수 있다
@@ -37,13 +37,13 @@
 
 ```text
 Coursework/Lab08_Classes-and-Objects/
-├── Lab-Explanation.ko.md       # 이 문서 (한국어)
-├── Lab-Explanation.md          # 이 문서 (영어)
-├── Lab_Counter.py              # 2.1 생성자가 없는 Counter 클래스
-├── Lab_CounterConstructor.py   # 2.2 생성자 __init__()
-├── Lab_CounterAccessors.py     # 3.1 get()과 set()
-├── Lab_CounterPrivate.py       # 3.2 __로 시작하는 인스턴스 변수
-└── Lab_AttackAndHeal.py        # 4.1 공격과 회복
+├── Lab-Explanation.ko.md       # This document (Korean)
+├── Lab-Explanation.md          # This document (English)
+├── Lab_Counter.py              # 2.1 A Counter class without a constructor
+├── Lab_CounterConstructor.py   # 2.2 The constructor __init__()
+├── Lab_CounterAccessors.py     # 3.1 get() and set()
+├── Lab_CounterPrivate.py       # 3.2 Instance variables beginning with __
+└── Lab_AttackAndHeal.py        # 4.1 Attack and heal
 ```
 
 *그림 1. 실습 8의 디렉토리 구성*
@@ -65,7 +65,7 @@ python3 Lab_Counter.py
 
 **코드:** [Lab_Counter.py](Lab_Counter.py)
 
-```python
+```python wide-ok
 class Counter:
     def reset(self):
         self.count = 0
@@ -88,7 +88,7 @@ print("카운터 a의 값은", a.get())
 
 **실행 결과:** "카운터 a의 값은 1"이 출력된다.
 
-```text
+```text wide-ok
 카운터 a의 값은 1
 ```
 
@@ -100,7 +100,7 @@ print("카운터 a의 값은", a.get())
 
 ```python
 class Counter:
-    def __init__(self): #자동호출
+    def __init__(self): #called automatically
         self.count = 0
     def increment(self):
         self.count += 1
@@ -109,7 +109,7 @@ class Counter:
     def get(self):
         print(self.count)
 
-## main ##        #절차지향ver.
+## main ##        #procedural version
 C = Counter()
 C.get()               #print(C.count)
 C.increment()    #C.count += 1
@@ -118,10 +118,10 @@ C.get()               #print(C.count)
 C.reset()            #C.count = 0
 C.get()
 print(C.count)
-#객체지향처럼 짜는 것이 더 나음
+#object-oriented style is better
 ```
 
-- **생성자(constructor):** 이름이 `__init__`인 메서드는 객체가 만들어질 때 자동으로 호출된다(주석의 "자동호출"). `C = Counter()`를 실행하는 순간 `count`가 0으로 초기화되므로, 객체를 만든 직후부터 언제나 `count`가 있다.
+- **생성자(constructor):** 이름이 `__init__`인 메서드는 객체가 만들어질 때 자동으로 호출된다(주석의 `called automatically`). `C = Counter()`를 실행하는 순간 `count`가 0으로 초기화되므로, 객체를 만든 직후부터 언제나 `count`가 있다.
 - **이 `get()`:** 2.1절과 달리 값을 반환하지 않고 출력한다. 그래서 `C.get()`만 호출해도 값이 화면에 나온다.
 - **메서드 호출과 직접 접근:** 오른쪽 주석은 각 메서드 호출이 인스턴스 변수를 직접 다루는 문장 `C.count += 1` 등과 같은 일을 한다는 대응이다. 마지막 `print(C.count)`는 메서드를 거치지 않고 인스턴스 변수를 직접 읽는다. 끝의 주석은 객체 밖에서 변수를 직접 다루기보다 메서드로 다루는 객체 지향 방식이 낫다는 뜻이다.
 
@@ -158,10 +158,10 @@ class Counter:
         self.count = a
 
 ## main ##
-C = Counter() # 객체 생성
+C = Counter() # create an object
 
 print(C.count)
-C_count = C.get() # C_count는 main에서 선언된 별개의 변수이다
+C_count = C.get() # C_count is a separate variable declared in main
 print(C_count)
 C.count = 100
 print(C.count)
@@ -202,16 +202,16 @@ class Counter:
         self.__count = a
 
 ## main ##
-C = Counter() # 객체 생성
+C = Counter() # create an object
 
 try:
     print(C.__count)
 except AttributeError as e:
     print("AttributeError:", e)
-C_count = C.get() # C_count는 main에서 선언된 별개의 변수이다
+C_count = C.get() # C_count is a separate variable declared in main
 print(C_count)
 C.__count = 100
-print(C.__count) #main에서 class로 접근 vs. class에서 접근해서 main으로 값 전송
+print(C.__count) #access from main through the class vs. access inside the class and send the value to main
 C.set(10)
 C_count = C.get()
 print(C_count)
@@ -248,9 +248,9 @@ class person():
     def __init__(self):
         self.hp=100
         self.r=50
-    def a(self, person): #공격
+    def a(self, person): #attack
         person.hp-=10
-    def heal(self, person): #힐 (인스턴스 변수 r과 이름이 겹치지 않게 함)
+    def heal(self, person): #heal (named so it does not collide with the instance variable r)
         self.hp+=person.r
 
 ## main ##

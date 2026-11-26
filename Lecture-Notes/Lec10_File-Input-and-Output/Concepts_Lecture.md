@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Distinguish text files from binary files, and compute how a string becomes bytes when encoded in UTF-8 and cp949
@@ -93,7 +93,7 @@ Python expresses this distinction with two data types. Text is `str`, a sequence
 
 A Python string is a sequence of Unicode characters. Unicode is a standard that assigns a number called a code point to every character in the world's scripts; for example, `A` is U+0041 and `가` is U+AC00. There are several rules for storing the same code points as bytes, and the most widely used today is **UTF-8**. The rule long used by Korean Windows is **cp949** (Microsoft code page 949, an extension of EUC-KR) [2].
 
-```python
+```python wide-ok
 s = "A가"
 b = s.encode("utf-8")
 print(type(s), type(b))
@@ -106,7 +106,7 @@ print(b.decode("utf-8"), c.decode("cp949"))
 print(len("한글 파이썬".encode("utf-8")), len("한글 파이썬".encode("cp949")))
 ```
 
-```text
+```text wide-ok
 <class 'str'> <class 'bytes'>
 b'A\xea\xb0\x80' 2 4
 [65, 234, 176, 128]
@@ -152,7 +152,7 @@ The leading `1110` of the first byte means "this character is 3 bytes long," and
 
 Bytes do not record which encoding wrote them. Reading with an encoding different from the one used for writing garbles the text or causes an error. The following `mismatch.py` shows both cases.
 
-```python
+```python wide-ok
 data = "한글".encode("utf-8")
 print(data.hex(" "))
 print(data.decode("cp949", errors="replace"))
@@ -161,7 +161,7 @@ print(legacy.hex(" "))
 legacy.decode("utf-8")
 ```
 
-```text
+```text wide-ok
 ed 95 9c ea b8 80
 �븳湲�
 c7 d1 b1 db
@@ -177,7 +177,7 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc7 in position 0: invalid 
 
 The same thing happens when opening files. If `open()` is not given an `encoding`, Python 3.13 uses the operating system's locale encoding [1]. On macOS and most Linux systems this is UTF-8, but on Korean Windows it is cp949. The following `win_default.py` reproduces, with `encoding="cp949"`, the situation of reading a UTF-8 file as cp949.
 
-```python
+```python wide-ok
 with open("memo.txt", "w", encoding="utf-8") as f:
     f.write("첫째 줄\n둘째 줄\n")
 
@@ -207,7 +207,7 @@ A file saved without `encoding` on macOS and read without `encoding` on Korean W
 
 Working with a file always takes three steps: **open** the file, read or **write** it, and **close** it.
 
-```python
+```python wide-ok
 f = open("memo.txt", "w", encoding="utf-8")
 n1 = f.write("첫째 줄\n")
 n2 = f.write("둘째 줄\n")
@@ -221,7 +221,7 @@ print(repr(text))
 print(text, end="")
 ```
 
-```text
+```text wide-ok
 5 5
 '첫째 줄\n둘째 줄\n'
 첫째 줄
@@ -255,7 +255,7 @@ The mode, the second argument of `open()`, decides what is done with the file. I
 
 The difference between `"w"` and `"a"` shows in the following program.
 
-```python
+```python wide-ok
 with open("log.txt", "w", encoding="utf-8") as f:
     f.write("1번째 실행\n")
 with open("log.txt", "w", encoding="utf-8") as f:
@@ -266,7 +266,7 @@ with open("log.txt", encoding="utf-8") as f:
     print(f.read(), end="")
 ```
 
-```text
+```text wide-ok
 2번째 실행
 3번째 실행
 ```
@@ -288,7 +288,7 @@ FileNotFoundError: [Errno 2] No such file or directory: 'no_such_file.txt'
 
 `[Errno 2]` is the error number reported by the operating system. The `"x"` mode prevents an existing file from being overwritten by mistake.
 
-```python
+```python wide-ok
 with open("report.txt", "x", encoding="utf-8") as f:
     f.write("처음 만든 보고서\n")
 print("report.txt를 만들었다")
@@ -296,7 +296,7 @@ with open("report.txt", "x", encoding="utf-8") as f:
     f.write("덮어쓰려는 내용\n")
 ```
 
-```text
+```text wide-ok
 report.txt를 만들었다
 Traceback (most recent call last):
   File "exclusive.py", line 4, in <module>
@@ -324,7 +324,7 @@ print(repr(first))
 f.read()
 ```
 
-```text
+```text wide-ok
 False
 True
 '첫째 줄\n'
@@ -470,7 +470,7 @@ Printing each line as read with `print(line)` adds an extra blank line between l
 
 What is read from a file is always a string. Even a score `85` is read as the string `'85'`, so it must be converted with `int()` before computing ([Lecture 3](../Lec03_Data-Types/Concepts_Lecture.md)). The following program computes the average score while skipping blank lines.
 
-```python
+```python wide-ok
 total = 0
 count = 0
 with open("scores.txt", encoding="utf-8") as f:
@@ -485,7 +485,7 @@ with open("scores.txt", encoding="utf-8") as f:
 print("평균:", total / count)
 ```
 
-```text
+```text wide-ok
 Kim 85
 Lee 92
 Park 78
@@ -542,7 +542,7 @@ TypeError: write() argument must be str, not float
 
 Given `file=file object`, `print()` writes to that file instead of the screen. `print()` takes care of the spaces between values, the final newline, and converting numbers to strings, so it is more convenient than `write()` for writing a mixture of values.
 
-```python
+```python wide-ok
 with open("table.txt", "w", encoding="utf-8") as f:
     for i in range(1, 4):
         print(i, "x 7 =", i * 7, file=f)
@@ -553,7 +553,7 @@ with open("table.txt", encoding="utf-8") as f:
     print(f.read(), end="")
 ```
 
-```text
+```text wide-ok
 1 x 7 = 7
 2 x 7 = 14
 3 x 7 = 21
@@ -576,7 +576,7 @@ with open("memo_numbered.txt", encoding="utf-8") as f:
     print(f.read(), end="")
 ```
 
-```text
+```text wide-ok
 1: 첫째 줄
 2: 둘째 줄
 ```
@@ -622,7 +622,7 @@ b'a\r\nb\r\n'
 
 Writing to the disk directly at every `write()` call would be very slow, because disk access takes far longer than memory access. Therefore a file object collects the data to be written in a **buffer** in memory and hands it to the operating system all at once when the buffer fills or the file is closed. `flush()` sends the data collected in the buffer out immediately [6].
 
-```python
+```python wide-ok
 f = open("buf.txt", "w", encoding="utf-8")
 f.write("저장할 내용\n")
 
@@ -635,7 +635,7 @@ with open("buf.txt", encoding="utf-8") as g:
 f.close()
 ```
 
-```text
+```text wide-ok
 ''
 '저장할 내용\n'
 ```
@@ -654,7 +654,7 @@ Even after `write()` has finished, reading through another file object finds the
 
 Adding `b` to the mode opens a file in binary mode. In binary mode there is no encoding and no newline translation; `read()` returns `bytes` and `write()` accepts `bytes` [5]. The following program creates and reads a file that imitates the beginning of a PNG image file. Every PNG file begins with the fixed 8 bytes `89 50 4E 47 0D 0A 1A 0A`, and programs check this signature to decide whether a file is a PNG [7].
 
-```python
+```python wide-ok
 header = b"\x89PNG\r\n\x1a\n"
 with open("fake.png", "wb") as f:
     f.write(header + bytes([0, 0, 0, 13]) + "데이터".encode("utf-8"))
@@ -671,7 +671,7 @@ with open("fake.png", "rb") as f:
     print(f.read().decode("utf-8"))
 ```
 
-```text
+```text wide-ok
 b'\x89PNG\r\n\x1a\n'
 True 8
 b'\x00\x00\x00\r\xeb\x8d\xb0\xec\x9d\xb4\xed\x84\xb0' 13
@@ -686,7 +686,7 @@ b'\x89PNG'
 
 Mixing binary mode and text mode causes errors.
 
-```python
+```python wide-ok
 with open("fake.png", "rb") as f:
     data = f.read()
 print(type(data), data[0], data[1:4])
@@ -694,7 +694,7 @@ with open("copy.png", "wb") as f:
     f.write("문자열")
 ```
 
-```text
+```text wide-ok
 <class 'bytes'> 137 b'PNG'
 Traceback (most recent call last):
   File "bin_err.py", line 5, in <module>
@@ -711,7 +711,7 @@ Indexing `bytes` gives an integer from 0 to 255 (`0x89` is 137), and slicing giv
 
 `f.tell()` reports the current file position, and `f.seek(offset, whence)` moves it. A `whence` of 0 counts from the beginning of the file, 1 from the current position, and 2 from the end of the file. `f.seek(0)` in Section 5.1 returns to the beginning, and `f.seek(-9, 2)` moves to 9 bytes before the end of the file.
 
-```text
+```text wide-ok
 byte offset  0                       8           12                          21
              ├──signature, 8 bytes───┼─length 4──┼──"데이터" UTF-8, 9 bytes──┤
               89 50 4E 47 0D 0A 1A 0A 00 00 00 0D EB 8D B0 EC 9D B4 ED 84 B0
@@ -826,7 +826,7 @@ Both times, `settings.txt` is created in the same `proj` folder as `script_dir.p
 
 `Path` has methods that create folders, look inside folders, and read, write, and delete files [8].
 
-```python
+```python wide-ok
 from pathlib import Path
 
 folder = Path("data") / "2024"
@@ -844,7 +844,7 @@ print(sorted([p.name for p in folder.iterdir()]))
 print((folder / "a.txt").stat().st_size)
 ```
 
-```text
+```text wide-ok
 ['a.txt', 'b.txt', 'c.csv']
 ['a.txt', 'b.txt']
 a.txt의 내용
@@ -874,7 +874,7 @@ It is the format most often used when spreadsheet programs and data analysis too
 
 ### 7.2 csv.writer and csv.reader
 
-```python
+```python wide-ok
 import csv
 
 rows = [
@@ -891,7 +891,7 @@ with open("scores.csv", encoding="utf-8", newline="") as f:
     print(repr(f.read()))
 ```
 
-```text
+```text wide-ok
 '이름,점수,메모\r\nKim,85,성실함\r\n"Lee, Jr.",92,"별명은 ""번개"""\r\nPark,78,"두 줄\n메모"\r\n'
 ```
 
@@ -915,7 +915,7 @@ with open("scores.csv", encoding="utf-8", newline="") as f:
 print(lines[2].split(","))
 ```
 
-```text
+```text wide-ok
 ['이름', '점수', '메모']
 ['Kim', '85', '성실함']
 ['Lee, Jr.', '92', '별명은 "번개"']
@@ -995,7 +995,7 @@ JSON strings must be enclosed in double quotation marks, and true and false are 
 
 `json.dump(value, file)` writes a Python value to a file as JSON text, and `json.load(file)` reads JSON text from a file and returns it as a Python value. There are also `json.dumps()` and `json.loads()`, which exchange strings instead of files (the final `s` stands for string). JSON files are written and read in UTF-8 [5].
 
-```python
+```python wide-ok
 import json
 
 profile = {
@@ -1019,7 +1019,7 @@ with open("profile.json", encoding="utf-8") as f:
 print(loaded == profile, type(loaded["scores"]))
 ```
 
-```text
+```text wide-ok
 {"name": "\ud64d\uae38\ub3d9", "age": 20, "scores": [85, 92], "graduated": false, "advisor": null}
 {"name": "홍길동", "age": 20, "scores": [85, 92], "graduated": false, "advisor": null}
 {
@@ -1146,7 +1146,7 @@ When saving data to a file, choose the format and the way of opening the file ac
 
 3. **The with statement:** In the following code, the program stopped with an error at `int("x")` on the line after `f.write()`. Explain what would differ if the same thing were done without the `with` statement, using `f = open(...)` and `f.close()`.
 
-   ```python
+   ```python wide-ok
    with open("out.txt", "w", encoding="utf-8") as f:
        f.write("결과\n")
        n = int("x")

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 Exercises 1-5 are lab problems that each check a concept of [Lecture 2](Concepts_Lecture.md), and Exercises 6-8 are challenge problems in which the problem is analyzed and the variables are chosen before the program is written. In the sample runs, the value right after a prompt message is the value the user typed on the keyboard.
 
@@ -31,7 +31,7 @@ Exercises 1-5 are lab problems that each check a concept of [Lecture 2](Concepts
 
 **Sample Run:**
 
-```text
+```text wide-ok
 안녕하세요? 여러분
 저는 파이썬을 무척 좋아합니다.
 9*8은 72 입니다.
@@ -50,7 +50,7 @@ Exercises 1-5 are lab problems that each check a concept of [Lecture 2](Concepts
 
 **Sample Run:**
 
-```text
+```text wide-ok
 경기장은 어디입니까? 서울
 이긴 팀은 어디입니까? 삼성
 진 팀은 어디입니까? LG
@@ -85,7 +85,7 @@ Exercises 1-5 are lab problems that each check a concept of [Lecture 2](Concepts
 
 **Sample Run:**
 
-```text
+```text wide-ok
 아메리카노 판매 개수: 10
 카페라떼 판매 개수: 20
 카푸치노 판매 개수: 30
@@ -109,7 +109,7 @@ Exercises 1-5 are lab problems that each check a concept of [Lecture 2](Concepts
 
 **Sample Run:**
 
-```text
+```text wide-ok
 투입한 돈: 5000
 물건값: 2600
 거스름돈: 2400
@@ -127,7 +127,7 @@ Exercises 1-5 are lab problems that each check a concept of [Lecture 2](Concepts
 
 **Problem:** The following program was written to read three numbers and compute their average. However, entering 10, 20, and 30 prints an average of 40.0 instead of 20.0. Where is the mistake? Explain the cause and correct it.
 
-```python
+```python wide-ok
 x = int(input("첫 번째 수를 입력하시오: "))
 y = int(input("두 번째 수를 입력하시오: "))
 z = int(input("세 번째 수를 입력하시오: "))
@@ -137,7 +137,7 @@ print("평균 =", avg)
 
 **Sample Run (Wrong Result):**
 
-```text
+```text wide-ok
 첫 번째 수를 입력하시오: 10
 두 번째 수를 입력하시오: 20
 세 번째 수를 입력하시오: 30
@@ -156,7 +156,7 @@ print("평균 =", avg)
 
 **Sample Run:**
 
-```text
+```text wide-ok
 이름을 입력하시오: 홍길동
 홍길동 씨, 안녕하세요?
 파이썬에 오신 것을 환영합니다.
@@ -177,7 +177,7 @@ print("평균 =", avg)
 
 **Sample Run:**
 
-```text
+```text wide-ok
 첫 번째 정수를 입력하시오: 4
 두 번째 정수를 입력하시오: 2
 4 + 2 = 6
@@ -200,12 +200,12 @@ print("평균 =", avg)
 
 **Sample Run:** These are the results of running the program twice and entering 1234 and 3456, respectively.
 
-```text
+```text wide-ok
 네 자리 이하의 정수를 입력하시오: 1234
 자릿수의 합=10
 ```
 
-```text
+```text wide-ok
 네 자리 이하의 정수를 입력하시오: 3456
 자릿수의 합=18
 ```

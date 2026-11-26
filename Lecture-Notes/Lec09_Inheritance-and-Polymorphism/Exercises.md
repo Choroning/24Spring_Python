@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 Exercises 1 and 3 build class hierarchies with inheritance, overriding, and abstract base classes, and Exercises 2 and 4 trace the output of given code. Exercises 5-8 make objects work with other code through duck typing, composition, and the special methods for operators.
 
@@ -37,7 +37,7 @@ Put an employee Kim with a salary of 3000000 won and a manager Lee with a salary
 
 **Sample Run:**
 
-```text
+```text wide-ok
 Kim: 3000000원
 Lee: 5000000원
 총 급여: 8000000원
@@ -92,7 +92,7 @@ Put `Rectangle(2, 5)`, `Square(3)`, and `Circle(1.5)` in a list, sort them from 
 
 **Sample Run:**
 
-```text
+```text wide-ok
 Circle: 넓이 7.07, 둘레 9.42
 Square: 넓이 9.00, 둘레 12.00
 Rectangle: 넓이 10.00, 둘레 14.00
@@ -150,7 +150,7 @@ Save `report = ["1분기 매출 120", "2분기 매출 150"]` to a `ListWriter` o
 
 **Sample Run:**
 
-```text
+```text wide-ok
 1분기 매출 120
 2분기 매출 150
 ['1분기 매출 120\n', '2분기 매출 150\n']
@@ -177,7 +177,7 @@ Put the songs `Song A`, `Song B`, and `Song C`, of 215, 187, and 242 seconds, in
 
 **Sample Run:**
 
-```text
+```text wide-ok
 출근길 (3곡, 10분 44초)
 Song C
 3 False

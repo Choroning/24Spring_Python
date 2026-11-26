@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Define a recursive function by dividing it into base cases and recursive cases, and explain the conditions for a recursion to terminate
@@ -63,7 +63,7 @@ In [Lecture 6](../Lec06_Functions/Concepts_Lecture.md), functions could call oth
 
 > **Definition:** **Recursion** is a method of defining or computing something by using that thing itself again in a smaller form. A function that calls itself inside its own body is called a **recursive function**.
 
-```python
+```python wide-ok
 def countdown(n):
     if n == 0:
         print("발사")
@@ -74,7 +74,7 @@ def countdown(n):
 countdown(3)
 ```
 
-```text
+```text wide-ok
 3
 2
 1
@@ -170,7 +170,7 @@ Calling a function piles a new frame on top of the stack, and when the function 
 While `factorial(3)` runs, the call stack changes as follows. Each box is a frame, and the top one is the call now running.
 
 ```text
-  ① call          ② call          ③ call          ④ base case       ⑤ return        ⑥ return        ⑦ return
+  (1) call        (2) call        (3) call        (4) base case     (5) return      (6) return      (7) return
                                                  ┌────────────┐
                                   ┌────────────┐ │ n = 0      │
                   ┌────────────┐  │ n = 1      │ │ → return 1 │  ┌────────────┐
@@ -185,11 +185,11 @@ While `factorial(3)` runs, the call stack changes as follows. Each box is a fram
 
 *Figure 1. Changes of the call stack while factorial(3) runs*
 
-In ①-④, a frame is piled up at each call. Each call cannot yet perform the multiplication in `n * factorial(n - 1)` and is paused, waiting for the result of the call below. When the base case returns 1 at ④, the frames disappear one by one in ⑤-⑦ and the waiting multiplications are computed in turn. Recursion **splits the problem on the way down and assembles the answer on the way up**.
+In (1)-(4), a frame is piled up at each call. Each call cannot yet perform the multiplication in `n * factorial(n - 1)` and is paused, waiting for the result of the call below. When the base case returns 1 at (4), the frames disappear one by one in (5)-(7) and the waiting multiplications are computed in turn. Recursion **splits the problem on the way down and assembles the answer on the way up**.
 
 Printing calls and returns with indentation shows this process directly. The parameter `depth` only sets the indentation depth of the output.
 
-```python
+```python wide-ok
 def factorial(n, depth=0):
     indent = "    " * depth
     print(indent + "factorial(" + str(n) + ") 호출")
@@ -203,7 +203,7 @@ def factorial(n, depth=0):
 print(factorial(4))
 ```
 
-```text
+```text wide-ok
 factorial(4) 호출
     factorial(3) 호출
         factorial(2) 호출
@@ -354,7 +354,7 @@ for n in [10, 100, 500]:
 
 A string that reads the same forward and backward is called a **palindrome**. It can be defined as "a string whose first and last characters are equal and whose middle, without those two, is a palindrome." The greatest common divisor of two integers is found by the Euclidean algorithm. If $b$ is 0, the greatest common divisor is $a$; otherwise, it equals the greatest common divisor of $b$ and $a \bmod b$.
 
-```python
+```python wide-ok
 def is_palindrome(s):
     if len(s) <= 1:
         return True
@@ -375,7 +375,7 @@ import math
 print(math.gcd(48, 18))
 ```
 
-```text
+```text wide-ok
 'level' True
 '토마토' True
 'python' False
@@ -635,7 +635,7 @@ print(len(str(fib_iter(10000))))
 
 **Binary search**, which finds a value in a sorted list, is the simplest example of divide and conquer. It compares the target with the middle element of the search range: if they are equal, the value is found; if the target is larger, it searches the right half again; if smaller, the left half. If the search range becomes empty, the value is absent. Instead of cutting the list, the indices `lo` and `hi` of both ends of the range are passed as parameters.
 
-```python
+```python wide-ok
 def binary_search(a, target, lo, hi):
     print("  탐색 범위", lo, "~", hi)
     if lo > hi:
@@ -655,7 +655,7 @@ print("7 찾기")
 print("결과:", binary_search(data, 7, 0, len(data) - 1))
 ```
 
-```text
+```text wide-ok
 23 찾기
   탐색 범위 0 ~ 9
   탐색 범위 5 ~ 9
@@ -739,7 +739,7 @@ A way to solve it with loops is hard to come up with, but thinking recursively m
 2. Move the largest disk from A to C.
 3. Move the $n - 1$ disks on B from B to C (via A).
 
-```python
+```python wide-ok
 moves = 0
 
 def hanoi(n, src, dst, via):
@@ -754,7 +754,7 @@ def hanoi(n, src, dst, via):
 hanoi(3, "A", "C", "B")
 ```
 
-```text
+```text wide-ok
 1: 원판 1, A -> C
 2: 원판 2, A -> B
 3: 원판 1, C -> B
@@ -782,7 +782,7 @@ The bubble sort of [Lecture 8, Section 1.2](../Lec08_Classes-and-Objects/Concept
 
 **Merging** two sorted lists means picking the smaller element from the fronts of the two lists one at a time and appending it to the result.
 
-```python
+```python wide-ok
 def merge(left, right):
     result = []
     i = j = 0
@@ -812,7 +812,7 @@ print(merge([1, 4, 9], [2, 3, 10, 11]))
 print(merge_sort([38, 27, 43, 3, 9, 82]))
 ```
 
-```text
+```text wide-ok
 [1, 2, 3, 4, 9, 10, 11]
 [38, 27, 43, 3, 9, 82]
     [38, 27, 43]
@@ -1083,7 +1083,7 @@ When solving with recursion, consider the base case, the way of reducing the pro
 
 2. **Tracing the call stack:** Write the output of `f(3)` for the following function.
 
-   ```python
+   ```python wide-ok
    def f(n):
        if n == 0:
            print("바닥")

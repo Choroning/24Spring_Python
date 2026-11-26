@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 함수의 개념과 장점을 설명하고 `def`문으로 함수를 정의하고 호출할 수 있다
@@ -109,9 +109,9 @@ flowchart LR
 함수는 `def` 키워드로 정의한다. 전체적인 구조는 다음과 같다.
 
 ```python
-def 함수이름(매개변수1, 매개변수2):
-    문장1
-    문장2
+def function_name(parameter1, parameter2):
+    statement1
+    statement2
 ```
 
 | 구성 요소 | 역할 |
@@ -130,7 +130,7 @@ def 함수이름(매개변수1, 매개변수2):
 
 다음 프로그램은 주소 세 줄을 출력하는 함수 `print_address()`를 정의하고 호출한다.
 
-```python
+```python wide-ok
 def print_address():
     print("서울특별시 종로구 1번지")
     print("파이썬 빌딩 7층")
@@ -139,7 +139,7 @@ def print_address():
 print_address()
 ```
 
-```text
+```text wide-ok
 서울특별시 종로구 1번지
 파이썬 빌딩 7층
 홍길동
@@ -162,7 +162,7 @@ sequenceDiagram
 
 정의한 함수는 원하는 만큼 여러 번 호출할 수 있다. 다음은 같은 함수를 세 번 호출한 예이다.
 
-```python
+```python wide-ok
 def print_address():
     print("서울특별시 종로구 1번지")
     print("파이썬 빌딩 7층")
@@ -173,7 +173,7 @@ print_address()
 print_address()
 ```
 
-```text
+```text wide-ok
 서울특별시 종로구 1번지
 파이썬 빌딩 7층
 홍길동
@@ -215,7 +215,7 @@ NameError: name 'power' is not defined
 
 같은 계산과 출력을 반복하는 코드가 있으면 함수로 묶을 수 있다. 다음 프로그램은 50과 60의 합과 평균을 두 번 출력한다.
 
-```python
+```python wide-ok
 print("합=", 50+60)
 print("평균=", (50+60)/2)
 print("합=", 50+60)
@@ -224,7 +224,7 @@ print("평균=", (50+60)/2)
 
 반복되는 두 문장을 함수 `sumandavg()`의 본체로 옮기면 같은 출력을 함수 호출 두 번으로 얻는다.
 
-```python
+```python wide-ok
 def sumandavg():
     print("합=", 50+60)
     print("평균=", (50+60)/2)
@@ -235,7 +235,7 @@ sumandavg()
 
 두 프로그램의 출력은 모두 다음과 같다.
 
-```text
+```text wide-ok
 합= 110
 평균= 55.0
 합= 110
@@ -248,7 +248,7 @@ sumandavg()
 
 함수가 무엇을 하는지는 함수 이름과 주석으로도 알릴 수 있지만, 파이썬은 함수의 설명을 함수 자체에 붙이는 방법을 따로 제공한다. `def`문 바로 다음 줄, 곧 본체의 첫 문장으로 문자열 리터럴을 두면 그 문자열이 함수의 **독스트링(docstring)** 이 된다. 독스트링은 함수 객체의 `__doc__` 속성에 저장되며, 내장 함수 `help()`가 이를 읽어 보여 준다. 여러 줄을 쓸 수 있도록 보통 따옴표 세 개(3강 2.2절)로 감싼다.
 
-```pycon
+```pycon wide-ok
 >>> def area(w, h):
 ...     """직사각형의 넓이를 반환한다.
 ...
@@ -282,7 +282,7 @@ area(w, h)
 
 함수에 값(정보)을 전달할 수 있다. 함수를 호출할 때 괄호 안에 넣어 전달하는 값을 **인수(argument)** 라고 하며, **인자**라고도 부른다. 함수 정의의 괄호 안에 적어 전달된 값을 받는 변수를 **매개변수(parameter)** 라고 한다.
 
-```python
+```python wide-ok
 def print_address(name):
     print("서울특별시 종로구 1번지")
     print("파이썬 빌딩 7층")
@@ -291,7 +291,7 @@ def print_address(name):
 print_address("홍길동")
 ```
 
-```text
+```text wide-ok
 서울특별시 종로구 1번지
 파이썬 빌딩 7층
 홍길동
@@ -305,7 +305,7 @@ print_address("홍길동")
 
 2.4절의 `sumandavg()`에 매개변수 `a`, `b`를 두면 어떤 두 수의 합과 평균도 계산할 수 있다.
 
-```python
+```python wide-ok
 def sumandavg(a, b):
     print("합=", a+b)
     print("평균=", (a+b)/2)
@@ -316,7 +316,7 @@ sumandavg(a, b)
 sumandavg(70, 80)
 ```
 
-```text
+```text wide-ok
 합= 110
 평균= 55.0
 합= 150
@@ -380,7 +380,7 @@ print(c_area)
 
 반환값은 다른 계산의 일부로 바로 쓸 수 있다. 다음 함수 `avg()`는 두 수의 평균을 반환하고, 호출한 쪽은 그 값을 `print()`에 넘긴다.
 
-```python
+```python wide-ok
 def avg(a, b):
     return (a+b)/2
 
@@ -390,14 +390,14 @@ print("합=", a + b)
 print("평균=", avg(a, b))
 ```
 
-```text
+```text wide-ok
 합= 110
 평균= 55.0
 ```
 
 `return`문이 없는 함수나 값 없이 `return`만 쓴 함수는 특별한 값 `None`을 반환한다 [2]. `None`은 값이 없음을 나타내는 파이썬의 값이다.
 
-```python
+```python wide-ok
 def say_hello():
     print("안녕하세요")
 
@@ -405,7 +405,7 @@ result = say_hello()
 print(result)
 ```
 
-```text
+```text wide-ok
 안녕하세요
 None
 ```
@@ -487,7 +487,7 @@ print(power(10, 2))
 
 파이썬의 함수는 2개 이상의 값을 반환할 수 있다. `return` 뒤에 값을 쉼표로 구분하여 쓰고, 호출한 쪽에서는 같은 개수의 변수로 받는다.
 
-```python
+```python wide-ok
 def sumandavg(a, b):
     sum = a+b
     avg = (a+b)/2
@@ -506,7 +506,7 @@ print("합=", sum2)
 print("평균=", avg2)
 ```
 
-```text
+```text wide-ok
 합= 110
 평균= 55.0
 합= 150
@@ -532,9 +532,9 @@ print(t, type(t))
 ```
 
 ```text
-return 1, 2, 3          →  튜플 (1, 2, 3) 하나를 반환한다     (묶기, packing)
+return 1, 2, 3          →  returns a single tuple (1, 2, 3)   (packing)
 
-a, b, c = (1, 2, 3)     →  a = 1,  b = 2,  c = 3              (풀기, unpacking)
+a, b, c = (1, 2, 3)     →  a = 1,  b = 2,  c = 3              (unpacking)
 ```
 
 *그림 4. 여러 값의 반환에서 일어나는 튜플의 묶기와 풀기*
@@ -572,7 +572,7 @@ flowchart TB
 
 지역 변수는 함수 안에서만 사용이 가능하다. 다음 코드에서 지역 변수는 매개변수 `radius`와 함수 안에서 값을 대입한 `result`이다.
 
-```python
+```python wide-ok
 def calculate_area(radius):
     result = 3.14 * radius**2
     return result
@@ -582,7 +582,7 @@ area = calculate_area(r)
 print(result)
 ```
 
-```text
+```text wide-ok
 원의 반지름: 10
 Traceback (most recent call last):
   File "area.py", line 7, in <module>
@@ -597,7 +597,7 @@ NameError: name 'result' is not defined
 
 전역 변수는 어디서나 사용할 수 있다. 다음 코드에서 `r`은 함수 밖에서 값을 대입한 전역 변수이며, 함수 `calculate_area()`는 매개변수 없이 전역 변수 `r`의 값을 읽어서 계산한다.
 
-```python
+```python wide-ok
 def calculate_area():
     result = 3.14 * r**2
     return result
@@ -607,7 +607,7 @@ area = calculate_area()
 print(area)
 ```
 
-```text
+```text wide-ok
 원의 반지름: 10
 314.0
 ```
@@ -620,9 +620,9 @@ print(area)
 
 함수 안에서 전역 변수에 계산값을 저장하려고 다음과 같이 작성하면 기대와 다른 결과가 나온다.
 
-```python
+```python wide-ok
 def calculate_area(radius):
-    area = 3.14 * radius**2   # 전역 변수 area에 계산값을 저장하려고 했다
+    area = 3.14 * radius**2   # meant to store the result in the global area
     return
 
 area = 0
@@ -631,7 +631,7 @@ calculate_area(r)
 print(area)
 ```
 
-```text
+```text wide-ok
 원의 반지름: 10
 0
 ```
@@ -640,7 +640,7 @@ print(area)
 
 함수 안에서 전역 변수에 값을 저장하려면 **`global`문**으로 그 이름이 전역 변수임을 알려야 한다.
 
-```python
+```python wide-ok
 def calculate_area(radius):
     global area
     area = 3.14 * radius**2
@@ -652,7 +652,7 @@ calculate_area(r)
 print(area)
 ```
 
-```text
+```text wide-ok
 원의 반지름: 10
 314.0
 ```
@@ -661,7 +661,7 @@ print(area)
 
 같은 이름이라도 함수 안의 변수와 함수 밖의 변수는 별개이다. 다음 예제에서 함수 안의 두 변수 `a`, `b`와 함수 밖의 두 변수 `a`, `b`는 서로 다른 변수이다.
 
-```python
+```python wide-ok
 def avg():
     a=0
     b=0
@@ -673,7 +673,7 @@ print("평균=", avg())
 print("합=", a + b)
 ```
 
-```text
+```text wide-ok
 평균= 0.0
 합= 140
 ```
@@ -682,7 +682,7 @@ print("합=", a + b)
 
 함수를 호출할 때 다음과 같이 인수로 전달하는 경우에도, 함수 안에서의 `a`, `b`에 대한 연산 결과는 함수 밖의 `a`, `b`에 영향을 주지 못한다.
 
-```python
+```python wide-ok
 def avg(a, b):
     a= a + 10
     b= b + 10
@@ -694,7 +694,7 @@ print("평균=", avg(a, b))
 print("합=", a + b)
 ```
 
-```text
+```text wide-ok
 평균= 65.0
 합= 110
 ```
@@ -703,7 +703,7 @@ print("합=", a + b)
 
 두 번째 예제에서도 함수 안에서의 연산 결과 값은 함수 밖에 영향을 주지 못한다.
 
-```python
+```python wide-ok
 def sumandavg(a, b):
     sum = a+b
     avg = (a+b)/2
@@ -717,14 +717,14 @@ print("합=", sum)
 print("평균=", avg)
 ```
 
-```text
+```text wide-ok
 합= 0
 평균= 0
 ```
 
 함수 안의 `sum`과 `avg`는 값을 대입했으므로 지역 변수이다. 함수가 계산한 110과 55.0은 함수가 끝날 때 사라지고, 전역 변수 `sum`과 `avg`는 0으로 남는다. 변수 앞에 `global` 키워드를 붙이면 결과가 함수 밖에 반영된다. 여러 이름은 쉼표로 구분하여 한 번에 선언할 수 있다.
 
-```python
+```python wide-ok
 def sumandavg(a, b):
     global sum, avg
     sum = a+b
@@ -739,7 +739,7 @@ print("합=", sum)
 print("평균=", avg)
 ```
 
-```text
+```text wide-ok
 합= 110
 평균= 55.0
 ```
@@ -776,7 +776,7 @@ UnboundLocalError: cannot access local variable 'x' where it is not associated w
 **상수(constant)** 는 프로그램이 실행되는 동안 값이 바뀌지 않는 데이터이다. 파이썬에는 상수를 만드는 별도의 키워드가 없으므로, 전역 변수를 상수로 쓰되 이름을 모두 대문자로 짓고 단어 사이를 밑줄로 잇는 관례(`PI`, `MAX_SIZE`)로 상수임을 나타낸다 [1]. 함수 안에서 전역 상수의 값을 읽기만 하므로 `global`문이 필요 없다.
 
 ```python
-PI = 3.14159265358979      # 전역 상수
+PI = 3.14159265358979      # global constant
 
 def circle_area(radius):
     return PI * radius * radius
@@ -807,7 +807,7 @@ print(circle_area(10))
 
 5.4절 끝의 상자에서 머리글자로 소개한 LEGB 규칙이 이 순서이다. 다음 프로그램은 같은 이름 `x`를 세 범위에 둔다.
 
-```python
+```python wide-ok
 x = "전역"
 
 def outer():
@@ -823,7 +823,7 @@ print("모듈:", x)
 print("내장:", len("abc"))
 ```
 
-```text
+```text wide-ok
 inner: 지역
 outer: 바깥 함수
 모듈: 전역
@@ -892,7 +892,7 @@ UnboundLocalError: cannot access local variable 'count' where it is not associat
 
 파이썬에서는 함수의 매개변수가 기본값을 가질 수 있다. 이것을 **디폴트 인수(default argument)** 라고 한다. 호출할 때 그 매개변수에 대응하는 인수를 생략하면 기본값이 사용된다.
 
-```python
+```python wide-ok
 def greet(name, msg="별일없죠?"):
     print("안녕 ", name + ', ' + msg)
 
@@ -900,7 +900,7 @@ greet("영희")
 greet("철수", "잘 지내요?")
 ```
 
-```text
+```text wide-ok
 안녕  영희, 별일없죠?
 안녕  철수, 잘 지내요?
 ```
@@ -947,7 +947,7 @@ print(calc(10, z=30, y=20))
 
 기본값은 함수를 호출할 때마다 새로 만들어지지 않는다. `def`문이 실행되어 함수가 만들어질 때 **한 번만** 계산되어 함수 객체에 저장되고, 그 뒤의 모든 호출이 같은 값을 쓴다 [2]. 기본값이 수나 문자열처럼 불변 객체이면 차이가 드러나지 않지만, 리스트처럼 가변 객체(3강 1.3절)이면 앞선 호출이 바꾼 내용이 다음 호출에 남는다.
 
-```python
+```python wide-ok
 def add_item(item, basket=[]):
     basket.append(item)
     return basket
@@ -959,7 +959,7 @@ print(add_item("감"))
 print(add_item.__defaults__)
 ```
 
-```text
+```text wide-ok
 ['사과']
 ['사과', '배']
 ['포도', '귤']
@@ -969,12 +969,12 @@ print(add_item.__defaults__)
 
 두 번째 호출은 빈 장바구니에 `배`만 담을 것으로 기대하기 쉽지만 `['사과', '배']`가 나왔다. 각 호출에서 매개변수 `basket`이 참조하는 객체를 추적하면 원인이 보인다.
 
-```text
-def 실행:                 기본값 저장소 ──→ [ ]            리스트 하나가 만들어져 저장됨
-add_item("사과")          basket ──→ ['사과']              기본값 리스트에 추가
-add_item("배")            basket ──→ ['사과', '배']        같은 리스트에 또 추가
-add_item("귤", ["포도"])  basket ──→ ['포도', '귤']        전달한 새 리스트, 기본값과 무관
-add_item("감")            basket ──→ ['사과', '배', '감']  다시 기본값 리스트에 추가
+```text wide-ok
+def runs:                 default storage ──→ [ ]          one list is created and stored
+add_item("사과")          basket ──→ ['사과']              appended to the default list
+add_item("배")            basket ──→ ['사과', '배']        appended to the same list again
+add_item("귤", ["포도"])  basket ──→ ['포도', '귤']        the new list passed, unrelated to the default
+add_item("감")            basket ──→ ['사과', '배', '감']  appended to the default list again
 ```
 
 *그림 6. 호출마다 매개변수 basket이 참조하는 리스트*
@@ -983,7 +983,7 @@ add_item("감")            basket ──→ ['사과', '배', '감']  다시 기
 
 호출할 때마다 새 리스트가 필요하면 기본값으로 `None`을 두고, 본체에서 `None`인지 검사하여 그때 새 리스트를 만든다 [2].
 
-```python
+```python wide-ok
 def add_item(item, basket=None):
     if basket is None:
         basket = []
@@ -994,7 +994,7 @@ print(add_item("사과"))
 print(add_item("배"))
 ```
 
-```text
+```text wide-ok
 ['사과']
 ['배']
 ```
@@ -1005,7 +1005,7 @@ print(add_item("배"))
 
 `print()`가 인수를 몇 개든 받는 것처럼, 개수가 정해지지 않은 인수를 받는 함수도 정의할 수 있다. 매개변수 이름 앞에 `*`를 붙이면 남은 위치 인수들이 튜플(7강)로 묶여 그 매개변수에 들어가고, `**`를 붙이면 남은 키워드 인수들이 `이름: 값`의 딕셔너리(7강)로 묶여 들어간다 [2]. 관례적으로 `*args`, `**kwargs`라는 이름을 많이 쓰지만 이름은 자유이다.
 
-```pycon
+```pycon wide-ok
 >>> def total(*nums):
 ...     print(type(nums), nums)
 ...     s = 0
@@ -1071,20 +1071,20 @@ TypeError: show() missing 1 required positional argument: 'c'
 **무명 함수(anonymous function)** 는 이름은 없고 본체만 있는 함수이다. 파이썬에서 무명 함수는 `lambda` 키워드로 만들어지며, **람다 함수(lambda function)** 라고도 부른다. 전체적인 구조는 다음과 같다.
 
 ```python
-lambda 인수1, 인수2: 수식
+lambda argument1, argument2: expression
 ```
 
 - **인수:** `lambda` 뒤에 쉼표로 구분하여 쓰며, 함수의 매개변수에 해당한다.
 - **수식:** 콜론 뒤의 식 하나가 함수의 본체이다. 이 식의 값이 자동으로 반환되므로 `return`을 쓰지 않는다. 본체에는 식 하나만 쓸 수 있고, `if`문이나 `for`문 같은 문장은 쓸 수 없다.
 
-```python
+```python wide-ok
 sum = lambda x, y: x+y
 
 print( "정수의 합 : ", sum( 10, 20 ))
 print( "정수의 합 : ", sum( 20, 20 ))
 ```
 
-```text
+```text wide-ok
 정수의 합 :  30
 정수의 합 :  40
 ```
@@ -1141,7 +1141,7 @@ flowchart TB
 모듈을 만드는 방법은 일반 파이썬 파일을 만드는 것과 같다. 다음은 두 수의 합을 출력하는 함수 `add()`를 담은 모듈 파일 `h.py`이다.
 
 ```python
-# 모듈
+# module
 def add(a,b):
     print (a+b)
 ```
@@ -1166,8 +1166,8 @@ def add(a,b):
 
 ```text
 project/
-├── h.py        모듈: add() 함수를 정의한다
-└── main.py     프로그램: h 모듈을 import하여 사용한다
+├── h.py        module: defines the add() function
+└── main.py     program: imports and uses the h module
 ```
 
 *그림 8. 모듈과 그 모듈을 사용하는 프로그램의 폴더 배치*
@@ -1218,7 +1218,7 @@ h.add(10, 20)
 
 `calc_mod.py`:
 
-```python
+```python wide-ok
 print("calc_mod 모듈의 맨 위 코드가 실행된다")
 
 def add(a, b):
@@ -1235,7 +1235,7 @@ if __name__ == "__main__":
 
 ```python
 import calc_mod
-import calc_mod          # 두 번째 import는 모듈을 다시 실행하지 않는다
+import calc_mod          # a second import does not run the module again
 
 print(calc_mod.add(10, 20))
 print(calc_mod.mul(10, 20))
@@ -1244,14 +1244,14 @@ print(calc_mod.__name__)
 
 `python calc_mod.py`로 모듈을 직접 실행한 결과는 다음과 같다.
 
-```text
+```text wide-ok
 calc_mod 모듈의 맨 위 코드가 실행된다
 직접 실행할 때만 수행하는 시험: 5
 ```
 
 `python use_calc.py`로 모듈을 불러 쓰는 프로그램을 실행한 결과는 다음과 같다.
 
-```text
+```text wide-ok
 calc_mod 모듈의 맨 위 코드가 실행된다
 30
 200

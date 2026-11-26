@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -285,7 +285,7 @@ print(len(subsets(list(range(10)))))
 
 **코드:**
 
-```python
+```python wide-ok
 from pathlib import Path
 
 def make_tree(root):
@@ -312,7 +312,7 @@ print("합계:", total_size(root))
 
 **실행 결과:**
 
-```text
+```text wide-ok
 tree_demo/
   a.txt 6
   docs/

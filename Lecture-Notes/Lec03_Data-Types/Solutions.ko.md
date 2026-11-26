@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -34,7 +34,7 @@
 
 **코드:**
 
-```python
+```python wide-ok
 import turtle
 t = turtle.Turtle()
 t.shape("turtle")
@@ -78,7 +78,7 @@ turtle.done()
 
 **코드:**
 
-```python
+```python wide-ok
 print('안녕하세요?')
 name = input('이름이 어떻게 되시나요? ')
 
@@ -99,7 +99,7 @@ print("내년이면", str(age+1), "이 되시는군요.")
 
 **실행 결과:**
 
-```text
+```text wide-ok
 안녕하세요?
 이름이 어떻게 되시나요? 홍길동
 만나서 반갑습니다. 홍길동씨
@@ -109,11 +109,11 @@ print("내년이면", str(age+1), "이 되시는군요.")
 ```
 
 > **참고:** 9행의 `str()`은 없어도 된다. `print()`가 쉼표로 받은 값을 스스로 문자열로 바꾸기 때문이다([3강 3.2절](Concepts_Lecture.ko.md#32-숫자를-문자열로-변환)). `22`와 `이` 사이의 공백 없이 자연스러운 문장으로 출력하려면 형식 지정자를 쓴다([3강 4.3절](Concepts_Lecture.ko.md#43-문자열-형식화)). `age + 1`을 괄호로 묶어야 `%` 연산보다 덧셈이 먼저 계산된다.
-> ```python
+> ```python wide-ok
 > age = int(input("나이가 어떻게 되나요? "))
 > print("내년이면 %d살이 되시는군요." % (age + 1))
 > ```
-> ```text
+> ```text wide-ok
 > 나이가 어떻게 되나요? 21
 > 내년이면 22살이 되시는군요.
 > ```
@@ -136,7 +136,7 @@ print("내년이면", str(age+1), "이 되시는군요.")
 
 **코드:**
 
-```python
+```python wide-ok
 friend_list = [ ]
 
 friend = input("친구의 이름을 입력하시오: ")
@@ -159,7 +159,7 @@ print(friend_list)
 
 **실행 결과:**
 
-```text
+```text wide-ok
 친구의 이름을 입력하시오: 홍길동
 친구의 이름을 입력하시오: 강감찬
 친구의 이름을 입력하시오: 이순신
@@ -169,7 +169,7 @@ print(friend_list)
 ```
 
 > **참고:** 같은 두 줄을 다섯 번 적는 대신 반복문을 쓰면 코드를 한 번만 적고 횟수만 지정할 수 있다. `for i in range(5):`는 들여 쓴 두 줄을 다섯 번 실행하며, 반복문은 5강에서 다룬다. 실행 결과는 위와 같다.
-> ```python
+> ```python wide-ok
 > friend_list = []
 > for i in range(5):
 >     friend = input("친구의 이름을 입력하시오: ")
@@ -195,7 +195,7 @@ print(friend_list)
 
 **코드:**
 
-```python
+```python wide-ok
 nlist = []
 
 n = int(input("숫자입력:"))
@@ -212,7 +212,7 @@ print("평균:", sum(nlist) / 4)
 
 **실행 결과:**
 
-```text
+```text wide-ok
 숫자입력:10
 숫자입력:20
 숫자입력:30
@@ -222,7 +222,7 @@ print("평균:", sum(nlist) / 4)
 
 평균이 정수가 아닌 경우도 정확히 계산된다. 1, 2, 3, 5를 입력하면 합이 11이므로 다음과 같이 11 / 4 = 2.75가 출력된다.
 
-```text
+```text wide-ok
 숫자입력:1
 숫자입력:2
 숫자입력:3

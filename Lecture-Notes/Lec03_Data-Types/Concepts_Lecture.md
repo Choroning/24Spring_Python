@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Distinguish Python's basic data types, integers, floats, and strings, and explain the difference between `is` and `==` using the facts that values are objects and variables are names that refer to objects
@@ -142,15 +142,15 @@ Every value a Python program handles is an **object**. The integer 10, the strin
 When the following three statements are executed in order, the relationship between names and objects changes as in Figure 1.
 
 ```text
-① x = 10      x ──→ ┌────┐
+(1) x = 10    x ──→ ┌────┐
                     │ 10 │
                     └────┘
 
-② y = x       x ──→ ┌────┐
+(2) y = x     x ──→ ┌────┐
               y ──→ │ 10 │   two names refer to the same object
                     └────┘
 
-③ x = x + 1   x ──→ ┌────┐
+(3) x = x + 1 x ──→ ┌────┐
                     │ 11 │   a new object 11 is made and bound to x
                     └────┘
               y ──→ ┌────┐
@@ -160,7 +160,7 @@ When the following three statements are executed in order, the relationship betw
 
 *Figure 1. How the objects that names refer to change with assignment statements*
 
-In ②, `y = x` does not copy the value 10 into a new box; it makes `y` refer to the object that `x` refers to. In ③, `x = x + 1` computes `x + 1` on the right to make a new integer object 11 and moves the name `x` to that object. The integer object 10 itself does not change, so `y` still refers to 10. This process can be checked with `id()` and `is`.
+In (2), `y = x` does not copy the value 10 into a new box; it makes `y` refer to the object that `x` refers to. In (3), `x = x + 1` computes `x + 1` on the right to make a new integer object 11 and moves the name `x` to that object. The integer object 10 itself does not change, so `y` still refers to 10. This process can be checked with `id()` and `is`.
 
 ```pycon
 >>> x = 10
@@ -341,7 +341,7 @@ It's mine
 
 A string spanning several lines is enclosed in three quotes (`"""` or `'''`) [6]. After a line on which the string has not yet ended, the interactive shell shows the `...` prompt and accepts the continuing input.
 
-```pycon
+```pycon wide-ok
 >>> poem = """말 한마디로
 ... 천 냥 빚을 갚는다"""
 >>> print(poem)
@@ -377,7 +377,7 @@ Changing a value of one data type into a value of another data type is called **
 - **`int()`:** Converts a string to an integer.
 - **`float()`:** Converts a string to a floating-point number.
 
-```python
+```python wide-ok
 t = input("정수를 입력하시오: ")
 x = int(t)
 t = input("정수를 입력하시오: ")
@@ -385,7 +385,7 @@ y = int(t)
 print(x+y)
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 100
 정수를 입력하시오: 200
 300
@@ -398,13 +398,13 @@ print(x+y)
 
 Adding the results of `input()` without conversion performs string concatenation.
 
-```python
+```python wide-ok
 x = input("정수를 입력하시오: ")
 y = input("정수를 입력하시오: ")
 print(x+y)
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 100
 정수를 입력하시오: 200
 100200
@@ -446,7 +446,7 @@ ValueError: invalid literal for int() with base 10: '3.14'
 
 The following code causes an error.
 
-```pycon
+```pycon wide-ok
 >>> print('나는 현재 ' + 21 + '살이다.')
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
@@ -461,7 +461,7 @@ TypeError: can only concatenate str (not "int") to str
 
 To convert a number to a string, use the `str()` function [2].
 
-```pycon
+```pycon wide-ok
 >>> print('나는 현재 ' + str(21) + '살이다.')
 나는 현재 21살이다.
 >>> print('원주율은 ' + str(3.14) + '입니다.')
@@ -470,7 +470,7 @@ To convert a number to a string, use the `str()` function [2].
 
 `str(21)` is the string `'21'`, so the expression becomes the concatenation of three strings and is printed without error ("I am now 21 years old." and "Pi is 3.14."). Meanwhile, when values are passed to `print()` separated by commas, `print()` converts each value to a string itself, so `str()` is unnecessary. However, one space is inserted between the values.
 
-```pycon
+```pycon wide-ok
 >>> print('나는 현재', 21, '살이다.')
 나는 현재 21 살이다.
 ```
@@ -543,7 +543,7 @@ TypeError: can't multiply sequence by non-int of type 'float'
 
 To insert the value of a variable into a string for output, use the `%` symbol. Creating a string by filling values into a fixed template in this way is called **string formatting**.
 
-```pycon
+```pycon wide-ok
 >>> price = 10000
 >>> print("상품의 가격은 %s원입니다." % price)
 상품의 가격은 10000원입니다.
@@ -563,7 +563,7 @@ To insert the value of a variable into a string for output, use the `%` symbol. 
 
 For several values, pass them in order inside parentheses, separated by commas. A collection of values grouped in parentheses is a data type called a tuple, which is covered in Lecture 7.
 
-```pycon
+```pycon wide-ok
 >>> name = "홍길동"
 >>> age = 21
 >>> height = 175.5
@@ -577,7 +577,7 @@ For several values, pass them in order inside parentheses, separated by commas. 
 
 Besides the `%` operator, Python has two more ways to format strings. An **f-string**, a string literal prefixed with `f`, evaluates the expression written inside braces `{}` when it runs and puts the result in that position of the string [7]. The braces together with the expression inside them are called a replacement field.
 
-```pycon
+```pycon wide-ok
 >>> price = 10000
 >>> name = "홍길동"
 >>> f"상품의 가격은 {price}원입니다."
@@ -588,7 +588,7 @@ Besides the `%` operator, Python has two more ways to format strings. An **f-str
 
 As `{20 + 1}` in the second example shows, any expression, not only a variable, can be written inside the braces. How the value is inserted is set by placing a colon (`:`) after the expression and writing a format specification.
 
-```pycon
+```pycon wide-ok
 >>> f"{3.14159:.2f}"
 '3.14'
 >>> f"{price:,}원"
@@ -613,7 +613,7 @@ As `{20 + 1}` in the second example shows, any expression, not only a variable, 
 
 `.2f` means the same as `%.2f` in Section 4.3, and the three spaces before `홍길동` in the result of `>6` appear because the three characters were placed at the right of a width of 6. The same format specifications are used with the `format()` method of strings. `format()` puts its arguments into the empty braces of the template in order, and the number or name inside the braces can also choose which argument to insert.
 
-```pycon
+```pycon wide-ok
 >>> "{}의 나이는 {}세".format(name, 21)
 '홍길동의 나이는 21세'
 >>> "{1}, {0}".format("a", "b")
@@ -626,7 +626,7 @@ As `{20 + 1}` in the second example shows, any expression, not only a variable, 
 
 Two mistakes are common in formatting.
 
-```pycon
+```pycon wide-ok
 >>> "{price}원"
 '{price}원'
 >>> "{:d}".format(3.5)
@@ -871,7 +871,7 @@ Characters that are hard to type directly into a string, such as a line break or
 
 *Table 9. Main escape sequences*
 
-```pycon
+```pycon wide-ok
 >>> print("말 한마디로\n천 냥 빚을 갚는다")
 말 한마디로
 천 냥 빚을 갚는다
@@ -913,7 +913,7 @@ Turtle graphics is a facility that draws pictures by moving a turtle-shaped curs
 
 To read a string in turtle graphics, use `turtle.textinput()`. The module must first be loaded with `import turtle`.
 
-```python
+```python wide-ok
 import turtle
 t = turtle.Turtle()
 t.shape("turtle")
@@ -937,7 +937,7 @@ Like `input()`, `textinput()` always returns a string, so to compute with a numb
 
 To write a string in the turtle graphics window, use the turtle's `write()`.
 
-```python
+```python wide-ok
 t.write("안녕하세요? 터틀 인사드립니다.")
 ```
 
@@ -959,7 +959,7 @@ t.write("안녕하세요? 터틀 인사드립니다.")
 
 A **list** is a data type that gathers several pieces of data and stores them as one bundle. Values are written inside square brackets (`[]`) separated by commas, and each value in a list is called an **element**.
 
-```python
+```python wide-ok
 slist = [ '영어', '수학', '사회', '과학' ]
 ```
 
@@ -980,7 +980,7 @@ A single list can also hold values of different data types together.
 ```
 
 > **Caution:** String elements must be enclosed in quotes. Without quotes, Python interprets `과학` as a variable name, and since no such variable exists, a **`NameError`** (an error saying that an undefined name was used) occurs.
-> ```pycon
+> ```pycon wide-ok
 > >>> slist = [ '영어', '수학', '사회', 과학 ]
 > Traceback (most recent call last):
 >   File "<stdin>", line 1, in <module>
@@ -1029,16 +1029,16 @@ print(list)
 
 The elements of a list are indexed and sliced in the same way as strings. Slicing a list gives a list, and `len()` returns the number of elements.
 
-```python
+```python wide-ok
 slist = [ '영어', '수학', '사회', '과학' ]
 print(slist[0])
 ```
 
-```text
+```text wide-ok
 영어
 ```
 
-```pycon
+```pycon wide-ok
 >>> slist[3]
 '과학'
 >>> slist[0:3]
@@ -1049,7 +1049,7 @@ print(slist[0])
 
 `slist[0:3]` is the list of the elements at indexes 0, 1, and 2, and `'과학'` at the end index 3 is not included. Unlike a string, a list is a mutable data type whose elements can be changed. The many operations on lists are covered in Lecture 7.
 
-```pycon
+```pycon wide-ok
 >>> slist[1] = '국어'
 >>> slist
 ['영어', '국어', '사회', '과학']

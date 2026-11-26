@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Explain the problems that arise when related data are stored in several separate lists, and compare ways of bundling the data together
@@ -137,7 +137,7 @@ pass 4 : [1, 3, 4, 5, 7]
 
 There are many ways to write a sort function. The following `sort_func_v1` is a simpler method that, instead of comparing only adjacent elements, compares every pair of indices `(i, j)` and exchanges the two elements if `list_[i] < list_[j]`.
 
-```python
+```python wide-ok
 def sort_func_v1(list_):
     temp = 0
     for i in range(len(list_)):
@@ -160,7 +160,7 @@ for i in range(num_p):
 sort_func_v1(age_list)
 ```
 
-```text
+```text wide-ok
 숫자를 입력하시오: 30
 숫자를 입력하시오: 50
 숫자를 입력하시오: 20
@@ -464,7 +464,7 @@ print(a.__dict__, b.__dict__)
 
 If a class variable is a mutable object such as a list, its contents are changed by methods rather than by assignment, so every object changes the same list. This is a common mistake that mixes up contents meant to be recorded separately for each object [3].
 
-```python
+```python wide-ok
 class Club:
     members = []               # a list shared by every Club object
 
@@ -482,7 +482,7 @@ print(a.members)
 print(b.members is a.members)
 ```
 
-```text
+```text wide-ok
 ['Minsu', 'Jiyoung']
 True
 ```
@@ -519,7 +519,7 @@ In Python, an instance variable is created by assigning a value to a variable pr
 
 ### 4.2 Creating an Object and Calling Methods
 
-```python
+```python wide-ok
 a = Counter()
 
 a.reset()
@@ -527,7 +527,7 @@ a.increment()
 print("카운터 a의 값은", a.get())
 ```
 
-```text
+```text wide-ok
 카운터 a의 값은 1
 ```
 
@@ -661,7 +661,7 @@ When `Counter()` is called, Python creates a new object, automatically calls `__
 
 Adding parameters to the constructor makes it possible to give each object different initial values. The arguments placed in the parentheses after the class name when an object is created are passed in order to the parameters after `self`.
 
-```python
+```python wide-ok
 class Car:
     def __init__(self, speed, color, model):
         self.speed = speed
@@ -682,7 +682,7 @@ myCar.drive()
 print("자동차의 속도는", myCar.speed)
 ```
 
-```text
+```text wide-ok
 자동차 객체를 생성하였습니다.
 자동차의 속도는 0
 자동차의 색상은 blue
@@ -848,7 +848,7 @@ True
 
 The built-in function `len()` calls the object's `__len__()`. Defining `__len__()` not only allows `len()` to be used but also, unless the special method `__bool__()` that decides truth directly is defined, makes an object of length 0 judged false in a condition (Lecture 4, Section 2.1) [4].
 
-```pycon
+```pycon wide-ok
 >>> class Bag:
 ...     def __init__(self):
 ...         self.items = []
@@ -1008,7 +1008,7 @@ Hong
 
 A setter makes it possible to check a value before storing it. The following `setAge()` rejects a negative age. Making the constructor go through this setter as well checks the initial value by the same rule.
 
-```python
+```python wide-ok
 class Student:
     def __init__(self, name=None, age=0):
         self.__name = name
@@ -1029,7 +1029,7 @@ s.setAge(-5)
 print(s.getAge())
 ```
 
-```text
+```text wide-ok
 나이는 음수일 수 없습니다.
 20
 ```

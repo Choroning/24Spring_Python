@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Distinguish syntax errors from exceptions, and read a traceback from the bottom up to find the kind of exception, where it occurred, and the call path
@@ -66,7 +66,7 @@
 
 Errors in Python programs fall into two broad kinds [1]. The first is the **syntax error**, in which the program does not follow Python's grammar. Python reads the whole program and translates it into bytecode before running it ([Lecture 1](../Lec01_Computer-Architecture-and-Introduction-to-Python/Concepts_Lecture.md)), and if this stage finds a place that violates the grammar, it stops without running a single line.
 
-```python
+```python wide-ok
 print("프로그램 시작")
 if 3 > 2
     print("크다")
@@ -85,13 +85,13 @@ The `print()` on line 1 is grammatical, yet it did not run, because the missing 
 
 > **Definition:** An **exception** is an object that signals, while a grammatical program is running, that a situation has arisen in which execution cannot continue normally. The occurrence of an exception is described by saying that an exception is **raised**.
 
-```python
+```python wide-ok
 print("프로그램 시작")
 x = 10 / 0
 print("이 줄은 실행되지 않는다")
 ```
 
-```text
+```text wide-ok
 프로그램 시작
 Traceback (most recent call last):
   File "runtime_err.py", line 2, in <module>
@@ -123,7 +123,7 @@ The name of an exception tells what went wrong, and the message gives the specif
 
 When an exception is not handled, Python prints a **traceback**. A traceback shows the path of function calls that were running when the exception was raised. The following `trace.py` raises an exception for a student with no scores.
 
-```python
+```python wide-ok
 def average(scores):
     return sum(scores) / len(scores)
 
@@ -135,7 +135,7 @@ report("Kim", [80, 90])
 report("Lee", [])
 ```
 
-```text
+```text wide-ok
 Kim 평균 85.0
 Traceback (most recent call last):
   File "trace.py", line 9, in <module>
@@ -171,7 +171,7 @@ The place to fix the cause may not be the line where the exception was raised. T
 
 An exception is an object of a class, so it has attributes. Information can be taken from the exception object received with `except Class as e:`.
 
-```python
+```python wide-ok
 try:
     int("삼")
 except ValueError as e:
@@ -188,7 +188,7 @@ print(e3.errno, e3.strerror, e3.filename)
 print(e3)
 ```
 
-```text
+```text wide-ok
 <class 'ValueError'> ValueError
 ("invalid literal for int() with base 10: '삼'",)
 invalid literal for int() with base 10: '삼'
@@ -223,7 +223,7 @@ except ExceptionClass:
     code to run when that exception is raised
 ```
 
-```python
+```python wide-ok
 def to_int(text):
     try:
         n = int(text)
@@ -238,7 +238,7 @@ to_int("42")
 to_int("4.2")
 ```
 
-```text
+```text wide-ok
 변환 성공
 결과: 42
 '4.2'는 정수가 아니다
@@ -258,7 +258,7 @@ The `try` statement runs in the following order [1].
 
 An `except` clause handles only the kind of exception it names. Other kinds of exceptions leave the `try` statement unchanged.
 
-```python
+```python wide-ok
 def safe_div(a, b):
     try:
         return a / b
@@ -271,7 +271,7 @@ print(safe_div(10, 0))
 print(safe_div(10, "2"))
 ```
 
-```text
+```text wide-ok
 2.5
 0으로 나눌 수 없다
 None
@@ -291,7 +291,7 @@ The `TypeError` of dividing an integer by a string does not match `except ZeroDi
 
 One `try` statement can have several `except` clauses. When an exception is raised, the clauses are searched from the top for a match, and **only the first matching clause** runs. Writing `except ExceptionClass as name:` binds the raised exception object to that name, so that its message (`str(e)`) or class name (`type(e).__name__`) can be used.
 
-```python
+```python wide-ok
 def parse_ratio(text):
     try:
         a, b = text.split("/")
@@ -305,7 +305,7 @@ for t in ["3/4", "3/0", "3/x", "3", "1/2/3"]:
     print(t, "->", parse_ratio(t))
 ```
 
-```text
+```text wide-ok
 3/4 -> 0.75
 3/0 -> 분모가 0이다
 3/x -> 형식 오류: invalid literal for int() with base 10: 'x'
@@ -339,7 +339,7 @@ NameError: name 'e' is not defined
 
 To handle several kinds in the same way, group the classes in a tuple.
 
-```python
+```python wide-ok
 def get_item(seq, key):
     try:
         return seq[key]
@@ -352,7 +352,7 @@ print(get_item({"a": 1}, "b"))
 print(get_item([10, 20], 1))
 ```
 
-```text
+```text wide-ok
 IndexError 발생: list index out of range
 None
 KeyError 발생: 'b'
@@ -364,7 +364,7 @@ None
 
 An exception not handled in the function where it was raised is passed to the function that called it, and then to the function that called that one. Handling the exception raised by `average()` in `trace.py` of Section 1.3 at the top level gives the following.
 
-```python
+```python wide-ok
 def average(scores):
     return sum(scores) / len(scores)
 
@@ -380,7 +380,7 @@ for name, scores in [("Kim", [80, 90]), ("Lee", []), ("Park", [70])]:
 print("모든 보고 끝")
 ```
 
-```text
+```text wide-ok
 Kim 평균 85.0
 Lee 점수가 없다
 Park 평균 70.0
@@ -408,7 +408,7 @@ This makes it possible to choose **where** to handle an exception. `average()` h
 
 User input is beyond the program's control, so it is where exception handling is used most often. The following program asks for an age again until an integer of 0 or more is entered.
 
-```python
+```python wide-ok
 while True:
     text = input("나이를 입력하시오: ")
     try:
@@ -423,7 +423,7 @@ while True:
 print("입력된 나이:", age)
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 스물
 정수로 입력해야 한다
 나이를 입력하시오: -3
@@ -453,7 +453,7 @@ Once an exception is caught, the handler should do something meaningful about th
 
 To "record and continue," `print_exc()` of the standard module `traceback` is useful. It prints the traceback of the exception being handled to the screen (standard error) without stopping the program.
 
-```python
+```python wide-ok
 import traceback
 
 def process(values):
@@ -469,7 +469,7 @@ def process(values):
 print(process([5, 0, 20]))
 ```
 
-```text
+```text wide-ok
 값 0 을 건너뛴다. 자세한 내용:
 Traceback (most recent call last):
   File "tb_log.py", line 7, in process
@@ -493,7 +493,7 @@ The traceback for the item that divided by zero was printed, but the program did
 
 A `try` statement can have an `else` clause after its `except` clauses. The `else` clause runs **only when no exception was raised** in the `try` clause. The reason for moving code that could go into the `try` clause into the `else` clause is to keep exceptions raised in that code from being caught by the wrong handler [1].
 
-```python
+```python wide-ok
 def read_number(path):
     try:
         f = open(path, encoding="utf-8")
@@ -513,7 +513,7 @@ print(read_number("missing.txt"))
 print(read_number("bad.txt"))
 ```
 
-```text
+```text wide-ok
 42
 missing.txt 파일이 없다
 None
@@ -534,7 +534,7 @@ ValueError: invalid literal for int() with base 10: '마흔둘\n'
 
 The `finally` clause **always** runs when leaving the `try` statement, **regardless of whether an exception was raised**. It runs even when an exception leaves unhandled, and even when the function is ended with `return` in the `try` or `except` clause [5]. Therefore it holds cleanup work that must always be done, such as closing files or disconnecting (Section 7.1).
 
-```python
+```python wide-ok
 def f():
     try:
         print("try에서 return")
@@ -553,7 +553,7 @@ def g():
 print(g())
 ```
 
-```text
+```text wide-ok
 try에서 return
 finally 실행
 try의 값
@@ -568,7 +568,7 @@ try의 값
 
 A `try` statement with all four clauses shows which clauses run in each case.
 
-```python
+```python wide-ok
 def run(x):
     print("--- x =", repr(x))
     try:
@@ -588,7 +588,7 @@ run("abc")
 run("0")
 ```
 
-```text
+```text wide-ok
 --- x = '5'
 1. try 시작
 2. try 끝, value = 2.0
@@ -673,7 +673,7 @@ flowchart BT
 
 An `except` clause regards a raised exception as matching if it is the named class **or one of its subclasses** [5]. This is the same test as `isinstance()` in Lecture 9. Therefore naming a superclass handles several exceptions beneath it at once.
 
-```python
+```python wide-ok
 def lookup(container, key):
     try:
         return container[key]
@@ -686,7 +686,7 @@ print(issubclass(KeyError, LookupError), issubclass(FileNotFoundError, OSError))
 print([c.__name__ for c in FileNotFoundError.__mro__])
 ```
 
-```text
+```text wide-ok
 찾지 못함 (IndexError)
 찾지 못함 (KeyError)
 True True
@@ -699,7 +699,7 @@ The `IndexError` of a list and the `KeyError` of a dictionary are both subclasse
 
 `except` clauses are tested from the top and only the first matching one runs, so if a superclass clause is written first, the subclass clauses below it never run.
 
-```python
+```python wide-ok
 def classify(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -724,7 +724,7 @@ print(classify2("missing.txt"))
 print(classify2("."))
 ```
 
-```text
+```text wide-ok
 OSError로 처리
 FileNotFoundError로 처리
 OSError로 처리
@@ -736,7 +736,7 @@ In `classify()`, `FileNotFoundError` is a subclass of `OSError`, so it is caught
 
 `except Exception:` catches almost every exception, and `except:` without a class catches every exception up to `BaseException`. This looks convenient but hides mistakes in the program.
 
-```python
+```python wide-ok
 def total_price(items):
     try:
         total = 0
@@ -755,7 +755,7 @@ print(total_price([("펜", 1000), ("공책", 2500)]))
 
 A typo in a variable name raised a `NameError`, but `except Exception` caught it and returned 0. It is hard to find why the total comes out as 0. Without the handler, the following traceback would have shown the location of the typo and even the name to use instead.
 
-```text
+```text wide-ok
 Traceback (most recent call last):
   File "broad2.py", line 7, in <module>
     print(total_price([("펜", 1000), ("공책", 2500)]))
@@ -768,7 +768,7 @@ NameError: name 'pirce' is not defined. Did you mean: 'price'?
 
 `except:` without a class is even more dangerous. `SystemExit` (a request to end the program) and `KeyboardInterrupt` (the user pressed Ctrl+C) are deliberately made direct subclasses of `BaseException` rather than of `Exception` so that `except Exception` does not catch them [2], but `except:` catches them too.
 
-```python
+```python wide-ok
 import sys
 
 try:
@@ -784,7 +784,7 @@ except Exception:
 print("이 줄도 실행되지 않는다")
 ```
 
-```text
+```text wide-ok
 종료 요청까지 삼켰다
 프로그램이 계속된다
 종료 요청
@@ -810,7 +810,7 @@ Exceptions are not raised only by Python. When a function cannot continue its wo
 raise ExceptionClass("message")
 ```
 
-```python
+```python wide-ok
 def set_age(age):
     if not isinstance(age, int):
         raise TypeError("나이는 정수여야 한다: " + repr(age))
@@ -830,7 +830,7 @@ except TypeError as e:
 set_age(-1)
 ```
 
-```text
+```text wide-ok
 20
 ValueError: 나이는 음수일 수 없다: -5
 TypeError: 나이는 정수여야 한다: '20'
@@ -851,7 +851,7 @@ ValueError: 나이는 음수일 수 없다: -1
 
 Writing only `raise`, without a class, inside an `except` clause raises the exception now being handled again, unchanged [6]. It is used to leave only a record that an exception occurred while leaving the actual handling to the caller.
 
-```python
+```python wide-ok
 def load_count(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -865,7 +865,7 @@ with open("count.txt", "w", encoding="utf-8") as f:
 load_count("count.txt")
 ```
 
-```text
+```text wide-ok
 기록: 파일 count.txt 의 내용이 정수가 아니다
 Traceback (most recent call last):
   File "reraise.py", line 11, in <module>
@@ -884,7 +884,7 @@ Error situations specific to a program are represented by exception classes defi
 
 > **Definition:** A **user-defined exception** is an exception class that a program defines itself by inheriting from `Exception` or one of its subclasses.
 
-```python
+```python wide-ok
 class BankError(Exception):
     """은행 계좌 작업의 모든 오류의 상위 클래스"""
 
@@ -921,7 +921,7 @@ print(issubclass(InsufficientFundsError, BankError), isinstance(InsufficientFund
 acc.withdraw(50000)
 ```
 
-```text
+```text wide-ok
 3000 출금 성공, 잔액 7000
 출금 실패: 잔액 7000원, 요청 9000원 / 부족액 2000
 잘못된 요청: 출금액은 양수여야 한다
@@ -948,7 +948,7 @@ Designing exception classes follows a few conventions. Giving each program or mo
 
 When another exception is raised while an exception is being handled, Python records the relationship between the two and shows both in the traceback [2]. When converting a low-level exception (`KeyError`) into one that fits the meaning of the program (`ConfigError`), state the cause explicitly with `raise NewException from original_exception`.
 
-```python
+```python wide-ok
 class ConfigError(Exception):
     pass
 
@@ -961,7 +961,7 @@ def read_port(settings):
 read_port({"host": "localhost"})
 ```
 
-```text
+```text wide-ok
 Traceback (most recent call last):
   File "chain.py", line 6, in read_port
     return int(settings["port"])
@@ -983,7 +983,7 @@ The sentence between the two tracebacks means that "the exception above was the 
 
 When an exception arises inside a handler without `from`, the sentence is different.
 
-```python
+```python wide-ok
 def read_port(settings):
     try:
         return int(settings["port"])
@@ -994,7 +994,7 @@ def read_port(settings):
 read_port({"host": "localhost"})
 ```
 
-```text
+```text wide-ok
 기본 포트를 찾는다
 Traceback (most recent call last):
   File "chain_implicit.py", line 3, in read_port
@@ -1020,7 +1020,7 @@ The sentence "during handling of the above exception, another exception occurred
 
 `assert condition, message` raises an `AssertionError` if the condition is false. It is used to check **assumptions that must always hold inside the program**, not a function's input.
 
-```python
+```python wide-ok
 def mean(values):
     assert len(values) > 0, "빈 리스트의 평균은 정의되지 않는다"
     return sum(values) / len(values)
@@ -1029,7 +1029,7 @@ print(mean([2, 4, 9]))
 mean([])
 ```
 
-```text
+```text wide-ok
 5.0
 Traceback (most recent call last):
   File "assert_demo.py", line 6, in <module>
@@ -1073,7 +1073,7 @@ There are two styles for dealing with operations that may fail.
 
 LBYL means "look before you leap," and EAFP means "it is easier to ask for forgiveness than permission." The official Python documentation describes EAFP as a common style in Python and LBYL as one common in languages such as C [7]. Looking up a value in a dictionary in both styles gives the following.
 
-```python
+```python wide-ok
 prices = {"펜": 1000, "공책": 2500}
 
 def price_lbyl(name):
@@ -1179,7 +1179,7 @@ ValueError: substring not found
 
 A function that returns `None` has the same problem.
 
-```python
+```python wide-ok
 prices = {"펜": 1000, "공책": 2500}
 
 def price_of(name):
@@ -1225,7 +1225,7 @@ If "not found" is a common result that the caller deals with every time, a retur
 
 Things that must be returned after use, such as files, network connections, and locks, are called **resources**. To clean up a resource even when an exception occurs, put the cleanup code in a `finally` clause.
 
-```python
+```python wide-ok
 def first_number(path):
     f = open(path, encoding="utf-8")
     try:
@@ -1242,7 +1242,7 @@ print(first_number("nums.txt"))
 print(first_number("words.txt"))
 ```
 
-```text
+```text wide-ok
 파일을 닫았다: True
 7
 파일을 닫았다: True
@@ -1268,7 +1268,7 @@ The `with open(...) as f:` of Lecture 10 is a short way of writing the `try` and
 
 The `__exit__()` of a file object closes the file and returns false. Therefore an exception inside a `with` block passes outward unchanged after the file is closed. Context managers can be created by following the same rules.
 
-```python
+```python wide-ok
 class Section:
     def __init__(self, name):
         self.name = name
@@ -1296,7 +1296,7 @@ except ZeroDivisionError:
     print("바깥에서 ZeroDivisionError를 처리했다")
 ```
 
-```text
+```text wide-ok
 [계산 시작]
 본체: 계산
 5.0
@@ -1315,7 +1315,7 @@ except ZeroDivisionError:
 
 Occasionally the way to handle an exception is "do nothing." When deleting a temporary file that is already gone, the goal has already been achieved. In such cases, write `except FileNotFoundError: pass` or use `suppress()` from the standard module `contextlib` [9].
 
-```python
+```python wide-ok
 from contextlib import suppress
 from pathlib import Path
 
@@ -1329,7 +1329,7 @@ with suppress(FileNotFoundError):
 print("프로그램 계속")
 ```
 
-```text
+```text wide-ok
 한 번 지웠다
 프로그램 계속
 ```
@@ -1342,7 +1342,7 @@ print("프로그램 계속")
 
 When several context managers are written in one `with` statement, their `__enter__()` methods are called from the left, and when the block ends their `__exit__()` methods are called **in the reverse order**.
 
-```python
+```python wide-ok
 class Section:
     def __init__(self, name):
         self.name = name
@@ -1359,7 +1359,7 @@ with Section("A"), Section("B"):
     print("본체")
 ```
 
-```text
+```text wide-ok
 [A 시작]
 [B 시작]
 본체
@@ -1434,7 +1434,7 @@ When dealing with exceptions, first decide what can fail, and where and by whom 
 
 1. **Tracebacks:** From the following traceback, write the kind of exception, the function and line where it was raised, and the line where the first call took place.
 
-   ```text
+   ```text wide-ok
    Traceback (most recent call last):
      File "shop.py", line 12, in <module>
        checkout(cart)
@@ -1476,7 +1476,7 @@ When dealing with exceptions, first decide what can fail, and where and by whom 
 
 3. **The order of except clauses:** The following code always prints `"산술 오류"` even for a `ZeroDivisionError`. Explain why and fix it.
 
-   ```python
+   ```python wide-ok
    try:
        x = 1 / 0
    except ArithmeticError:
@@ -1506,7 +1506,7 @@ When dealing with exceptions, first decide what can fail, and where and by whom 
    <details>
    <summary>Answer</summary>
 
-   ```python
+   ```python wide-ok
    class OutOfStockError(Exception):
        def __init__(self, stock, qty):
            super().__init__("재고 " + str(stock) + "개, 주문 " + str(qty) + "개")

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Define a subclass that extends an existing class through inheritance, and explain that attribute lookup proceeds from the object to the subclass and then to the superclass
@@ -62,7 +62,7 @@
 
 [Lecture 8](../Lec08_Classes-and-Objects/Concepts_Lecture.md) bundled the information about a person into a class. A program that manages a school must further distinguish students and professors among people. A student has a name and an age like any person, and in addition a student ID, and a student studies. A professor has a name and an age and in addition a major. Writing a student class with only the methods learned so far gives the following.
 
-```python
+```python wide-ok
 class Person:
     def __init__(self, name, age):
         self.name = name
@@ -122,7 +122,7 @@ class SubClass(SuperClass):
 
 Rewriting the `Student` of Section 1.1 with inheritance gives the following.
 
-```python
+```python wide-ok
 class Person:
     def __init__(self, name, age):
         self.name = name
@@ -149,7 +149,7 @@ print(Student.__bases__)
 print(Person.__bases__)
 ```
 
-```text
+```text wide-ok
 이름: Kim, 나이: 45
 이름: Lee, 나이: 20
 Lee 학생이 공부한다
@@ -189,16 +189,16 @@ True
 ```text
 Looking up s.introduce
 
-  ① __dict__ of object s    {'name', 'age', 'student_id'}     not found
+  (1) __dict__ of object s  {'name', 'age', 'student_id'}     not found
           │
           ▼
-  ② class Student           __init__, study                   not found
+  (2) class Student         __init__, study                   not found
           │
           ▼
-  ③ superclass Person       __init__, introduce               found → use Person.introduce
+  (3) superclass Person     __init__, introduce               found → use Person.introduce
           │
           ▼
-  ④ object                  (not examined, found at ③)
+  (4) object                (not examined, found at (3))
 ```
 
 *Figure 2. The order in which introduce is looked up from a student object*
@@ -221,7 +221,7 @@ At the end of the lookup chain there is always `object`. The default `__init__()
 
 To make a student's self-introduction show the student ID first, define a new `introduce()` in `Student`.
 
-```python
+```python wide-ok
 class Student(Person):
     def __init__(self, name, age, student_id):
         super().__init__(name, age)
@@ -237,7 +237,7 @@ print(s.introduce())
 print(Person.introduce(s))
 ```
 
-```text
+```text wide-ok
 이름: Kim, 나이: 45
 학번: 2024001, 이름: Lee
 이름: Lee, 나이: 20
@@ -253,7 +253,7 @@ An overriding method should be callable in the same way as the superclass method
 
 The overriding in Section 2.1 **replaces** the behavior of the superclass. More often one wants to keep the superclass behavior and **add** something to it. In that case, the subclass method calls the same method of the superclass through `super()`.
 
-```python
+```python wide-ok
 class Student(Person):
     def __init__(self, name, age, student_id):
         super().__init__(name, age)
@@ -274,7 +274,7 @@ print(Student("Lee", 20, "2024001").introduce())
 print(Professor("Park", 52, "Computer Science").introduce())
 ```
 
-```text
+```text wide-ok
 이름: Lee, 나이: 20, 학번: 2024001
 이름: Park, 나이: 52, 전공: Computer Science
 ```
@@ -317,7 +317,7 @@ AttributeError: 'Student' object has no attribute 'name'
 
 Conversely, if a subclass does not define `__init__()`, the superclass `__init__()` is used according to the lookup of Section 1.4. In the following `inherit_init.py`, `Student` adds only `study()`.
 
-```python
+```python wide-ok
 class Person:
     def __init__(self, name, age):
         self.name = name
@@ -332,7 +332,7 @@ print(s.study())
 t = Student("Choi", 21, "2024002")
 ```
 
-```text
+```text wide-ok
 Lee 학생이 공부한다
 Traceback (most recent call last):
   File "inherit_init.py", line 12, in <module>
@@ -415,7 +415,7 @@ When the superclass fixes the skeleton of the process (`withdraw()`) and lets su
 
 The following program defines a circle, a rectangle, and a triangle as subclasses of `Shape`, puts the three shapes in one list, and processes them with the same code.
 
-```python
+```python wide-ok
 import math
 
 class Shape:
@@ -463,7 +463,7 @@ for s in shapes:
 print(round(total, 2))
 ```
 
-```text
+```text wide-ok
 원의 넓이는 3.14
 직사각형의 넓이는 12
 삼각형의 넓이는 15.0
@@ -497,7 +497,7 @@ The three shapes of Section 3.1 all inherit from `Shape`. In Python, however, th
 
 The name comes from the saying "if it walks like a duck and quacks like a duck, it must be a duck." The three classes in the following `duck.py` have no inheritance relationship with one another.
 
-```python
+```python wide-ok
 class Duck:
     def speak(self):
         return "꽥꽥"
@@ -521,7 +521,7 @@ for x in [Duck(), Robot(), Person("Kim")]:
 make_it_speak(42)
 ```
 
-```text
+```text wide-ok
 꽥꽥
 삐빅
 안녕하세요, Kim입니다
@@ -593,7 +593,7 @@ Code that checks kinds with `isinstance()` to choose what to do runs in the oppo
 
 A Python class can have two or more superclasses. This is called **multiple inheritance**, and the superclasses are listed in the parentheses separated by commas, as in `class SubClass(SuperClass1, SuperClass2):`.
 
-```python
+```python wide-ok
 class Flyer:
     def fly(self):
         return "날아간다"
@@ -617,7 +617,7 @@ print(d.move())
 print(Duck.__mro__)
 ```
 
-```text
+```text wide-ok
 날아간다 헤엄친다
 하늘로 이동한다
 (<class '__main__.Duck'>, <class '__main__.Flyer'>, <class '__main__.Swimmer'>, <class 'object'>)
@@ -699,7 +699,7 @@ Skipping `A` in step 2 is the key. `A` must come after `C` in the MRO of `C`, so
 
 Section 2.2 said that `super()` looks up "starting from the class after the current class." Here "after" means not the immediate superclass but **the class after the current class in the MRO of the object on which the method was first called**. The following program, in which every class of the diamond calls `super().__init__()` in its constructor, confirms this.
 
-```python
+```python wide-ok
 class A:
     def __init__(self):
         print("A.__init__")
@@ -727,7 +727,7 @@ print("---")
 B()
 ```
 
-```text
+```text wide-ok
 D.__init__ 시작
 B.__init__ 시작
 C.__init__ 시작
@@ -822,7 +822,7 @@ To respect the MRO of `A`, the MRO of `C` must put `X` before `Y`; to respect th
 
 `Shape.area()` in Section 3.1 returned 0. If a subclass does not override `area()`, the area of every shape silently becomes 0, and the mistake is hard to notice. Making the superclass method raise a `NotImplementedError` exception at least reveals the mistake when the method is called.
 
-```python
+```python wide-ok
 class Shape:
     def area(self):
         raise NotImplementedError("하위 클래스가 area()를 정의해야 한다")
@@ -839,7 +839,7 @@ print("객체 생성 성공")
 print(sq.area())
 ```
 
-```text
+```text wide-ok
 객체 생성 성공
 Traceback (most recent call last):
   File "not_implemented.py", line 14, in <module>
@@ -858,7 +858,7 @@ The `raise` statement raises an exception and is covered in Lecture 11. This app
 
 Inherit from the `ABC` class of the standard module `abc`, and put `@abstractmethod` in front of each method that subclasses must define [5]. A line `@name` above a `def` is called a **decorator**, and it wraps the function defined directly below it with a fixed treatment. `@abstractmethod` marks the method as an **abstract method**.
 
-```python
+```python wide-ok
 from abc import ABC, abstractmethod
 
 class Shape(ABC):
@@ -881,7 +881,7 @@ print(isinstance(Square(3), Shape))
 Shape()
 ```
 
-```text
+```text wide-ok
 Square의 넓이: 9
 True
 Traceback (most recent call last):
@@ -940,7 +940,7 @@ Inheritance is not the only relationship between classes. A car **has** an engin
 
 > **Definition:** **Composition** is a way of building functionality in which an object of one class holds objects of other classes as instance variables and delegates the necessary work to them.
 
-```python
+```python wide-ok
 class Engine:
     def __init__(self, horsepower):
         self.horsepower = horsepower
@@ -963,7 +963,7 @@ print(c.start(), c.engine.running)
 print(isinstance(c, Engine))
 ```
 
-```text
+```text wide-ok
 A6 출발 (265마력) True
 False
 ```
@@ -1237,7 +1237,7 @@ TypeError: '<=' not supported between instances of 'Version' and 'Version'
 
 The truth value of an object is decided in the following order [6]. If the class has `__bool__()`, its return value is used; if not, Python checks whether the result of `__len__()` is nonzero; and if neither exists, every object is true. `Bag` in Lecture 8, Section 6.5 was the second case.
 
-```python
+```python wide-ok
 class Playlist:
     def __init__(self, name, songs):
         self.name = name
@@ -1264,7 +1264,7 @@ if not e:
     print(e.name + "은 비어 있다")
 ```
 
-```text
+```text wide-ok
 2 0
 아침 (2곡)
 아침 (2곡)
@@ -1281,7 +1281,7 @@ True False
 
 That `__bool__()` takes precedence over `__len__()` can be seen in a class whose two methods give different answers.
 
-```python
+```python wide-ok
 class Wallet:
     def __init__(self, balance, history):
         self.balance = balance
@@ -1421,7 +1421,7 @@ When designing a new class, first decide its relationships with other classes an
 
 1. **Attribute lookup:** Write the output of the following code, and explain in which class `who` and `self.name()` are each found for `c.who()`.
 
-   ```python
+   ```python wide-ok
    class A:
        def who(self):
            return "A가 정의한 who, 이름은 " + self.name()

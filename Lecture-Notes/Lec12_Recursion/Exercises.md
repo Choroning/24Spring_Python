@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 Exercises 1, 3, and 4 write functions that reduce numbers and lists recursively, and Exercise 2 traces the order and number of recursive calls. Exercises 5 and 6 are recursions that count combinations and subsets, Exercise 7 is a recursion that follows a folder structure, and Exercise 8 converts a recursion into iteration.
 
@@ -176,7 +176,7 @@ tree_demo/
 
 **Sample Run:**
 
-```text
+```text wide-ok
 tree_demo/
   a.txt 6
   docs/

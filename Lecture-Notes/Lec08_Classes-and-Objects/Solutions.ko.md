@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -35,7 +35,7 @@
 
 **코드:**
 
-```python
+```python wide-ok
 import math
 
 class Circle:
@@ -64,7 +64,7 @@ print("원의 둘레=", c1.calcCircum())
 
 **실행 결과:**
 
-```text
+```text wide-ok
 원의 반지름= 10
 원의 넓이= 314.1592653589793
 원의 둘레= 62.83185307179586
@@ -107,7 +107,7 @@ print('%.2f' % c2.calcArea())
 
 **코드:**
 
-```python
+```python wide-ok
 class BankAccount:
     def __init__(self):
         self.__balance = 0             # every new account starts with 0
@@ -129,7 +129,7 @@ a.withdraw(10)
 
 **실행 결과:**
 
-```text
+```text wide-ok
 통장에 100원이 입금되었음
 통장에서 10원이 출금되었음
 ```
@@ -140,7 +140,7 @@ a.withdraw(10)
 
 > **주의:** 이 `withdraw()`는 잔액보다 큰 금액도 인출하여 잔액이 음수가 된다. 실제 계좌처럼 동작하려면 인출하기 전에 잔액을 검사해야 한다. 잔액을 비공개로 두었으므로 이 검사를 `withdraw()` 한곳에만 넣으면 모든 인출에 적용된다.
 
-```python
+```python wide-ok
 class BankAccount:
     def __init__(self):
         self.__balance = 0
@@ -164,7 +164,7 @@ print("잔액:", a.withdraw(10))
 print("잔액:", a.withdraw(500))
 ```
 
-```text
+```text wide-ok
 통장에 100원이 입금되었음
 잔액: 100
 통장에서 10원이 출금되었음
@@ -251,7 +251,7 @@ Lucky 5
 
 **코드:**
 
-```python
+```python wide-ok
 class Box:
     def __init__(self, width=0, length=0, height=0):
         self.__width = width
@@ -280,7 +280,7 @@ print('상자의 부피는', box.getVolume())
 
 **실행 결과:**
 
-```text
+```text wide-ok
 (100, 100, 100)
 상자의 부피는 1000000
 ```

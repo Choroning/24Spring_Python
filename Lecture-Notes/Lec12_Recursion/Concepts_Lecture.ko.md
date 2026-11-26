@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 재귀 함수를 기저 사례와 재귀 사례로 나누어 정의하고, 재귀가 끝나기 위한 조건을 설명할 수 있다
@@ -63,7 +63,7 @@
 
 > **용어 정의:** **재귀(recursion)** 는 어떤 대상을 정의하거나 계산할 때 그 대상 자신을 더 작은 형태로 다시 사용하는 방법이다. 함수 안에서 그 함수 자신을 호출하는 함수를 **재귀 함수(recursive function)** 라고 한다.
 
-```python
+```python wide-ok
 def countdown(n):
     if n == 0:
         print("발사")
@@ -74,7 +74,7 @@ def countdown(n):
 countdown(3)
 ```
 
-```text
+```text wide-ok
 3
 2
 1
@@ -101,9 +101,9 @@ n! = \begin{cases} 1 & (n = 0) \\ n \times (n-1)! & (n \geq 1) \end{cases}
 
 ```python
 def factorial(n):
-    if n == 0:                  # 기저 사례
+    if n == 0:                  # base case
         return 1
-    return n * factorial(n - 1) # 재귀 사례
+    return n * factorial(n - 1) # recursive case
 
 for k in [0, 1, 5, 10, 20]:
     print(k, factorial(k))
@@ -170,26 +170,26 @@ True
 `factorial(3)`이 실행될 때의 호출 스택은 다음과 같이 변한다. 각 상자가 프레임이며, 맨 위가 지금 실행 중인 호출이다.
 
 ```text
-  ① 호출          ② 호출          ③ 호출          ④ 기저 사례       ⑤ 반환          ⑥ 반환          ⑦ 반환
+  (1) call        (2) call        (3) call        (4) base case     (5) return      (6) return      (7) return
                                                  ┌────────────┐
                                   ┌────────────┐ │ n = 0      │
-                  ┌────────────┐  │ n = 1      │ │ → 1 반환   │  ┌────────────┐
+                  ┌────────────┐  │ n = 1      │ │ → return 1 │  ┌────────────┐
   ┌────────────┐  │ n = 2      │  ├────────────┤ ├────────────┤  │ n = 1      │
   │ n = 3      │  ├────────────┤  │ n = 2      │ │ n = 1      │  │ 1 * 1 = 1  │  ┌────────────┐
   │            │  │ n = 3      │  ├────────────┤ ├────────────┤  ├────────────┤  │ n = 2      │  ┌────────────┐
   │            │  │            │  │ n = 3      │ │ n = 2      │  │ n = 2      │  │ 2 * 1 = 2  │  │ n = 3      │
   │            │  │            │  │            │ ├────────────┤  ├────────────┤  ├────────────┤  │ 3 * 2 = 6  │
-  │            │  │            │  │            │ │ n = 3      │  │ n = 3      │  │ n = 3      │  │ → 6 반환   │
+  │            │  │            │  │            │ │ n = 3      │  │ n = 3      │  │ n = 3      │  │ → return 6 │
   └────────────┘  └────────────┘  └────────────┘ └────────────┘  └────────────┘  └────────────┘  └────────────┘
 ```
 
 *그림 1. factorial(3)을 실행할 때 호출 스택의 변화*
 
-①\~④에서 호출이 일어날 때마다 프레임이 쌓인다. 이때 각 호출은 `n * factorial(n - 1)`의 곱셈을 아직 하지 못하고, 아래 호출의 결과를 기다리며 멈춰 있다. ④에서 기저 사례가 1을 반환하면 ⑤\~⑦에서 프레임이 하나씩 사라지며 기다리던 곱셈이 차례로 계산된다. 재귀는 **내려가며 문제를 쪼개고, 올라오며 답을 조립한다**.
+(1)\~(4)에서 호출이 일어날 때마다 프레임이 쌓인다. 이때 각 호출은 `n * factorial(n - 1)`의 곱셈을 아직 하지 못하고, 아래 호출의 결과를 기다리며 멈춰 있다. (4)에서 기저 사례가 1을 반환하면 (5)\~(7)에서 프레임이 하나씩 사라지며 기다리던 곱셈이 차례로 계산된다. 재귀는 **내려가며 문제를 쪼개고, 올라오며 답을 조립한다**.
 
 호출과 반환을 들여쓰기로 출력하면 이 과정을 직접 볼 수 있다. 매개변수 `depth`는 출력의 들여쓰기 깊이만 정한다.
 
-```python
+```python wide-ok
 def factorial(n, depth=0):
     indent = "    " * depth
     print(indent + "factorial(" + str(n) + ") 호출")
@@ -203,7 +203,7 @@ def factorial(n, depth=0):
 print(factorial(4))
 ```
 
-```text
+```text wide-ok
 factorial(4) 호출
     factorial(3) 호출
         factorial(2) 호출
@@ -354,7 +354,7 @@ for n in [10, 100, 500]:
 
 앞에서 읽으나 뒤에서 읽으나 같은 문자열을 **회문(palindrome)** 이라고 한다. "첫 글자와 끝 글자가 같고, 그 둘을 뺀 가운데가 회문이면 회문이다"로 정의할 수 있다. 두 정수의 최대공약수는 유클리드 호제법으로 구한다. $b$가 0이면 최대공약수는 $a$이고, 그렇지 않으면 $b$와 $a \bmod b$의 최대공약수와 같다.
 
-```python
+```python wide-ok
 def is_palindrome(s):
     if len(s) <= 1:
         return True
@@ -375,7 +375,7 @@ import math
 print(math.gcd(48, 18))
 ```
 
-```text
+```text wide-ok
 'level' True
 '토마토' True
 'python' False
@@ -400,7 +400,7 @@ def nested_sum(items):
     total = 0
     for x in items:
         if isinstance(x, list):
-            total += nested_sum(x)      # 요소가 리스트이면 재귀
+            total += nested_sum(x)      # recurse if the element is a list
         else:
             total += x
     return total
@@ -635,7 +635,7 @@ print(len(str(fib_iter(10000))))
 
 정렬된 리스트에서 값을 찾는 **이진 탐색(binary search)** 은 분할 정복의 가장 간단한 예이다. 탐색 범위의 가운데 요소와 찾는 값을 비교하여, 같으면 찾은 것이고, 찾는 값이 더 크면 오른쪽 절반을, 더 작으면 왼쪽 절반을 다시 탐색한다. 탐색 범위가 비면 값이 없는 것이다. 리스트를 자르는 대신 범위의 양 끝 인덱스 `lo`, `hi`를 매개변수로 넘긴다.
 
-```python
+```python wide-ok
 def binary_search(a, target, lo, hi):
     print("  탐색 범위", lo, "~", hi)
     if lo > hi:
@@ -655,7 +655,7 @@ print("7 찾기")
 print("결과:", binary_search(data, 7, 0, len(data) - 1))
 ```
 
-```text
+```text wide-ok
 23 찾기
   탐색 범위 0 ~ 9
   탐색 범위 5 ~ 9
@@ -739,7 +739,7 @@ True
 2. 가장 큰 원판을 A에서 C로 옮긴다.
 3. B의 $n - 1$개를 B에서 C로 옮긴다(A를 거쳐 감).
 
-```python
+```python wide-ok
 moves = 0
 
 def hanoi(n, src, dst, via):
@@ -754,7 +754,7 @@ def hanoi(n, src, dst, via):
 hanoi(3, "A", "C", "B")
 ```
 
-```text
+```text wide-ok
 1: 원판 1, A -> C
 2: 원판 2, A -> B
 3: 원판 1, C -> B
@@ -782,7 +782,7 @@ $T(n) + 1 = 2(T(n-1) + 1)$이므로 $T(n) + 1$은 단계마다 2배가 되어 $2
 
 정렬된 두 리스트를 합치는 **병합(merge)** 은 두 리스트의 앞에서부터 작은 요소를 하나씩 골라 결과에 붙이는 일이다.
 
-```python
+```python wide-ok
 def merge(left, right):
     result = []
     i = j = 0
@@ -812,7 +812,7 @@ print(merge([1, 4, 9], [2, 3, 10, 11]))
 print(merge_sort([38, 27, 43, 3, 9, 82]))
 ```
 
-```text
+```text wide-ok
 [1, 2, 3, 4, 9, 10, 11]
 [38, 27, 43, 3, 9, 82]
     [38, 27, 43]
@@ -1083,7 +1083,7 @@ RecursionError: maximum recursion depth exceeded
 
 2. **호출 스택의 추적:** 다음 함수에서 `f(3)`의 출력을 쓰라.
 
-   ```python
+   ```python wide-ok
    def f(n):
        if n == 0:
            print("바닥")

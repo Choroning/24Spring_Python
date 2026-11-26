@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 Exercises 1-2 ask for defining and calling functions in turtle graphics; Exercise 3 is about a global constant, Exercise 4 about keyword arguments, Exercise 5 about calling one function inside another, and Exercise 6 about creating and using a module.
 
@@ -70,7 +70,7 @@ Call the function above to draw 3 squares with side length 100. The three square
 
 **Sample Run:**
 
-```text
+```text wide-ok
 원의 반지름을 입력하시오: 10
 원의 면적: 314.159265358979
 원의 둘레: 62.8318530717958

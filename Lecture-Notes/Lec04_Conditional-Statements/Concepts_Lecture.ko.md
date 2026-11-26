@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 순차, 선택, 반복의 세 가지 기본 제어 구조를 구분하고 순서도로 나타낼 수 있다
@@ -271,7 +271,7 @@ ZeroDivisionError: division by zero
 
 `and`는 왼쪽이 거짓이면 그것으로 결과가 거짓으로 정해지므로 왼쪽 값을 돌려주고, 왼쪽이 참이면 결과가 오른쪽에 달렸으므로 오른쪽 값을 돌려준다. `or`는 그 반대이다. `not`만은 언제나 `True`나 `False`를 돌려준다.
 
-```pycon
+```pycon wide-ok
 >>> 3 and 5
 5
 >>> 0 and 5
@@ -294,24 +294,24 @@ False
 
 이 성질 때문에 `or`는 값이 비어 있을 때 대신 쓸 값을 정하는 데 자주 쓰인다. 다음 프로그램은 사용자가 아무것도 입력하지 않고 Enter 키만 누르면 `input()`이 빈 문자열을 돌려주므로 `"손님"`을 이름으로 쓴다.
 
-```python
+```python wide-ok
 name = input("이름: ") or "손님"
 print(name + "님, 환영합니다.")
 ```
 
-```text
+```text wide-ok
 이름:
 손님님, 환영합니다.
 ```
 
-```text
+```text wide-ok
 이름: 철수
 철수님, 환영합니다.
 ```
 
 단락 평가가 실제로 오른쪽을 계산하지 않는다는 것은 화면에 글자를 출력하는 `print()`를 피연산자로 써 보면 드러난다. `print()`는 글자를 출력한 뒤 값이 없음을 뜻하는 `None`을 돌려주며, `None`은 거짓으로 판단된다.
 
-```pycon
+```pycon wide-ok
 >>> print("왼쪽") and print("오른쪽")
 왼쪽
 >>> print("왼쪽") or print("오른쪽")
@@ -395,17 +395,17 @@ False
 조건식의 값에 따라 실행할 문장을 고르는 문장을 **조건문(conditional statement)** 이라고 하며, 파이썬의 기본 조건문은 `if-else`문이다 [4]. 기본 문법은 다음과 같다.
 
 ```text
-if 조건식:            # if를 쓰고 조건식 뒤에 콜론(:)을 붙인다
-    수행할 문장 1-1     # 들여쓰기 후, 조건식이 참일 때 수행할 문장을 쓴다
-    수행할 문장 1-2     # 같은 조건에서 실행할 문장은 들여쓰기를 똑같이 유지한다
-else:                # 조건식이 참이 아닐 때 수행할 문장이 이어진다
-    수행할 문장 2-1     # 조건식이 참이 아닐 때 수행할 문장을 쓴다
-    수행할 문장 2-2     # 들여쓰기를 똑같이 유지한다
+if condition:             # Write if, then put a colon (:) after the condition
+    statement 1-1         # Indent, then write the statements to run when the condition is true
+    statement 1-2         # Statements run under the same condition keep the same indentation
+else:                     # The statements to run when the condition is not true follow
+    statement 2-1         # Write the statements to run when the condition is not true
+    statement 2-2         # Keep the same indentation
 ```
 
 다음 코드로 각 부분의 이름과 역할을 정리한다.
 
-```python
+```python wide-ok
 if score >= 60:
     print("합격입니다.")
 else:
@@ -435,7 +435,7 @@ flowchart TD
 
 성적을 입력받아 60점 이상이면 합격, 그렇지 않으면 불합격을 출력한다.
 
-```python
+```python wide-ok
 score = int(input("성적을 입력하시오: "))
 if score >= 60:
     print("합격입니다.")
@@ -443,12 +443,12 @@ else:
     print("불합격입니다.")
 ```
 
-```text
+```text wide-ok
 성적을 입력하시오: 80
 합격입니다.
 ```
 
-```text
+```text wide-ok
 성적을 입력하시오: 50
 불합격입니다.
 ```
@@ -459,7 +459,7 @@ else:
 - **5행:** 조건식이 거짓일 때만 실행된다. 60점은 `60 >= 60`이 참이므로 합격이다.
 
 > **주의:** `int(input(...))`으로 입력받는 프로그램에 `0.1`처럼 소수점이 있는 수를 입력하면 조건문에 이르기 전에 `ValueError`가 발생한다(3강). 점수가 소수일 수 있으면 `float(input(...))`으로 입력받는다. 정수가 아닌 입력이 들어와도 멈추지 않고 다시 묻는 방법은 11강 2.5절에서 다룬다.
-> ```pycon
+> ```pycon wide-ok
 > >>> num = int(input("정수를 입력하시오: "))
 > 정수를 입력하시오: 0.1
 > Traceback (most recent call last):
@@ -473,7 +473,7 @@ else:
 
 정수를 입력받아 짝수인지 홀수인지 출력한다. 짝수는 2로 나눈 나머지가 0인 정수이므로, 나머지 연산자 `%`(2강)로 조건식 `num % 2 == 0`을 만든다.
 
-```python
+```python wide-ok
 num = int(input("정수를 입력하시오: "))
 if num % 2 == 0:
     print("짝수입니다.")
@@ -481,12 +481,12 @@ else:
     print("홀수입니다.")
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 10
 짝수입니다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 7
 홀수입니다.
 ```
@@ -497,7 +497,7 @@ else:
 
 조건식이 참일 때만 할 일이 있고 거짓일 때 할 일이 없으면 `else` 절을 생략한다. 이때 조건식이 거짓이면 아무 일도 하지 않고 다음 문장으로 넘어간다.
 
-```python
+```python wide-ok
 score = int(input("성적을 입력하시오: "))
 if score > 90:
     print("합격입니다.")
@@ -505,14 +505,14 @@ if score > 90:
 print("프로그램을 종료합니다.")
 ```
 
-```text
+```text wide-ok
 성적을 입력하시오: 95
 합격입니다.
 장학금도 받을 수 있습니다.
 프로그램을 종료합니다.
 ```
 
-```text
+```text wide-ok
 성적을 입력하시오: 80
 프로그램을 종료합니다.
 ```
@@ -528,7 +528,7 @@ print("프로그램을 종료합니다.")
 1. 가운데의 조건식을 먼저 계산한다.
 2. 조건식이 참이면 `A`만 계산하여 그 값을 식의 값으로 하고, 거짓이면 `B`만 계산하여 그 값을 식의 값으로 한다. 고르지 않은 쪽은 계산하지 않는다.
 
-```pycon
+```pycon wide-ok
 >>> score = 75
 >>> "합격" if score >= 60 else "불합격"
 '합격'
@@ -571,7 +571,7 @@ C나 Java 같은 언어는 중괄호 `{ }`로 블록을 표시하지만, 파이�
 
 들여쓰기가 잘못되면 **`IndentationError`** 가 발생한다. 다음은 들여 써야 할 문장을 들여 쓰지 않은 경우와, 같은 블록의 문장을 서로 다르게 들여 쓴 경우이다.
 
-```pycon
+```pycon wide-ok
 >>> score = 95
 >>> if score > 90:
 ... print("합격입니다.")
@@ -581,7 +581,7 @@ C나 Java 같은 언어는 중괄호 `{ }`로 블록을 표시하지만, 파이�
 IndentationError: expected an indented block after 'if' statement on line 1
 ```
 
-```pycon
+```pycon wide-ok
 >>> score = 95
 >>> if score > 90:
 ...     print("합격입니다.")
@@ -593,14 +593,14 @@ IndentationError: unexpected indent
 
 들여쓰기는 오류를 내지 않으면서 뜻을 바꾸기도 한다. 다음 코드에서 두 번째 `print()`는 들여 쓰지 않았으므로 `if`문 밖의 문장이며, 점수가 80이어도 장학금 안내가 출력된다.
 
-```python
+```python wide-ok
 score = 80
 if score > 90:
     print("합격입니다.")
 print("장학금도 받을 수 있습니다.")
 ```
 
-```text
+```text wide-ok
 장학금도 받을 수 있습니다.
 ```
 
@@ -626,7 +626,7 @@ flowchart TD
 
 *그림 4. 양수, 0, 음수를 판정하는 if-elif-else문의 순서도*
 
-```python
+```python wide-ok
 num = int(input("정수를 입력하시오: "))
 
 if num > 0:
@@ -637,17 +637,17 @@ else:
     print("음수입니다.")
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 10
 양수입니다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 0
 0입니다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: -5
 음수입니다.
 ```
@@ -660,7 +660,7 @@ else:
 
 `if-elif-else`문은 처음으로 참이 된 조건 하나만 실행하므로 조건을 적는 순서가 결과를 바꿀 수 있다. 점수에 따라 학점을 매기는 다음 코드는 큰 기준부터 검사한다.
 
-```python
+```python wide-ok
 score = int(input("점수를 입력하시오: "))
 if score >= 90:
     print("A")
@@ -672,14 +672,14 @@ else:
     print("F")
 ```
 
-```text
+```text wide-ok
 점수를 입력하시오: 85
 B
 ```
 
 85는 `score >= 90`이 거짓이고 `score >= 80`이 참이므로 B이다. `elif score >= 80`에 이르렀다는 것은 앞의 조건 `score >= 90`이 거짓이었다는 뜻이므로, 이 블록은 실제로 80 이상 90 미만인 경우에만 실행된다. 같은 코드에서 조건의 순서를 `score >= 70`, `score >= 80`, `score >= 90`으로 바꾸면 95점도 첫 조건 `score >= 70`에서 참이 되어 C가 출력된다.
 
-```text
+```text wide-ok
 점수를 입력하시오: 95
 C
 ```
@@ -703,7 +703,7 @@ C
 
 90, 80, 70 같은 경계값은 `>=`를 썼으므로 위쪽 등급에 들어가며, 기준을 `>`로 잘못 쓰면 90점이 B가 된다. 또 `else`는 앞의 조건이 모두 거짓인 나머지 경우를 모두 받으므로 이 프로그램은 어떤 정수에도 무언가를 출력하지만, 105점과 -5점처럼 있을 수 없는 점수에도 A와 F를 낸다. 입력이 올바른 범위인지를 맨 앞에서 먼저 검사하면 이 문제를 막을 수 있다.
 
-```python
+```python wide-ok
 score = int(input("점수를 입력하시오: "))
 if score < 0 or score > 100:
     print("점수는 0부터 100까지입니다.")
@@ -739,7 +739,7 @@ flowchart TD
 
 *그림 5. 양수, 0, 음수를 판정하는 중첩 if문의 순서도*
 
-```python
+```python wide-ok
 num = int(input("정수를 입력하시오: "))
 if num >= 0:
     if num == 0:
@@ -750,12 +750,12 @@ else:
     print("음수입니다.")
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 10
 양수입니다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: -3
 음수입니다.
 ```
@@ -770,7 +770,7 @@ else:
 
 `and`로 묶은 조건은 중첩 `if`문으로 바꾸어 쓸 수 있다. 다음 두 프로그램은 2.3절의 놀이기구 규칙을 판정하며, 모든 입력에 대해 같은 결과를 낸다.
 
-```python
+```python wide-ok
 age = int(input("나이를 입력하시오: "))
 height = int(input("키를 입력하시오: "))
 if age >= 10:
@@ -782,7 +782,7 @@ else:
     print("놀이기구를 탈 수 없습니다.")
 ```
 
-```python
+```python wide-ok
 age = int(input("나이를 입력하시오: "))
 height = int(input("키를 입력하시오: "))
 if age >= 10 and height >= 165:
@@ -791,19 +791,19 @@ else:
     print("놀이기구를 탈 수 없습니다.")
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 12
 키를 입력하시오: 170
 놀이기구를 탈 수 있습니다.
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 12
 키를 입력하시오: 150
 놀이기구를 탈 수 없습니다.
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 8
 키를 입력하시오: 170
 놀이기구를 탈 수 없습니다.
@@ -858,7 +858,7 @@ for age, height in [(9, 170), (10, 164), (10, 165), (12, 180)]:
 
 *표 6. random 모듈의 주요 함수*
 
-```pycon
+```pycon wide-ok
 >>> import random
 >>> random.randrange(2)
 0
@@ -964,13 +964,13 @@ True
 2. **if와 elif의 차이:** `score = 95`일 때 다음 두 코드의 출력을 각각 쓰고, 차이가 생기는 이유를 설명하라.
 
    ```python
-   # (가)
+   # (a)
    if score >= 90:
        print("A")
    if score >= 80:
        print("B")
 
-   # (나)
+   # (b)
    if score >= 90:
        print("A")
    elif score >= 80:
@@ -995,7 +995,7 @@ True
 
 4. **들여쓰기:** 다음 코드를 `score = 80`으로 실행하면 무엇이 출력되는가? 두 번째 `print()`가 `score`가 90보다 클 때만 출력되게 하려면 어떻게 고쳐야 하는가?
 
-   ```python
+   ```python wide-ok
    if score > 90:
        print("합격입니다.")
    print("장학금도 받을 수 있습니다.")
@@ -1028,7 +1028,7 @@ True
 
 7. **문자열 비교:** 다음 프로그램에 `100`과 `25`를 입력하면 무엇이 출력되는가? 의도대로 수의 크기를 비교하도록 고쳐라.
 
-   ```python
+   ```python wide-ok
    a = input("첫 번째 수: ")
    b = input("두 번째 수: ")
    if a > b:

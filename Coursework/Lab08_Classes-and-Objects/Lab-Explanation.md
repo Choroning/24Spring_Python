@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Define a class, create objects, and call their methods
@@ -65,7 +65,7 @@ python3 Lab_Counter.py
 
 **Code:** [Lab_Counter.py](Lab_Counter.py)
 
-```python
+```python wide-ok
 class Counter:
     def reset(self):
         self.count = 0
@@ -88,7 +88,7 @@ print("카운터 a의 값은", a.get())
 
 **Output:** "The value of counter a is 1" is printed.
 
-```text
+```text wide-ok
 카운터 a의 값은 1
 ```
 
@@ -100,7 +100,7 @@ print("카운터 a의 값은", a.get())
 
 ```python
 class Counter:
-    def __init__(self): #자동호출
+    def __init__(self): #called automatically
         self.count = 0
     def increment(self):
         self.count += 1
@@ -109,7 +109,7 @@ class Counter:
     def get(self):
         print(self.count)
 
-## main ##        #절차지향ver.
+## main ##        #procedural version
 C = Counter()
 C.get()               #print(C.count)
 C.increment()    #C.count += 1
@@ -118,7 +118,7 @@ C.get()               #print(C.count)
 C.reset()            #C.count = 0
 C.get()
 print(C.count)
-#객체지향처럼 짜는 것이 더 나음
+#object-oriented style is better
 ```
 
 - **Constructor:** A method named `__init__` is called automatically when an object is created (the comment reads "called automatically"). The moment `C = Counter()` runs, `count` is initialized to 0, so `count` always exists from right after the object is created.
@@ -158,10 +158,10 @@ class Counter:
         self.count = a
 
 ## main ##
-C = Counter() # 객체 생성
+C = Counter() # create an object
 
 print(C.count)
-C_count = C.get() # C_count는 main에서 선언된 별개의 변수이다
+C_count = C.get() # C_count is a separate variable declared in main
 print(C_count)
 C.count = 100
 print(C.count)
@@ -202,16 +202,16 @@ class Counter:
         self.__count = a
 
 ## main ##
-C = Counter() # 객체 생성
+C = Counter() # create an object
 
 try:
     print(C.__count)
 except AttributeError as e:
     print("AttributeError:", e)
-C_count = C.get() # C_count는 main에서 선언된 별개의 변수이다
+C_count = C.get() # C_count is a separate variable declared in main
 print(C_count)
 C.__count = 100
-print(C.__count) #main에서 class로 접근 vs. class에서 접근해서 main으로 값 전송
+print(C.__count) #access from main through the class vs. access inside the class and send the value to main
 C.set(10)
 C_count = C.get()
 print(C_count)
@@ -248,9 +248,9 @@ class person():
     def __init__(self):
         self.hp=100
         self.r=50
-    def a(self, person): #공격
+    def a(self, person): #attack
         person.hp-=10
-    def heal(self, person): #힐 (인스턴스 변수 r과 이름이 겹치지 않게 함)
+    def heal(self, person): #heal (named so it does not collide with the instance variable r)
         self.hp+=person.r
 
 ## main ##

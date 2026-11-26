@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 파이썬의 기본 자료형인 정수, 실수, 문자열을 구분하고, 값이 객체이며 변수는 객체를 참조하는 이름이라는 점을 이용하여 `is`와 `==`의 차이를 설명할 수 있다
@@ -142,25 +142,25 @@ print(type(x))
 다음 세 문장을 차례로 실행할 때 이름과 객체의 관계는 그림 1과 같이 바뀐다.
 
 ```text
-① x = 10      x ──→ ┌────┐
+(1) x = 10    x ──→ ┌────┐
                     │ 10 │
                     └────┘
 
-② y = x       x ──→ ┌────┐
-              y ──→ │ 10 │   두 이름이 같은 객체를 참조한다
+(2) y = x     x ──→ ┌────┐
+              y ──→ │ 10 │   two names refer to the same object
                     └────┘
 
-③ x = x + 1   x ──→ ┌────┐
-                    │ 11 │   새 객체 11을 만들어 x에 연결한다
+(3) x = x + 1 x ──→ ┌────┐
+                    │ 11 │   a new object 11 is made and bound to x
                     └────┘
               y ──→ ┌────┐
-                    │ 10 │   y는 그대로 10을 참조한다
+                    │ 10 │   y still refers to 10
                     └────┘
 ```
 
 *그림 1. 대입문에 따라 이름이 참조하는 객체가 바뀌는 과정*
 
-②의 `y = x`는 값 10을 복사하여 새 상자에 넣는 것이 아니라, `x`가 참조하는 객체를 `y`도 참조하게 한다. ③의 `x = x + 1`은 오른쪽의 `x + 1`을 계산하여 새 정수 객체 11을 만들고, 이름 `x`를 그 객체로 옮겨 붙인다. 정수 객체 10 자체는 바뀌지 않으므로 `y`는 여전히 10을 참조한다. 이 과정은 `id()`와 `is`로 확인할 수 있다.
+(2)의 `y = x`는 값 10을 복사하여 새 상자에 넣는 것이 아니라, `x`가 참조하는 객체를 `y`도 참조하게 한다. (3)의 `x = x + 1`은 오른쪽의 `x + 1`을 계산하여 새 정수 객체 11을 만들고, 이름 `x`를 그 객체로 옮겨 붙인다. 정수 객체 10 자체는 바뀌지 않으므로 `y`는 여전히 10을 참조한다. 이 과정은 `id()`와 `is`로 확인할 수 있다.
 
 ```pycon
 >>> x = 10
@@ -341,7 +341,7 @@ It's mine
 
 여러 줄에 걸친 문자열은 따옴표 세 개(`"""` 또는 `'''`)로 감싼다 [6]. 대화형 셸은 문자열이 아직 끝나지 않은 줄 다음에 `...` 프롬프트를 표시하여 이어지는 입력을 받는다.
 
-```pycon
+```pycon wide-ok
 >>> poem = """말 한마디로
 ... 천 냥 빚을 갚는다"""
 >>> print(poem)
@@ -377,7 +377,7 @@ It's mine
 - **`int()`:** 문자열을 정수로 변환한다.
 - **`float()`:** 문자열을 실수로 변환한다.
 
-```python
+```python wide-ok
 t = input("정수를 입력하시오: ")
 x = int(t)
 t = input("정수를 입력하시오: ")
@@ -385,7 +385,7 @@ y = int(t)
 print(x+y)
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 100
 정수를 입력하시오: 200
 300
@@ -398,13 +398,13 @@ print(x+y)
 
 변환하지 않고 `input()`의 결과를 그대로 더하면 문자열 접합이 일어난다.
 
-```python
+```python wide-ok
 x = input("정수를 입력하시오: ")
 y = input("정수를 입력하시오: ")
 print(x+y)
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 100
 정수를 입력하시오: 200
 100200
@@ -446,7 +446,7 @@ ValueError: invalid literal for int() with base 10: '3.14'
 
 다음 코드에서는 오류가 발생한다.
 
-```pycon
+```pycon wide-ok
 >>> print('나는 현재 ' + 21 + '살이다.')
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
@@ -461,7 +461,7 @@ TypeError: can only concatenate str (not "int") to str
 
 숫자를 문자열로 바꾸려면 `str()` 함수를 쓴다 [2].
 
-```pycon
+```pycon wide-ok
 >>> print('나는 현재 ' + str(21) + '살이다.')
 나는 현재 21살이다.
 >>> print('원주율은 ' + str(3.14) + '입니다.')
@@ -470,7 +470,7 @@ TypeError: can only concatenate str (not "int") to str
 
 `str(21)`은 문자열 `'21'`이므로 세 문자열의 접합이 되어 오류 없이 출력된다. 한편 `print()`에 값을 쉼표로 구분하여 넘기면 `print()`가 각 값을 문자열로 바꾸어 출력하므로 `str()`이 필요 없다. 다만 값 사이에 공백이 하나씩 들어간다.
 
-```pycon
+```pycon wide-ok
 >>> print('나는 현재', 21, '살이다.')
 나는 현재 21 살이다.
 ```
@@ -543,7 +543,7 @@ TypeError: can't multiply sequence by non-int of type 'float'
 
 문자열 안에 변수의 값을 넣어 출력하고 싶으면 `%` 기호를 쓴다. 이렇게 정해진 틀에 값을 채워 문자열을 만드는 것을 **문자열 형식화(string formatting)** 라고 한다.
 
-```pycon
+```pycon wide-ok
 >>> price = 10000
 >>> print("상품의 가격은 %s원입니다." % price)
 상품의 가격은 10000원입니다.
@@ -563,7 +563,7 @@ TypeError: can't multiply sequence by non-int of type 'float'
 
 값이 여러 개이면 괄호 안에 쉼표로 구분하여 순서대로 넘긴다. 괄호로 묶은 값의 모음은 튜플(tuple)이라는 자료형이며 7강에서 다룬다.
 
-```pycon
+```pycon wide-ok
 >>> name = "홍길동"
 >>> age = 21
 >>> height = 175.5
@@ -577,7 +577,7 @@ TypeError: can't multiply sequence by non-int of type 'float'
 
 `%` 연산자 외에 파이썬에는 문자열을 형식화하는 방법이 두 가지 더 있다. 문자열 리터럴 앞에 `f`를 붙인 **f-문자열(f-string)** 은 중괄호 `{}` 안에 쓴 식을 실행할 때 계산하여 그 결과를 문자열의 그 자리에 넣는다 [7]. 중괄호와 그 안의 식을 치환 필드(replacement field)라고 한다.
 
-```pycon
+```pycon wide-ok
 >>> price = 10000
 >>> name = "홍길동"
 >>> f"상품의 가격은 {price}원입니다."
@@ -588,7 +588,7 @@ TypeError: can't multiply sequence by non-int of type 'float'
 
 두 번째 예의 `{20 + 1}`처럼 중괄호 안에는 변수뿐 아니라 어떤 식이든 쓸 수 있다. 값을 넣는 모양은 식 뒤에 콜론(`:`)을 두고 형식 명세(format specification)를 적어 정한다.
 
-```pycon
+```pycon wide-ok
 >>> f"{3.14159:.2f}"
 '3.14'
 >>> f"{price:,}원"
@@ -613,7 +613,7 @@ TypeError: can't multiply sequence by non-int of type 'float'
 
 `.2f`는 4.3절의 `%.2f`와 같은 뜻이며, `>6`의 결과에서 `홍길동` 앞에 공백이 세 칸인 것은 세 글자를 너비 6칸의 오른쪽에 붙였기 때문이다. 같은 형식 명세는 문자열의 `format()` 메서드에도 쓴다. `format()`은 틀 안의 빈 중괄호에 인수를 차례로 넣고, 중괄호 안의 번호나 이름으로 넣을 인수를 고를 수도 있다.
 
-```pycon
+```pycon wide-ok
 >>> "{}의 나이는 {}세".format(name, 21)
 '홍길동의 나이는 21세'
 >>> "{1}, {0}".format("a", "b")
@@ -626,7 +626,7 @@ TypeError: can't multiply sequence by non-int of type 'float'
 
 형식화에서 자주 하는 실수는 다음 두 가지이다.
 
-```pycon
+```pycon wide-ok
 >>> "{price}원"
 '{price}원'
 >>> "{:d}".format(3.5)
@@ -831,12 +831,12 @@ ValueError: slice step cannot be zero
 - **16행:** 증가값 0은 한 자리에서 나아가지 못하므로 `ValueError`가 발생한다.
 
 ```text
-인덱스:   0   1   2   3   4   5   6   7   8   9  10  11
-문자:     M   o   n   t   y       P   y   t   h   o   n
+Index:    0   1   2   3   4   5   6   7   8   9  10  11
+Char:     M   o   n   t   y       P   y   t   h   o   n
                       ↑                   ↑
-                    끝(제외)            시작
-s[8:3:-1]이 지나는 인덱스:  8 → 7 → 6 → 5 → 4
-모은 문자:                  t   y   P  공백  y   →  'tyP y'
+                 end (excluded)         start
+Indices visited by s[8:3:-1]:  8 → 7 → 6 → 5 → 4
+Characters collected:          t   y   P  space  y   →  'tyP y'
 ```
 
 *그림 6. 증가값이 -1인 슬라이스 s[8:3:-1]이 문자를 모으는 순서*
@@ -871,7 +871,7 @@ s[8:3:-1]이 지나는 인덱스:  8 → 7 → 6 → 5 → 4
 
 *표 9. 주요 이스케이프 시퀀스*
 
-```pycon
+```pycon wide-ok
 >>> print("말 한마디로\n천 냥 빚을 갚는다")
 말 한마디로
 천 냥 빚을 갚는다
@@ -913,7 +913,7 @@ He said "Hi"
 
 터틀 그래픽에서 문자열을 입력받으려면 `turtle.textinput()`을 쓴다. 먼저 `import turtle`로 모듈을 불러와야 한다.
 
-```python
+```python wide-ok
 import turtle
 t = turtle.Turtle()
 t.shape("turtle")
@@ -937,7 +937,7 @@ s = turtle.textinput("", "이름을 입력하시오: ")
 
 터틀 그래픽 창에 문자열을 출력하려면 거북이의 `write()`를 쓴다.
 
-```python
+```python wide-ok
 t.write("안녕하세요? 터틀 인사드립니다.")
 ```
 
@@ -959,7 +959,7 @@ t.write("안녕하세요? 터틀 인사드립니다.")
 
 **리스트(list)** 는 여러 개의 자료를 모아서 하나의 묶음으로 저장하는 자료형이다. 대괄호(`[]`) 안에 값을 쉼표로 구분하여 나열하며, 리스트에 담긴 각 값을 **요소(element)** 라고 한다.
 
-```python
+```python wide-ok
 slist = [ '영어', '수학', '사회', '과학' ]
 ```
 
@@ -980,7 +980,7 @@ slist = [ '영어', '수학', '사회', '과학' ]
 ```
 
 > **주의:** 문자열 요소는 반드시 따옴표로 감싼다. 따옴표가 없으면 파이썬은 `과학`을 변수 이름으로 해석하고, 그런 변수가 없으므로 **`NameError`** (정의되지 않은 이름을 썼다는 오류)가 발생한다.
-> ```pycon
+> ```pycon wide-ok
 > >>> slist = [ '영어', '수학', '사회', 과학 ]
 > Traceback (most recent call last):
 >   File "<stdin>", line 1, in <module>
@@ -1029,16 +1029,16 @@ print(list)
 
 리스트의 요소는 문자열과 같은 방법으로 인덱싱하고 슬라이싱한다. 리스트를 슬라이싱한 결과는 리스트이며, `len()`은 요소의 개수를 돌려준다.
 
-```python
+```python wide-ok
 slist = [ '영어', '수학', '사회', '과학' ]
 print(slist[0])
 ```
 
-```text
+```text wide-ok
 영어
 ```
 
-```pycon
+```pycon wide-ok
 >>> slist[3]
 '과학'
 >>> slist[0:3]
@@ -1049,7 +1049,7 @@ print(slist[0])
 
 `slist[0:3]`은 인덱스 0, 1, 2의 요소로 이루어진 리스트이며, 끝 인덱스 3의 `'과학'`은 포함되지 않는다. 리스트는 문자열과 달리 요소를 바꿀 수 있는 가변(mutable) 자료형이다. 리스트의 여러 연산은 7강에서 다룬다.
 
-```pycon
+```pycon wide-ok
 >>> slist[1] = '국어'
 >>> slist
 ['영어', '국어', '사회', '과학']

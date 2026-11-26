@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 구문 오류와 예외를 구분하고, 트레이스백을 아래에서 위로 읽어 예외의 종류, 일어난 위치, 호출 경로를 찾을 수 있다
@@ -66,7 +66,7 @@
 
 파이썬 프로그램의 오류는 크게 두 종류이다 [1]. 첫째는 프로그램이 파이썬의 문법에 맞지 않는 **구문 오류(syntax error)** 이다. 파이썬은 프로그램을 실행하기 전에 전체를 읽어 바이트코드로 번역하는데([1강](../Lec01_Computer-Architecture-and-Introduction-to-Python/Concepts_Lecture.ko.md)), 이 단계에서 문법에 어긋난 곳을 발견하면 한 줄도 실행하지 않고 멈춘다.
 
-```python
+```python wide-ok
 print("프로그램 시작")
 if 3 > 2
     print("크다")
@@ -85,13 +85,13 @@ SyntaxError: expected ':'
 
 > **용어 정의:** **예외(exception)** 는 문법에 맞는 프로그램을 실행하는 도중에 정상적으로 계속할 수 없는 상황이 생겼음을 알리는 객체이다. 예외가 생기는 것을 예외가 **발생한다(raise)** 고 한다.
 
-```python
+```python wide-ok
 print("프로그램 시작")
 x = 10 / 0
 print("이 줄은 실행되지 않는다")
 ```
 
-```text
+```text wide-ok
 프로그램 시작
 Traceback (most recent call last):
   File "runtime_err.py", line 2, in <module>
@@ -123,7 +123,7 @@ ZeroDivisionError: division by zero
 
 예외가 처리되지 않으면 파이썬은 **트레이스백(traceback)** 을 출력한다. 트레이스백은 예외가 발생했을 때 실행 중이던 함수 호출의 경로를 보여 준다. 다음 `trace.py`는 점수가 없는 학생에서 예외가 난다.
 
-```python
+```python wide-ok
 def average(scores):
     return sum(scores) / len(scores)
 
@@ -135,7 +135,7 @@ report("Kim", [80, 90])
 report("Lee", [])
 ```
 
-```text
+```text wide-ok
 Kim 평균 85.0
 Traceback (most recent call last):
   File "trace.py", line 9, in <module>
@@ -156,9 +156,9 @@ ZeroDivisionError: division by zero
 3. **그 위의 `File` 줄들:** 그 함수를 부른 곳을 거슬러 올라간다. `average()`는 `report()`의 5행에서, `report()`는 프로그램 맨 위 수준(`<module>`)의 9행에서 호출되었다.
 
 ```text
-<module> 9행: report("Lee", [])          ← 맨 처음 호출 (트레이스백의 맨 위)
-   └─ report() 5행: average(scores)
-         └─ average() 2행: sum / len     ← 예외 발생 (트레이스백의 맨 아래)
+<module> line 9: report("Lee", [])       ← first call (top of the traceback)
+   └─ report() line 5: average(scores)
+         └─ average() line 2: sum / len   ← exception raised (bottom of the traceback)
 ```
 
 *그림 1. trace.py의 트레이스백이 보여 주는 호출 경로*
@@ -171,7 +171,7 @@ ZeroDivisionError: division by zero
 
 예외는 클래스의 객체이므로 속성을 가진다. `except 클래스 as e:`로 받은 예외 객체에서 정보를 꺼낼 수 있다.
 
-```python
+```python wide-ok
 try:
     int("삼")
 except ValueError as e:
@@ -188,7 +188,7 @@ print(e3.errno, e3.strerror, e3.filename)
 print(e3)
 ```
 
-```text
+```text wide-ok
 <class 'ValueError'> ValueError
 ("invalid literal for int() with base 10: '삼'",)
 invalid literal for int() with base 10: '삼'
@@ -218,12 +218,12 @@ True
 
 ```python
 try:
-    예외가 발생할 수 있는 코드
-except 예외클래스:
-    그 예외가 발생했을 때 실행할 코드
+    code that may raise an exception
+except ExceptionClass:
+    code to run when that exception is raised
 ```
 
-```python
+```python wide-ok
 def to_int(text):
     try:
         n = int(text)
@@ -238,7 +238,7 @@ to_int("42")
 to_int("4.2")
 ```
 
-```text
+```text wide-ok
 변환 성공
 결과: 42
 '4.2'는 정수가 아니다
@@ -258,7 +258,7 @@ to_int("4.2")
 
 `except`절은 지정한 종류의 예외만 처리한다. 다른 종류의 예외는 그대로 `try`문 밖으로 나간다.
 
-```python
+```python wide-ok
 def safe_div(a, b):
     try:
         return a / b
@@ -271,7 +271,7 @@ print(safe_div(10, 0))
 print(safe_div(10, "2"))
 ```
 
-```text
+```text wide-ok
 2.5
 0으로 나눌 수 없다
 None
@@ -291,7 +291,7 @@ TypeError: unsupported operand type(s) for /: 'int' and 'str'
 
 한 `try`문에 `except`절을 여러 개 둘 수 있다. 예외가 발생하면 위에서부터 차례로 맞는 절을 찾아 **처음 맞는 절 하나만** 실행한다. `except 예외클래스 as 이름:`으로 쓰면 발생한 예외 객체가 그 이름에 연결되어, 메시지(`str(e)`)나 클래스 이름(`type(e).__name__`)을 쓸 수 있다.
 
-```python
+```python wide-ok
 def parse_ratio(text):
     try:
         a, b = text.split("/")
@@ -305,7 +305,7 @@ for t in ["3/4", "3/0", "3/x", "3", "1/2/3"]:
     print(t, "->", parse_ratio(t))
 ```
 
-```text
+```text wide-ok
 3/4 -> 0.75
 3/0 -> 분모가 0이다
 3/x -> 형식 오류: invalid literal for int() with base 10: 'x'
@@ -339,7 +339,7 @@ NameError: name 'e' is not defined
 
 여러 종류를 같은 방법으로 처리하려면 클래스를 튜플로 묶는다.
 
-```python
+```python wide-ok
 def get_item(seq, key):
     try:
         return seq[key]
@@ -352,7 +352,7 @@ print(get_item({"a": 1}, "b"))
 print(get_item([10, 20], 1))
 ```
 
-```text
+```text wide-ok
 IndexError 발생: list index out of range
 None
 KeyError 발생: 'b'
@@ -364,7 +364,7 @@ None
 
 예외는 발생한 함수에서 처리되지 않으면 그 함수를 호출한 함수로, 다시 그 함수를 호출한 함수로 전달된다. 1.3절의 `trace.py`에서 `average()`가 일으킨 예외를 맨 위 수준에서 처리하면 다음과 같다.
 
-```python
+```python wide-ok
 def average(scores):
     return sum(scores) / len(scores)
 
@@ -380,7 +380,7 @@ for name, scores in [("Kim", [80, 90]), ("Lee", []), ("Park", [70])]:
 print("모든 보고 끝")
 ```
 
-```text
+```text wide-ok
 Kim 평균 85.0
 Lee 점수가 없다
 Park 평균 70.0
@@ -390,12 +390,12 @@ Park 평균 70.0
 Lee의 차례에 `average()` 안에서 발생한 `ZeroDivisionError`는 `average()`와 `report()`를 차례로 빠져나와 반복문 안의 `try`문에서 처리되었다. 두 함수의 남은 문장(`report()`의 `print()`)은 실행되지 않았다. 예외가 처리된 뒤에는 반복이 계속되어 Park까지 처리된다.
 
 ```text
-호출 스택이 쌓이는 방향 ↓              예외가 전달되는 방향 ↑
+Direction in which the call stack grows ↓     Direction in which the exception travels ↑
 
-  맨 위 수준 (try문이 있음)  ─────────▶  여기서 except ZeroDivisionError가 처리
-     report("Lee", [])                     ▲  report()의 남은 문장은 건너뜀
-        average([])                        │
-           sum([]) / len([])  ── 예외 발생 ┘
+  top level (has the try statement)  ───▶  handled here by except ZeroDivisionError
+     report("Lee", [])                       ▲  rest of report() is skipped
+        average([])                          │
+           sum([]) / len([])  ── raised ─────┘
 ```
 
 *그림 2. 예외가 호출을 거슬러 올라가 처리되는 과정*
@@ -408,7 +408,7 @@ Lee의 차례에 `average()` 안에서 발생한 `ZeroDivisionError`는 `average
 
 사용자의 입력은 프로그램이 통제할 수 없으므로 예외 처리가 가장 자주 쓰이는 곳이다. 다음 프로그램은 0 이상의 정수가 들어올 때까지 나이를 다시 묻는다.
 
-```python
+```python wide-ok
 while True:
     text = input("나이를 입력하시오: ")
     try:
@@ -423,7 +423,7 @@ while True:
 print("입력된 나이:", age)
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 스물
 정수로 입력해야 한다
 나이를 입력하시오: -3
@@ -453,7 +453,7 @@ print("입력된 나이:", age)
 
 "기록하고 계속"할 때는 표준 모듈 `traceback`의 `print_exc()`가 유용하다. 처리 중인 예외의 트레이스백을 프로그램을 멈추지 않고 화면(표준 오류)에 출력한다.
 
-```python
+```python wide-ok
 import traceback
 
 def process(values):
@@ -469,7 +469,7 @@ def process(values):
 print(process([5, 0, 20]))
 ```
 
-```text
+```text wide-ok
 값 0 을 건너뛴다. 자세한 내용:
 Traceback (most recent call last):
   File "tb_log.py", line 7, in process
@@ -493,7 +493,7 @@ ZeroDivisionError: integer division or modulo by zero
 
 `try`문에는 `except`절 뒤에 `else`절을 둘 수 있다. `else`절은 `try`절에서 **예외가 발생하지 않았을 때만** 실행된다. `try`절에 넣을 수도 있는 코드를 `else`절로 빼는 이유는 그 코드에서 생긴 예외를 의도하지 않은 처리기가 잡지 않게 하려는 것이다 [1].
 
-```python
+```python wide-ok
 def read_number(path):
     try:
         f = open(path, encoding="utf-8")
@@ -513,7 +513,7 @@ print(read_number("missing.txt"))
 print(read_number("bad.txt"))
 ```
 
-```text
+```text wide-ok
 42
 missing.txt 파일이 없다
 None
@@ -534,7 +534,7 @@ ValueError: invalid literal for int() with base 10: '마흔둘\n'
 
 `finally`절은 `try`문을 빠져나갈 때 **예외의 발생 여부와 관계없이 항상** 실행된다. 예외가 처리되지 않고 바깥으로 나가는 경우에도, `try`절이나 `except`절에서 `return`으로 함수를 끝내는 경우에도 실행된다 [5]. 그래서 파일을 닫거나 연결을 끊는 것처럼 반드시 해야 하는 정리 작업을 둔다(7.1절).
 
-```python
+```python wide-ok
 def f():
     try:
         print("try에서 return")
@@ -553,7 +553,7 @@ def g():
 print(g())
 ```
 
-```text
+```text wide-ok
 try에서 return
 finally 실행
 try의 값
@@ -568,7 +568,7 @@ try의 값
 
 네 절을 모두 가진 `try`문으로 경우마다 실행되는 절을 확인한다.
 
-```python
+```python wide-ok
 def run(x):
     print("--- x =", repr(x))
     try:
@@ -588,7 +588,7 @@ run("abc")
 run("0")
 ```
 
-```text
+```text wide-ok
 --- x = '5'
 1. try 시작
 2. try 끝, value = 2.0
@@ -673,7 +673,7 @@ flowchart BT
 
 `except`절은 발생한 예외가 지정한 클래스**이거나 그 하위 클래스이면** 맞는 것으로 본다 [5]. 9강의 `isinstance()`와 같은 판정이다. 그래서 상위 클래스를 지정하면 그 아래의 여러 예외를 한꺼번에 처리할 수 있다.
 
-```python
+```python wide-ok
 def lookup(container, key):
     try:
         return container[key]
@@ -686,7 +686,7 @@ print(issubclass(KeyError, LookupError), issubclass(FileNotFoundError, OSError))
 print([c.__name__ for c in FileNotFoundError.__mro__])
 ```
 
-```text
+```text wide-ok
 찾지 못함 (IndexError)
 찾지 못함 (KeyError)
 True True
@@ -699,7 +699,7 @@ True True
 
 `except`절은 위에서부터 검사되고 처음 맞는 절 하나만 실행되므로, 상위 클래스의 절을 먼저 쓰면 그 아래의 하위 클래스 절은 영원히 실행되지 않는다.
 
-```python
+```python wide-ok
 def classify(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -724,7 +724,7 @@ print(classify2("missing.txt"))
 print(classify2("."))
 ```
 
-```text
+```text wide-ok
 OSError로 처리
 FileNotFoundError로 처리
 OSError로 처리
@@ -736,12 +736,12 @@ OSError로 처리
 
 `except Exception:`은 거의 모든 예외를, 클래스를 쓰지 않은 `except:`는 `BaseException`까지 모든 예외를 잡는다. 편리해 보이지만 프로그램의 잘못을 숨긴다.
 
-```python
+```python wide-ok
 def total_price(items):
     try:
         total = 0
         for name, price in items:
-            total += pirce              # 오타: price
+            total += pirce              # typo: price
         return total
     except Exception:
         return 0
@@ -755,7 +755,7 @@ print(total_price([("펜", 1000), ("공책", 2500)]))
 
 변수 이름의 오타 때문에 `NameError`가 발생했지만, `except Exception`이 그것을 잡아 0을 반환했다. 합계가 0으로 나오는 이유를 찾기 어렵다. 처리기가 없었다면 다음 트레이스백이 오타의 위치와 고칠 이름까지 알려 주었을 것이다.
 
-```text
+```text wide-ok
 Traceback (most recent call last):
   File "broad2.py", line 7, in <module>
     print(total_price([("펜", 1000), ("공책", 2500)]))
@@ -768,7 +768,7 @@ NameError: name 'pirce' is not defined. Did you mean: 'price'?
 
 클래스를 쓰지 않은 `except:`는 더 위험하다. `SystemExit`(프로그램 종료 요청)와 `KeyboardInterrupt`(사용자가 Ctrl+C를 누름)는 일부러 `Exception`이 아니라 `BaseException`의 직접 하위 클래스로 두어 `except Exception`에 걸리지 않게 했는데 [2], `except:`는 이것들까지 잡는다.
 
-```python
+```python wide-ok
 import sys
 
 try:
@@ -784,7 +784,7 @@ except Exception:
 print("이 줄도 실행되지 않는다")
 ```
 
-```text
+```text wide-ok
 종료 요청까지 삼켰다
 프로그램이 계속된다
 종료 요청
@@ -807,10 +807,10 @@ print("이 줄도 실행되지 않는다")
 예외는 파이썬이 일으키기만 하는 것이 아니다. 함수가 받은 값으로 일을 계속할 수 없을 때, 함수는 `raise`문으로 직접 예외를 일으켜 호출한 쪽에 알린다.
 
 ```python
-raise 예외클래스("메시지")
+raise ExceptionClass("message")
 ```
 
-```python
+```python wide-ok
 def set_age(age):
     if not isinstance(age, int):
         raise TypeError("나이는 정수여야 한다: " + repr(age))
@@ -830,7 +830,7 @@ except TypeError as e:
 set_age(-1)
 ```
 
-```text
+```text wide-ok
 20
 ValueError: 나이는 음수일 수 없다: -5
 TypeError: 나이는 정수여야 한다: '20'
@@ -851,7 +851,7 @@ ValueError: 나이는 음수일 수 없다: -1
 
 `except`절 안에서 클래스 없이 `raise`만 쓰면 지금 처리하고 있는 예외를 그대로 다시 일으킨다 [6]. 예외가 났다는 기록만 남기고 실제 처리는 호출한 쪽에 맡길 때 쓴다.
 
-```python
+```python wide-ok
 def load_count(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -865,7 +865,7 @@ with open("count.txt", "w", encoding="utf-8") as f:
 load_count("count.txt")
 ```
 
-```text
+```text wide-ok
 기록: 파일 count.txt 의 내용이 정수가 아니다
 Traceback (most recent call last):
   File "reraise.py", line 11, in <module>
@@ -884,7 +884,7 @@ ValueError: invalid literal for int() with base 10: '열\n'
 
 > **용어 정의:** **사용자 정의 예외(user-defined exception)** 는 프로그램이 `Exception`이나 그 하위 클래스를 상속하여 직접 정의한 예외 클래스이다.
 
-```python
+```python wide-ok
 class BankError(Exception):
     """은행 계좌 작업의 모든 오류의 상위 클래스"""
 
@@ -921,7 +921,7 @@ print(issubclass(InsufficientFundsError, BankError), isinstance(InsufficientFund
 acc.withdraw(50000)
 ```
 
-```text
+```text wide-ok
 3000 출금 성공, 잔액 7000
 출금 실패: 잔액 7000원, 요청 9000원 / 부족액 2000
 잘못된 요청: 출금액은 양수여야 한다
@@ -948,7 +948,7 @@ InsufficientFundsError: 잔액 7000원, 요청 50000원
 
 예외를 처리하는 도중에 다른 예외를 일으키면, 파이썬은 두 예외의 관계를 기록하고 트레이스백에 둘 다 보여 준다 [2]. 낮은 수준의 예외(`KeyError`)를 그 프로그램의 뜻에 맞는 예외(`ConfigError`)로 바꾸어 전달할 때는 `raise 새예외 from 원래예외`로 원인을 명시한다.
 
-```python
+```python wide-ok
 class ConfigError(Exception):
     pass
 
@@ -961,7 +961,7 @@ def read_port(settings):
 read_port({"host": "localhost"})
 ```
 
-```text
+```text wide-ok
 Traceback (most recent call last):
   File "chain.py", line 6, in read_port
     return int(settings["port"])
@@ -983,7 +983,7 @@ ConfigError: 설정에 port가 없다
 
 `from` 없이 처리기 안에서 예외가 생기면 문장이 다르다.
 
-```python
+```python wide-ok
 def read_port(settings):
     try:
         return int(settings["port"])
@@ -994,7 +994,7 @@ def read_port(settings):
 read_port({"host": "localhost"})
 ```
 
-```text
+```text wide-ok
 기본 포트를 찾는다
 Traceback (most recent call last):
   File "chain_implicit.py", line 3, in read_port
@@ -1020,7 +1020,7 @@ KeyError: 'default_port'
 
 `assert 조건, 메시지`는 조건이 거짓이면 `AssertionError`를 일으킨다. 함수의 입력이 아니라 **프로그램 내부에서 항상 참이어야 하는 가정**을 확인하는 데 쓴다.
 
-```python
+```python wide-ok
 def mean(values):
     assert len(values) > 0, "빈 리스트의 평균은 정의되지 않는다"
     return sum(values) / len(values)
@@ -1029,7 +1029,7 @@ print(mean([2, 4, 9]))
 mean([])
 ```
 
-```text
+```text wide-ok
 5.0
 Traceback (most recent call last):
   File "assert_demo.py", line 6, in <module>
@@ -1073,7 +1073,7 @@ ZeroDivisionError: division by zero
 
 LBYL은 "뛰기 전에 살펴라", EAFP는 "허락을 구하기보다 용서를 구하는 편이 쉽다"는 뜻이다. 파이썬 공식 문서는 EAFP를 파이썬에서 흔한 방식으로, LBYL을 C 같은 언어에서 흔한 방식으로 소개한다 [7]. 딕셔너리에서 값을 찾는 일을 두 방식으로 쓰면 다음과 같다.
 
-```python
+```python wide-ok
 prices = {"펜": 1000, "공책": 2500}
 
 def price_lbyl(name):
@@ -1179,7 +1179,7 @@ ValueError: substring not found
 
 `None`을 반환하는 함수도 같은 문제를 가진다.
 
-```python
+```python wide-ok
 prices = {"펜": 1000, "공책": 2500}
 
 def price_of(name):
@@ -1225,7 +1225,7 @@ TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'
 
 파일, 네트워크 연결, 잠금처럼 쓰고 나면 반드시 돌려주어야 하는 것을 **자원(resource)** 이라고 한다. 예외가 나도 자원이 정리되게 하려면 정리 코드를 `finally`절에 둔다.
 
-```python
+```python wide-ok
 def first_number(path):
     f = open(path, encoding="utf-8")
     try:
@@ -1242,7 +1242,7 @@ print(first_number("nums.txt"))
 print(first_number("words.txt"))
 ```
 
-```text
+```text wide-ok
 파일을 닫았다: True
 7
 파일을 닫았다: True
@@ -1268,7 +1268,7 @@ ValueError: invalid literal for int() with base 10: '일곱\n'
 
 파일 객체의 `__exit__()`는 파일을 닫고 거짓을 반환한다. 그래서 `with` 블록 안의 예외는 파일을 닫은 뒤 그대로 바깥으로 전달된다. 같은 규칙으로 컨텍스트 관리자를 직접 만들 수 있다.
 
-```python
+```python wide-ok
 class Section:
     def __init__(self, name):
         self.name = name
@@ -1282,7 +1282,7 @@ class Section:
             print("[" + self.name + " 정상 종료]")
         else:
             print("[" + self.name + " 예외로 종료: " + exc_type.__name__ + "]")
-        return False                       # 예외를 삼키지 않는다
+        return False                       # do not swallow the exception
 
 with Section("계산") as s:
     print("본체:", s.name)
@@ -1296,7 +1296,7 @@ except ZeroDivisionError:
     print("바깥에서 ZeroDivisionError를 처리했다")
 ```
 
-```text
+```text wide-ok
 [계산 시작]
 본체: 계산
 5.0
@@ -1315,7 +1315,7 @@ except ZeroDivisionError:
 
 간혹 예외를 처리할 방법이 "아무것도 하지 않기"인 경우가 있다. 임시 파일을 지우려는데 이미 없다면 목적은 이미 이루어진 것이다. 이럴 때 `except FileNotFoundError: pass`를 쓰거나, 표준 모듈 `contextlib`의 `suppress()`를 쓴다 [9].
 
-```python
+```python wide-ok
 from contextlib import suppress
 from pathlib import Path
 
@@ -1329,7 +1329,7 @@ with suppress(FileNotFoundError):
 print("프로그램 계속")
 ```
 
-```text
+```text wide-ok
 한 번 지웠다
 프로그램 계속
 ```
@@ -1342,7 +1342,7 @@ print("프로그램 계속")
 
 한 `with`문에 컨텍스트 관리자를 여러 개 쓰면, 왼쪽부터 차례로 `__enter__()`가 호출되고 블록이 끝나면 **반대 순서로** `__exit__()`가 호출된다.
 
-```python
+```python wide-ok
 class Section:
     def __init__(self, name):
         self.name = name
@@ -1359,7 +1359,7 @@ with Section("A"), Section("B"):
     print("본체")
 ```
 
-```text
+```text wide-ok
 [A 시작]
 [B 시작]
 본체
@@ -1434,7 +1434,7 @@ with Section("A"), Section("B"):
 
 1. **트레이스백:** 다음 트레이스백에서 예외의 종류, 예외가 발생한 함수와 줄, 맨 처음 호출이 일어난 줄을 쓰라.
 
-   ```text
+   ```text wide-ok
    Traceback (most recent call last):
      File "shop.py", line 12, in <module>
        checkout(cart)
@@ -1476,7 +1476,7 @@ with Section("A"), Section("B"):
 
 3. **except절의 순서:** 다음 코드는 `ZeroDivisionError`가 나도 항상 `"산술 오류"`를 출력한다. 이유를 설명하고 고쳐라.
 
-   ```python
+   ```python wide-ok
    try:
        x = 1 / 0
    except ArithmeticError:
@@ -1506,7 +1506,7 @@ with Section("A"), Section("B"):
    <details>
    <summary>정답</summary>
 
-   ```python
+   ```python wide-ok
    class OutOfStockError(Exception):
        def __init__(self, stock, qty):
            super().__init__("재고 " + str(stock) + "개, 주문 " + str(qty) + "개")

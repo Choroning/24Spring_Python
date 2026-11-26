@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Distinguish the three basic control structures of sequence, selection, and iteration, and represent them as flowcharts
@@ -271,7 +271,7 @@ Table 3 gives the results when the operands are `True` or `False`. However, as s
 
 When the left side of `and` is false, the result is already determined to be false, so it returns the left value; when the left side is true, the result depends on the right side, so it returns the right value. `or` works the other way around. Only `not` always returns `True` or `False`.
 
-```pycon
+```pycon wide-ok
 >>> 3 and 5
 5
 >>> 0 and 5
@@ -294,24 +294,24 @@ False
 
 Because of this property, `or` is often used to choose a value to use instead when a value is empty. In the following program, if the user presses only the Enter key without typing anything, `input()` returns an empty string, so `"손님"` (guest) is used as the name.
 
-```python
+```python wide-ok
 name = input("이름: ") or "손님"
 print(name + "님, 환영합니다.")
 ```
 
-```text
+```text wide-ok
 이름:
 손님님, 환영합니다.
 ```
 
-```text
+```text wide-ok
 이름: 철수
 철수님, 환영합니다.
 ```
 
 That short-circuit evaluation actually skips the right side becomes visible when `print()`, which prints characters on the screen, is used as an operand. `print()` prints its characters and then returns `None`, meaning no value, and `None` is judged false.
 
-```pycon
+```pycon wide-ok
 >>> print("왼쪽") and print("오른쪽")
 왼쪽
 >>> print("왼쪽") or print("오른쪽")
@@ -405,7 +405,7 @@ else:                     # The statements to run when the condition is not true
 
 The following code is used to name each part and its role.
 
-```python
+```python wide-ok
 if score >= 60:
     print("합격입니다.")
 else:
@@ -435,7 +435,7 @@ flowchart TD
 
 The program reads a score and prints pass if it is 60 or higher, and fail otherwise.
 
-```python
+```python wide-ok
 score = int(input("성적을 입력하시오: "))
 if score >= 60:
     print("합격입니다.")
@@ -443,12 +443,12 @@ else:
     print("불합격입니다.")
 ```
 
-```text
+```text wide-ok
 성적을 입력하시오: 80
 합격입니다.
 ```
 
-```text
+```text wide-ok
 성적을 입력하시오: 50
 불합격입니다.
 ```
@@ -459,7 +459,7 @@ else:
 - **Line 5:** Executed only when the condition is false. A score of 60 passes because `60 >= 60` is true.
 
 > **Caution:** If a number with a decimal point such as `0.1` is entered into a program that reads with `int(input(...))`, a `ValueError` occurs before the conditional statement is reached (Lecture 3). If scores can be decimals, read them with `float(input(...))`. How to ask again without stopping when the input is not an integer is covered in Lecture 11, Section 2.5.
-> ```pycon
+> ```pycon wide-ok
 > >>> num = int(input("정수를 입력하시오: "))
 > 정수를 입력하시오: 0.1
 > Traceback (most recent call last):
@@ -473,7 +473,7 @@ else:
 
 The program reads an integer and prints whether it is even or odd. An even number is an integer whose remainder when divided by 2 is 0, so the condition `num % 2 == 0` is made with the remainder operator `%` (Lecture 2).
 
-```python
+```python wide-ok
 num = int(input("정수를 입력하시오: "))
 if num % 2 == 0:
     print("짝수입니다.")
@@ -481,12 +481,12 @@ else:
     print("홀수입니다.")
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 10
 짝수입니다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 7
 홀수입니다.
 ```
@@ -497,7 +497,7 @@ If 10 is entered, `10 % 2` is 0, so `0 == 0` is true and the number is even ("�
 
 When there is something to do only when the condition is true and nothing to do when it is false, the `else` clause is omitted. Then, if the condition is false, nothing is done and control moves to the next statement.
 
-```python
+```python wide-ok
 score = int(input("성적을 입력하시오: "))
 if score > 90:
     print("합격입니다.")
@@ -505,14 +505,14 @@ if score > 90:
 print("프로그램을 종료합니다.")
 ```
 
-```text
+```text wide-ok
 성적을 입력하시오: 95
 합격입니다.
 장학금도 받을 수 있습니다.
 프로그램을 종료합니다.
 ```
 
-```text
+```text wide-ok
 성적을 입력하시오: 80
 프로그램을 종료합니다.
 ```
@@ -528,7 +528,7 @@ The **conditional expression** `A if condition else B`, introduced in the note b
 1. The condition in the middle is evaluated first.
 2. If the condition is true, only `A` is evaluated and its value becomes the value of the expression; if false, only `B` is evaluated and its value becomes the value of the expression. The side not chosen is not evaluated.
 
-```pycon
+```pycon wide-ok
 >>> score = 75
 >>> "합격" if score >= 60 else "불합격"
 '합격'
@@ -571,7 +571,7 @@ Languages such as C and Java mark blocks with braces `{ }`, but Python marks blo
 
 Wrong indentation raises an **`IndentationError`**. The following are a case in which a statement that should be indented is not, and a case in which statements of the same block are indented differently.
 
-```pycon
+```pycon wide-ok
 >>> score = 95
 >>> if score > 90:
 ... print("합격입니다.")
@@ -581,7 +581,7 @@ Wrong indentation raises an **`IndentationError`**. The following are a case in 
 IndentationError: expected an indented block after 'if' statement on line 1
 ```
 
-```pycon
+```pycon wide-ok
 >>> score = 95
 >>> if score > 90:
 ...     print("합격입니다.")
@@ -593,14 +593,14 @@ IndentationError: unexpected indent
 
 Indentation can also change the meaning without causing an error. In the following code, the second `print()` is not indented, so it is outside the `if` statement, and the scholarship message is printed even though the score is 80.
 
-```python
+```python wide-ok
 score = 80
 if score > 90:
     print("합격입니다.")
 print("장학금도 받을 수 있습니다.")
 ```
 
-```text
+```text wide-ok
 장학금도 받을 수 있습니다.
 ```
 
@@ -626,7 +626,7 @@ flowchart TD
 
 *Figure 4. Flowchart of the if-elif-else statement that classifies positive, zero, and negative numbers*
 
-```python
+```python wide-ok
 num = int(input("정수를 입력하시오: "))
 
 if num > 0:
@@ -637,17 +637,17 @@ else:
     print("음수입니다.")
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 10
 양수입니다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 0
 0입니다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: -5
 음수입니다.
 ```
@@ -660,7 +660,7 @@ else:
 
 The `if-elif-else` statement executes only the first condition that is true, so the order in which conditions are written can change the result. The following code, which assigns a letter grade according to a score, checks the highest threshold first.
 
-```python
+```python wide-ok
 score = int(input("점수를 입력하시오: "))
 if score >= 90:
     print("A")
@@ -672,14 +672,14 @@ else:
     print("F")
 ```
 
-```text
+```text wide-ok
 점수를 입력하시오: 85
 B
 ```
 
 For 85, `score >= 90` is false and `score >= 80` is true, so the grade is B. Reaching `elif score >= 80` means that the preceding condition `score >= 90` was false, so this block is in fact executed only for scores of 80 or more and less than 90. If the order of the conditions in the same code is changed to `score >= 70`, `score >= 80`, and `score >= 90`, even 95 becomes true at the first condition `score >= 70`, and C is printed.
 
-```text
+```text wide-ok
 점수를 입력하시오: 95
 C
 ```
@@ -703,7 +703,7 @@ When using an `if-elif-else` statement, check that every input falls into exactl
 
 Boundary values such as 90, 80, and 70 fall into the higher grade because `>=` was used; writing the criteria with `>` by mistake would make 90 points a B. Also, `else` receives every remaining case in which all the preceding conditions are false, so this program prints something for any integer, but it also gives A and F for impossible scores such as 105 and -5 points. Checking first, at the very top, whether the input lies in the valid range prevents this problem.
 
-```python
+```python wide-ok
 score = int(input("점수를 입력하시오: "))
 if score < 0 or score > 100:
     print("점수는 0부터 100까지입니다.")
@@ -739,7 +739,7 @@ flowchart TD
 
 *Figure 5. Flowchart of the nested if statements that classify positive, zero, and negative numbers*
 
-```python
+```python wide-ok
 num = int(input("정수를 입력하시오: "))
 if num >= 0:
     if num == 0:
@@ -750,12 +750,12 @@ else:
     print("음수입니다.")
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 10
 양수입니다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: -3
 음수입니다.
 ```
@@ -770,7 +770,7 @@ If 10 is entered, `num >= 0` is true and `num == 0` is false, so `양수입니�
 
 Conditions combined with `and` can be rewritten as nested `if` statements. The following two programs judge the ride rule of Section 2.3 and give the same result for every input.
 
-```python
+```python wide-ok
 age = int(input("나이를 입력하시오: "))
 height = int(input("키를 입력하시오: "))
 if age >= 10:
@@ -782,7 +782,7 @@ else:
     print("놀이기구를 탈 수 없습니다.")
 ```
 
-```python
+```python wide-ok
 age = int(input("나이를 입력하시오: "))
 height = int(input("키를 입력하시오: "))
 if age >= 10 and height >= 165:
@@ -791,19 +791,19 @@ else:
     print("놀이기구를 탈 수 없습니다.")
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 12
 키를 입력하시오: 170
 놀이기구를 탈 수 있습니다.
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 12
 키를 입력하시오: 150
 놀이기구를 탈 수 없습니다.
 ```
 
-```text
+```text wide-ok
 나이를 입력하시오: 8
 키를 입력하시오: 170
 놀이기구를 탈 수 없습니다.
@@ -858,7 +858,7 @@ Programs that must give a different result on each run, such as games, need numb
 
 *Table 6. Main functions of the random module*
 
-```pycon
+```pycon wide-ok
 >>> import random
 >>> random.randrange(2)
 0
@@ -995,7 +995,7 @@ Drawing a flowchart (Section 1) in step 2 reveals the places where decisions are
 
 4. **Indentation:** What is printed when the following code is run with `score = 80`? How should it be fixed so that the second `print()` runs only when `score` is greater than 90?
 
-   ```python
+   ```python wide-ok
    if score > 90:
        print("합격입니다.")
    print("장학금도 받을 수 있습니다.")
@@ -1028,7 +1028,7 @@ Drawing a flowchart (Section 1) in step 2 reveals the places where decisions are
 
 7. **String comparison:** What does the following program print when `100` and `25` are entered? Fix it so that it compares the sizes of the numbers as intended.
 
-   ```python
+   ```python wide-ok
    a = input("첫 번째 수: ")
    b = input("두 번째 수: ")
    if a > b:

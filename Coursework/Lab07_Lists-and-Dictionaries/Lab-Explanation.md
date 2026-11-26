@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Read and change list elements by index, and use `append()`, `insert()`, `remove()`, `del`, `pop()`, and `index()`
@@ -105,7 +105,7 @@ python3 Lab_ListOperations.py
 **Code:** [Lab_ListType.py](Lab_ListType.py)
 
 ```python
-#<class 'list'>라고 출력되는 것들
+#things that print as <class 'list'>
 a=[]
 print(type(a))
 
@@ -115,8 +115,8 @@ print(type(b))
 c=[1,2,'4']
 print(type(c))
 
-d=[1,2,3,c] #c가 존재하므로 오류 발생 X
-print(type(d)) #리스트 안에 리스트가 존재할 수 있음
+d=[1,2,3,c] #no error because c exists
+print(type(d)) #a list can contain a list
 ```
 
 - **Ways to create a list:** Empty brackets `[]` and `list()` both create an empty list. `type()` returns the type of a value, so all four lines print `<class 'list'>`.
@@ -136,50 +136,50 @@ print(type(d)) #리스트 안에 리스트가 존재할 수 있음
 
 **Code:** [Lab_ListOperations.py](Lab_ListOperations.py)
 
-```python
-#리스트 항목 변경법
+```python wide-ok
+#how to change list items
 print("리스트 항목 변경법")
 heroes=["아이언맨","토르"]
 print(heroes)
 
-#변경
+#change
 print("\n변경")
 heroes[1]="닥터 스트레인지"
 print(heroes)
 
-#추가
+#add
 print("\n추가")
 heroes.append("스파이더맨")
-heroes.insert(2, "배트맨") #위치(인덱스) 지정
+heroes.insert(2, "배트맨") #specify a position (index)
 print(heroes)
 
-#삭제
+#delete
 print("\n삭제")
 heroes.remove("닥터 스트레인지")
-del heroes[0] #위치(인덱스) 지정
+del heroes[0] #specify a position (index)
 print(heroes)
 
-#pop은 리스트에서 마지막 항목을 삭제함
+#pop deletes the last item of the list
 print("\npop 활용")
 heroes9=["아이언맨","토르","헐크","스칼렛 위치"]
 last_hero=heroes9.pop()
 print(last_hero)
 
-#조건문 활용 예
+#example using a conditional
 print("\n조건문 활용 예")
 if "슈퍼맨" in heroes:
     heroes.remove("슈퍼맨")
 
-#탐색
+#search
 heroes8=["아이언맨","토르","헐크","스칼렛 위치"]
 print(heroes8.index("헐크"))
 
-#index를 직접 구현
+#implement index directly
 for i in range (len(heroes8)):
     if "헐크" in heroes8[i]:
         print("인덱스: ", i)
 
-#입력받은 데이터의 인덱스 출력
+#print the index of the entered data
 heroes7=["아이언맨","토르","헐크","스칼렛 위치"]
 ans=input("찾고자 하는 데이터: ")
 for i in range(len(heroes7)):
@@ -196,7 +196,7 @@ for i in range(len(heroes7)):
 
 **Output:** With `토르` entered at the last prompt. The headings of the steps are, in order, "how to change list items", "change", "add", "delete", "using pop", and "example with a conditional", and the prompt asks for the data to find.
 
-```text
+```text wide-ok
 리스트 항목 변경법
 ['아이언맨', '토르']
 
@@ -225,7 +225,7 @@ In the adding step, `append()` gives `['아이언맨', '닥터 스트레인지',
 
 **Code:** [Lab_IndexSearch.py](Lab_IndexSearch.py)
 
-```python
+```python wide-ok
 def index_(list_, g):
     f_index=0
     for i in range(len(h)):
@@ -242,8 +242,8 @@ for i in range(len(h)):
 print(index_(h,g))
 print(h.index(g))
 
-#수식에 따라 "헐"이 두개일때 모두 출력하거나
-#마지막 값만 출력하게 됨
+#depending on the expression, prints both "헐" entries
+#or prints only the last value
 ```
 
 - **Printing all with a loop:** The loop in the main part prints the index each time it meets an element equal to `g`, so if a value appears several times, all positions are printed.
@@ -252,7 +252,7 @@ print(h.index(g))
 
 **Output:** With `헐` entered. `"헐"` is at indices 2 and 4, so the loop prints 2 and 4, `index_` prints 4, and `index()` prints 2.
 
-```text
+```text wide-ok
 i:헐
 2
 4
@@ -270,7 +270,7 @@ i:헐
 list_=[1, 3, 67, 8, 3, 5, -1, 3, -9, 10]
 temp=list_[0]
 
-#가장 작은 값의 인덱스 구하기
+#find the index of the smallest value
 min=0
 for i in range (len(list_)):
     if list_[i] < temp:
@@ -303,11 +303,11 @@ min index:  8
 **Code:** [Lab_ListArgument.py](Lab_ListArgument.py)
 
 ```python
-# 리턴받지 않고 하는 함수
+# a function that does not return
 def f_c(list_):
     list_[0]=100
 
-def f_c2(list_): # 이렇게 작성하지 않음.
+def f_c2(list_): # not written this way.
     list_a[0]=1
 
 ##main##
@@ -341,7 +341,7 @@ print(values)
 func2(values)
 print(values)
 
-# 또는
+# or
 
 def func1(list):
     return 99
@@ -377,13 +377,13 @@ for i in range(5):
     num.append(int(input(":")))
 
 sum_=0
-for j in num: #num 리스트의 원소 중 하나가 들어감
+for j in num: #one element of the num list is assigned
     sum_ += j
 
 avg = sum_ / 5
 print(avg)
 '''
-#위 코드를 함수를 이용하여 작성
+#write the code above using a function
 
 num=[]
 def insert_():
@@ -438,7 +438,7 @@ for i in range (0, 5, 1):
 
 print(datalist)
 
-for j in range(len(datalist)-1): # 비효율적인 방법
+for j in range(len(datalist)-1): # inefficient method
     for i in range(len(datalist)-1):
         if datalist[i] > datalist[i+1]:
             temp=datalist[i]
@@ -473,24 +473,24 @@ print(datalist)
 **Code:** [Lab_ListComprehension.py](Lab_ListComprehension.py)
 
 ```python
-# 예시1
+# example 1
 s=[]
 for x in range(10):
     s.append(x**2)
 print(s)
 
-ss=[x**2 for x in range(10)] # 함축
+ss=[x**2 for x in range(10)] # comprehension
 print(ss)
 
 
-# 예시2
+# example 2
 sss=[]
 for x in range(10):
     if x%2==0:
         sss.append(x**2)
 print(sss)
 
-ssss=[x**2 for x in range(10) if x%2==0] # 함축
+ssss=[x**2 for x in range(10) if x%2==0] # comprehension
 print(ssss)
 ```
 
@@ -528,7 +528,7 @@ def modify_global():
 def access_global():
     print("Accessing global variable:", global_var)
 
-# 함수 실행
+# run the function
 access_global()
 try:
     modify_global()
@@ -567,7 +567,7 @@ def access_global():
     global_var = 200
     print("Accessing global variable:",global_var)
 
-# 함수 실행
+# run the function
 access_global()
 try:
     modify_global()
@@ -604,7 +604,7 @@ def modify_global_list():
 def access_global_list():
     print("Accessing global variable:", global_list)
 
-# 함수 실행
+# run the function
 access_global_list()
 modify_global_list()
 access_global_list()
@@ -637,10 +637,10 @@ Accessing global variable: [1, 2, 3, 4, 5, 6, 7]
 s=[]
 s.append([1,2,3,4])
 s.append([1,2,3,4])
-s.append([5,6,7]) #열의 개수가 달라지면?
+s.append([5,6,7]) #what if the number of columns differs?
 print(s)
 print(len(s))
-print(len(s[0])) #열의 개수
+print(len(s[0])) #number of columns
 ```
 
 - **2D list:** A list whose elements are lists can be used like a table of rows and columns. `s[i]` is the `i`-th row, and `s[i][j]` is the `j`-th element of that row.
@@ -682,7 +682,7 @@ print(c)
 
 **Code:** [Lab_TwoDimensionalList.py](Lab_TwoDimensionalList.py)
 
-```python
+```python wide-ok
 rows = 3
 cols = 5
 
@@ -690,7 +690,7 @@ s = []
 for row in range(rows):
     s += [[0]*cols]
 #for i in range(r):
-#    s.append([0]*5) 도 가능
+#    s.append([0]*5) also works
 
 print("s =", s)
 
@@ -698,9 +698,9 @@ for i in range(rows):
     for j in range(cols):
         data=int(input("추가할 값을 입력하세요:"))
         s[i][j] = data
-#자동으로 0~14로 채우려면
+#to fill automatically with 0~14
 #s[i][j]=n
-#n+=1 을 for i, for j 안에 채우면 됨
+#put n+=1 inside both for i and for j
 
 print("s =", s)
 ```
@@ -711,7 +711,7 @@ print("s =", s)
 
 **Output:** With 0 to 14 entered in order. Of the 15 input lines, only the first two and the last are shown, and the middle is omitted. The prompt asks for the value to add.
 
-```text
+```text wide-ok
 s = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
 추가할 값을 입력하세요:0
 추가할 값을 입력하세요:1
@@ -733,22 +733,22 @@ a[3]=1000
 print(a)
 print(b)
 
-#리스트를 이렇게 복사하고 바꾸면
+#if you copy the list like this and change it,
 # a=[1,2,3,1000]
 # b=[1,2,3,4]
-#로 출력될 것이라고 예상할 수도 있지만
-# a와 b가 같은 리스트 객체를 가리키므로 b도 [1,2,3,1000]으로 출력된다
+#you might expect that to print,
+# but a and b point to the same list object, so b is also printed as [1,2,3,1000]
 
 b[3]=4
 print(a)
 print(b)
 
-#따라서 복사할 때
+#so when copying
 c=list(b)
 b[3]=10
 print(b)
 print(c)
-#이렇게 복사해야 바뀐 값까지 복사되지 않음
+#copy it like this so the changed value is not copied too
 ```
 
 - **Assignment is not copying:** `b=a` does not copy the list but makes `b` refer to the same list object as `a`. The two names become **aliases** of one object, so changing `a[3]` is visible through `b`, and restoring it with `b[3]=4` restores `a` as well. The comments explain that one might expect `b` to stay `[1,2,3,4]`, but since `a` and `b` refer to the same list object, `b` is also printed as `[1,2,3,1000]`.
@@ -778,7 +778,7 @@ print(c)
 
 **Code:** [Lab_PhoneBook.py](Lab_PhoneBook.py)
 
-```python
+```python wide-ok
 pb = {}
 pb["홍길동"] = "010-1234-5678"
 print("1: ", pb)
@@ -806,7 +806,7 @@ print(dict['Age'])
 
 **Output:**
 
-```text
+```text wide-ok
 1:  {'홍길동': '010-1234-5678'}
 2:  {'홍길동': '010-1234-5678', '강감찬': '010-1234-5679'}
 3:  010-1234-5679
@@ -822,7 +822,7 @@ print(dict['Age'])
 
 **Code:** [Lab_ItemLookup.py](Lab_ItemLookup.py)
 
-```python
+```python wide-ok
 items = {"커피음료": 7, "펜": 3, "종이컵": 2, "우유": 1, "콜라": 4, "책": 5}
 
 item = input("물건의 이름을 입력하시오: ")
@@ -833,7 +833,7 @@ print(items[item])
 
 **Output:** With `펜` (pen) entered. The prompt asks for the name of the item.
 
-```text
+```text wide-ok
 물건의 이름을 입력하시오: 펜
 3
 ```
@@ -854,20 +854,20 @@ person = {
 print(person["name"])
 print(person["age"])
 
-# 값 변경
+# change a value
 person["age"] = 31
 print(person["age"])
 
-# 새로운 키-값 쌍 추가
+# add a new key-value pair
 person["job"] = "Developer"
 print(person)
 
-#키-값 쌍 삭제
+#delete a key-value pair
 del person["city"]
 print(person)
 
-# 키를 인덱스처럼 사용할 수 있는 것이
-# 리스트와의 큰 차이
+# being able to use a key like an index
+# is the big difference from a list
 ```
 
 - **Writing over several lines:** When there are many key-value pairs, they are written one per line, and a comma after the last pair is allowed.
@@ -906,7 +906,7 @@ items = person.items()
 print(items)
 
 name = person.get("name")
-# person["name"] 도 가능!
+# person["name"] also works!
 print(name)
 
 person.update({"age": 31, "job": "Developer"})
@@ -937,8 +937,8 @@ John
 
 **Code:** [Lab_DiceCounters.py](Lab_DiceCounters.py)
 
-```python
-#주사위 1000번 던져서 각 숫자가 나올 확률 (1)
+```python wide-ok
+#probability of each number when a die is thrown 1000 times (1)
 import random
 
 pro1 = 0
@@ -978,7 +978,7 @@ print("주사위가 6인 확률은 ", pro6 / 1000)
 
 **Output:** One example run.
 
-```text
+```text wide-ok
 주사위가 1인 확률은  0.181
 주사위가 2인 확률은  0.168
 주사위가 3인 확률은  0.182
@@ -993,8 +993,8 @@ print("주사위가 6인 확률은 ", pro6 / 1000)
 
 **Code:** [Lab_DiceList.py](Lab_DiceList.py)
 
-```python
-#주사위 1000번 던져서 각 숫자가 나올 확률 (2)
+```python wide-ok
+#probability of each number when a die is thrown 1000 times (2)
 import random
 
 pro_=[0]*6
@@ -1012,7 +1012,7 @@ for i in range(6):
 
 **Output:** One example run. Unlike the output of Section 8.1, the number is passed to `print()` separately, so a space follows it.
 
-```text
+```text wide-ok
 주사위가 1 인 확률은 0.154
 주사위가 2 인 확률은 0.165
 주사위가 3 인 확률은 0.177

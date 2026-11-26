@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Use an `if-else` statement to run one of two blocks depending on whether a condition is true or false
@@ -69,14 +69,14 @@ python3 Lab_PassFail.py
 
 **Code:** [Lab_PassFail.py](Lab_PassFail.py)
 
-```python
+```python wide-ok
 score = float(input("점수를 입력하세요: "))
 
 if score >= 60 :
     print("합격입니다.")
 
 # if (score >= 60) :
-# 괄호 삽입 가능
+# parentheses may be added
 
 else :
     print("불합격입니다.")
@@ -89,12 +89,12 @@ else :
 
 **Output:** Two runs with inputs 75 and 45. An input of 60 is judged a pass because the operator is `>=`.
 
-```text
+```text wide-ok
 점수를 입력하세요: 75
 합격입니다.
 ```
 
-```text
+```text wide-ok
 점수를 입력하세요: 45
 불합격입니다.
 ```
@@ -105,7 +105,7 @@ else :
 
 **Code:** [Lab_Scholarship.py](Lab_Scholarship.py)
 
-```python
+```python wide-ok
 score = float(input("점수를 입력하세요."))
 
 if score > 90 :
@@ -122,13 +122,13 @@ else :
 
 **Output:** Two runs with inputs 95 and 80. The outputs mean "You passed.", "You can also receive a scholarship.", and a sigh.
 
-```text
+```text wide-ok
 점수를 입력하세요.95
 합격입니다.
 장학금도 받을 수 있습니다.
 ```
 
-```text
+```text wide-ok
 점수를 입력하세요.80
 에휴
 ```
@@ -153,9 +153,9 @@ if a  >= 10 and h >= 165 :
 else :
     print("no")
 
-# 10과 165를 변수에 담아서 if문에서 대치 가능
-# if문 속에 다시 if문이 종속될 수 있음
-#   ㄴ if( if( ~ ) else( ~ ) ) else ( ~ ) 구조
+# put 10 and 165 in variables and substitute them in the if statement
+# an if statement can be nested inside another if statement
+#   -> structure: if( if( ~ ) else( ~ ) ) else ( ~ )
 ```
 
 - **Input:** The age `a` is converted to an integer with `int()`, and the height `h` to a real number with `float()`.
@@ -226,7 +226,7 @@ no
 
 **Code:** [Lab_SubjectCutoff.py](Lab_SubjectCutoff.py)
 
-```python
+```python wide-ok
 kor = int(input("국어 점수: "))
 eng = int(input("영어 점수: "))
 his = int(input("한국사 점수: "))
@@ -234,13 +234,13 @@ se1 = int(input("선택과목1 점수: "))
 se2 = int(input("선택과목2 점수: "))
 ave = (kor + eng + his + se1 + se2) / 5
 
-if (kor < 40 or eng < 40 or his < 40 or se1 < 40 or se2 < 40):  #조건 뒤집어서 and 사용도 가능
+if (kor < 40 or eng < 40 or his < 40 or se1 < 40 or se2 < 40):  #the condition can be inverted and written with and instead
    print("과락")
 else:
    print("과락 아님")
 print("평균 점수: %f" %ave)
 
-#아니면 int(input(~)) 하나마다 if문으로 판별할수도 있음
+#or each int(input(~)) can be checked with its own if statement
 
 #if (kor < 40):
 #    print("과락")
@@ -269,7 +269,7 @@ print("평균 점수: %f" %ave)
 
 **Output:** The first run has every subject at 40 or above, and the second run has English at 35.
 
-```text
+```text wide-ok
 국어 점수: 50
 영어 점수: 60
 한국사 점수: 70
@@ -279,7 +279,7 @@ print("평균 점수: %f" %ave)
 평균 점수: 60.200000
 ```
 
-```text
+```text wide-ok
 국어 점수: 50
 영어 점수: 35
 한국사 점수: 70
@@ -301,7 +301,7 @@ The average in the first run is $(50 + 60 + 70 + 58 + 63) / 5 = 301 / 5 = 60.2$,
 
 **Code:** [Lab_CoinToss.py](Lab_CoinToss.py)
 
-```python
+```python wide-ok
 import random
 
 print("동전 던지기 게임을 시작합니다.")
@@ -324,14 +324,14 @@ print("게임이 종료되었습니다.")
 
 **Output:** Examples with input 1. The first result appears if `coin` was 1, and the second if it was 0. The program announces the start, asks which number came up, prints "Correct." or "Wrong.", and announces the end.
 
-```text
+```text wide-ok
 동전 던지기 게임을 시작합니다.
 나온 숫자는 0과 1 중 무엇일까요?1
 맞았습니다.
 게임이 종료되었습니다.
 ```
 
-```text
+```text wide-ok
 동전 던지기 게임을 시작합니다.
 나온 숫자는 0과 1 중 무엇일까요?1
 틀렸습니다.
@@ -342,12 +342,12 @@ print("게임이 종료되었습니다.")
 
 **Code:** [Lab_NumberGuess.py](Lab_NumberGuess.py)
 
-```python
+```python wide-ok
 import random
 val = random.randint(1,10)
 guess = int(input("정수를 입력하시오(0~10): "))
 
-if guess > val:  #조건식 괄호의 삽입여부는 상관없음
+if guess > val:  #parentheses around the condition are optional
     print("입력한 값보다 작습니다.")
 elif guess < val:
     print("입력한 값보다 큽니다.")
@@ -364,7 +364,7 @@ print("답은 %d입니다." %val)
 
 **Output:** An example with input 5 when `val` was 7. The output means "The answer is larger than your input." and "The answer is 7."
 
-```text
+```text wide-ok
 정수를 입력하시오(0~10): 5
 입력한 값보다 큽니다.
 답은 7입니다.
@@ -405,7 +405,7 @@ print("답은 %d입니다." %val)
 
 2. **Rewriting nested if statements:** Rewrite the following conditional statement as a single `if-else` statement that uses `and`.
 
-   ```python
+   ```python wide-ok
    if x > 0:
        if y > 0:
            print("1사분면")

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Define and call functions, and store their return values in variables or print them
@@ -89,19 +89,19 @@ python3 Lab_ModuleImport.py
 **Code:** [Lab_QuadraticFunction.py](Lab_QuadraticFunction.py)
 
 ```python
-#f(x)=a*x**2+b*x+c를 함수로 정의하기
+#define f(x)=a*x**2+b*x+c as a function
 
 def f(x):
     y=1*x**2+2*x+3
-    return y #리턴 안하면 그냥 사라짐
+    return y #if nothing is returned, the value just disappears
 
 ##main##
 x=10
-y=1*x**2+2*x+3 #함수 속의 y와 메인문의 y는 다름(지역변수이므로)
-f(x) #정의한 함수 이름을 적어주면 그냥 메인문에서 호출한 것이 됨
+y=1*x**2+2*x+3 #y inside the function and y in the main part are different (local variable)
+f(x) #writing just the function name here is a call from the main part
 z=f(x)
 
-#x를 따로 10이라고 정의하지 않고 그냥 f(10)으로 해도 됨
+#f(10) works without defining x as 10 separately
 
 print(y)
 print(1*x**2+2*x+3)
@@ -137,7 +137,7 @@ def f(x):
 ##main##
 x=10
 
-f(x) #그냥 이렇게 쓰면 print됨(리턴 여부와 관계 없음)
+f(x) #written like this, it is printed (regardless of return)
 ```
 
 - **Printing inside the function:** This `f` prints its result inside the function instead of returning it. So calling just `f(x)` makes 123 appear on the screen, as the comment says.
@@ -157,7 +157,7 @@ f(x) #그냥 이렇게 쓰면 print됨(리턴 여부와 관계 없음)
 ```python
 def f(x):
     y=1*x**2+2*x+3
-    return y,x #C언어는 리턴값 2개 이상이 불가능
+    return y,x #C cannot return two or more values
 
 ## main ##
 y, x = f(10)
@@ -185,8 +185,8 @@ print(z)'''
 
 def add(x : int,y : int) -> (int, int) :
 
-# def add(x,y): 도 가능
-# def add(x : int,y : int) -> int : 도 가능
+# def add(x,y): also works
+# def add(x : int,y : int) -> int : also works
 
     #x=int(input("x:"))
     #y=int(input("y:"))
@@ -198,7 +198,7 @@ def add(x : int,y : int) -> (int, int) :
 x=int(input("x:"))
 y=int(input("y:"))
 z,x=add(x,y)
-# z=add(x,y)로 받으면 z에 튜플 (합, x)가 저장된다(합만 받으려면 return z로 쓴다)
+# receiving with z=add(x,y) stores the tuple (sum, x) in z (use return z to get only the sum)
 print(z)
 print(x)
 ```
@@ -229,12 +229,12 @@ if (x < 0):
 print(x)'''
 
 
-def abs(x): # 절댓값 함수
+def abs(x): # absolute value function
     if (x < 0):
         x = -x
     return x
 
-def abs2(): # 값을 입력받아 abs(x)를 돌려서 출력하는 함수
+def abs2(): # function that reads a value, runs abs(x), and prints the result
     x = int(input("x:"))
     print(abs(x))
 
@@ -266,7 +266,7 @@ a=int(input('a:'))
 b=a**2
 print(b)
 '''
-def s(x): #함수를 꼭 활용하기 전 작성
+def s(x): #write the function before using it
     y=x**2
     return y
 
@@ -302,7 +302,7 @@ a:6
 
 **Code:** [Lab_CircleAreaReturn.py](Lab_CircleAreaReturn.py)
 
-```python
+```python wide-ok
 def calculate_area(radius):
     area=3.14*radius**2
     return area
@@ -319,7 +319,7 @@ print(area)
 
 **Output:** With radius 5. The prompt asks for the radius of the circle.
 
-```text
+```text wide-ok
 원의 반지름: 5
 78.5
 ```
@@ -328,7 +328,7 @@ print(area)
 
 **Code:** [Lab_CircleAreaGlobal.py](Lab_CircleAreaGlobal.py)
 
-```python
+```python wide-ok
 def calculate_area(radius):
     global area
     area = 3.14*radius**2
@@ -346,7 +346,7 @@ print(area)
 
 **Output:** With radius 5.
 
-```text
+```text wide-ok
 원의 반지름: 5
 78.5
 ```
@@ -356,7 +356,7 @@ print(area)
 **Code:** [Lab_GlobalConstant.py](Lab_GlobalConstant.py)
 
 ```python
-PI=3.14159265358979 #전역상수
+PI=3.14159265358979 #global constant
 
 def area_c(r):
     return PI*r**2
@@ -383,14 +383,14 @@ r:5
 
 **Code:** [Lab_SumAndAverageGlobal.py](Lab_SumAndAverageGlobal.py)
 
-```python
+```python wide-ok
 def sumandavg(a, b):
     global sum, avg
     sum=a+b
     avg=(a+b)/2
 
-sum=0 #주석처리해도 작동
-avg=0 #주석처리해도 작동
+sum=0 #works even if commented out
+avg=0 #works even if commented out
 a=50
 b=60
 
@@ -405,7 +405,7 @@ print("평균=", avg)
 
 **Output:** The labels mean "sum" and "average".
 
-```text
+```text wide-ok
 합= 110
 평균= 55.0
 ```
@@ -422,15 +422,15 @@ print("평균=", avg)
 
 **Code:** [Lab_DefaultArgument.py](Lab_DefaultArgument.py)
 
-```python
+```python wide-ok
 def greet(name, msg="별일없죠?"):
     print("안녕 ", name+', '+msg)
 
 greet("영희")
 
-#msg=" ~ "를 통해 디폴트 인수로 설정
-#따로 매개변수에 대한 인자를 주지 않아도
-#기본값을 출력함
+#msg=" ~ " sets a default argument
+#even if no argument is given for the parameter,
+#the default value is printed
 ```
 
 - **Default argument:** Writing `=value` after a parameter lets a call omit that argument, in which case the value is used. This is called a **default argument**. In `greet("영희")`, `msg` is omitted, so `"별일없죠?"` is used, as the comments explain.
@@ -439,7 +439,7 @@ greet("영희")
 
 **Output:** The default value is used for `msg`. The output means "Hi Younghee, how have you been?"
 
-```text
+```text wide-ok
 안녕  영희, 별일없죠?
 ```
 
@@ -455,11 +455,11 @@ def calc(x, y, z):
     print(y)
     print(z)
 
-#입력창에 calc(y=20, x=10, z=30)
-#calc(20, 10, 30)과 결과 비교
+#type calc(y=20, x=10, z=30) in the input window
+#compare the result with calc(20, 10, 30)
 
-#키워드 인수는 인수의 이름을
-#명시적으로 지정해서 전달하는 방법
+#a keyword argument is a way to pass
+#an argument by explicitly naming it
 
 ## main ##
 calc(y=20, x=10, z=30)
@@ -487,7 +487,7 @@ calc(20, 10, 30)
 
 **Code:** [Lab_Lambda.py](Lab_Lambda.py)
 
-```python
+```python wide-ok
 sum = lambda x, y: x+y;
 
 print("정수의 합: ", sum(10,20))
@@ -495,7 +495,7 @@ print("정수의 합: ", sum(20,20))
 
 #def sum_(x,y):
 #    return x+y
-#위 함수의 무명함수 버전
+#lambda version of the function above
 ```
 
 - **`lambda`:** `lambda parameters: expression` creates a nameless function that returns the value of one expression, that is, an **anonymous function**. It does in one line what `def sum_(x,y): return x+y` in the comment does.
@@ -504,7 +504,7 @@ print("정수의 합: ", sum(20,20))
 
 **Output:** The label means "sum of the integers".
 
-```text
+```text wide-ok
 정수의 합:  30
 정수의 합:  40
 ```
@@ -529,13 +529,13 @@ b=20
 Lab_AddMinusModule.add(a,b)
 Lab_AddMinusModule.minus(a,b)
 
-#모듈명이 Lab_AddMinusModule로 너무 길 때는
-#import Lab_AddMinusModule as t로 작성하면
-#t.add(a,b)처럼 사용할 수 있음
+#when the module name Lab_AddMinusModule is too long,
+#writing import Lab_AddMinusModule as t
+#lets you use it like t.add(a,b)
 
-#또는 from Lab_AddMinusModule import *로
-#작성하면 모듈명 빼고 그냥
-#add(a,b) 사용 가능하지만 이름이 겹칠 수 있으므로 가능하면 쓰지 않음
+#or from Lab_AddMinusModule import *
+#lets you use add(a,b) without the module name,
+#but names may collide, so avoid it when possible
 ```
 
 ```python

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. `if-else`문으로 조건식의 참과 거짓에 따라 두 블록 중 하나를 실행할 수 있다
@@ -39,15 +39,15 @@
 
 ```text
 Coursework/Lab04_Conditional-Statements/
-├── Lab-Explanation.ko.md     # 이 문서 (한국어)
-├── Lab-Explanation.md        # 이 문서 (영어)
-├── Lab_PassFail.py           # 2.1 합격 판별
-├── Lab_Scholarship.py        # 2.2 블록 안의 여러 문장
-├── Lab_AgeHeightCheck.py     # 3.1 and로 묶은 두 조건
-├── Lab_NestedCondition.py    # 3.2 기준값 변수와 중첩 if문
-├── Lab_SubjectCutoff.py      # 3.3 과락 판별
-├── Lab_CoinToss.py           # 4.1 동전 던지기 게임
-└── Lab_NumberGuess.py        # 4.2 숫자 맞히기
+├── Lab-Explanation.ko.md     # This document (Korean)
+├── Lab-Explanation.md        # This document (English)
+├── Lab_PassFail.py           # 2.1 Pass or fail
+├── Lab_Scholarship.py        # 2.2 Several statements in a block
+├── Lab_AgeHeightCheck.py     # 3.1 Two conditions joined by and
+├── Lab_NestedCondition.py    # 3.2 Threshold variables and nested if
+├── Lab_SubjectCutoff.py      # 3.3 Subject cutoff check
+├── Lab_CoinToss.py           # 4.1 Coin toss game
+└── Lab_NumberGuess.py        # 4.2 Number guessing
 ```
 
 *그림 1. 실습 4의 디렉토리 구성*
@@ -69,14 +69,14 @@ python3 Lab_PassFail.py
 
 **코드:** [Lab_PassFail.py](Lab_PassFail.py)
 
-```python
+```python wide-ok
 score = float(input("점수를 입력하세요: "))
 
 if score >= 60 :
     print("합격입니다.")
 
 # if (score >= 60) :
-# 괄호 삽입 가능
+# parentheses may be added
 
 else :
     print("불합격입니다.")
@@ -89,12 +89,12 @@ else :
 
 **실행 결과:** 75와 45를 입력한 두 번의 실행이다. 60을 입력하면 `>=`이므로 합격으로 판별된다.
 
-```text
+```text wide-ok
 점수를 입력하세요: 75
 합격입니다.
 ```
 
-```text
+```text wide-ok
 점수를 입력하세요: 45
 불합격입니다.
 ```
@@ -105,7 +105,7 @@ else :
 
 **코드:** [Lab_Scholarship.py](Lab_Scholarship.py)
 
-```python
+```python wide-ok
 score = float(input("점수를 입력하세요."))
 
 if score > 90 :
@@ -122,13 +122,13 @@ else :
 
 **실행 결과:** 95와 80을 입력한 두 번의 실행이다.
 
-```text
+```text wide-ok
 점수를 입력하세요.95
 합격입니다.
 장학금도 받을 수 있습니다.
 ```
 
-```text
+```text wide-ok
 점수를 입력하세요.80
 에휴
 ```
@@ -153,9 +153,9 @@ if a  >= 10 and h >= 165 :
 else :
     print("no")
 
-# 10과 165를 변수에 담아서 if문에서 대치 가능
-# if문 속에 다시 if문이 종속될 수 있음
-#   ㄴ if( if( ~ ) else( ~ ) ) else ( ~ ) 구조
+# put 10 and 165 in variables and substitute them in the if statement
+# an if statement can be nested inside another if statement
+#   -> structure: if( if( ~ ) else( ~ ) ) else ( ~ )
 ```
 
 - **입력:** 나이 `a`는 `int()`로 정수로, 키 `h`는 `float()`로 실수로 바꾼다.
@@ -226,7 +226,7 @@ no
 
 **코드:** [Lab_SubjectCutoff.py](Lab_SubjectCutoff.py)
 
-```python
+```python wide-ok
 kor = int(input("국어 점수: "))
 eng = int(input("영어 점수: "))
 his = int(input("한국사 점수: "))
@@ -234,13 +234,13 @@ se1 = int(input("선택과목1 점수: "))
 se2 = int(input("선택과목2 점수: "))
 ave = (kor + eng + his + se1 + se2) / 5
 
-if (kor < 40 or eng < 40 or his < 40 or se1 < 40 or se2 < 40):  #조건 뒤집어서 and 사용도 가능
+if (kor < 40 or eng < 40 or his < 40 or se1 < 40 or se2 < 40):  #the condition can be inverted and written with and instead
    print("과락")
 else:
    print("과락 아님")
 print("평균 점수: %f" %ave)
 
-#아니면 int(input(~)) 하나마다 if문으로 판별할수도 있음
+#or each int(input(~)) can be checked with its own if statement
 
 #if (kor < 40):
 #    print("과락")
@@ -269,7 +269,7 @@ print("평균 점수: %f" %ave)
 
 **실행 결과:** 첫 실행은 모든 과목이 40점 이상인 경우이고, 둘째 실행은 영어가 35점인 경우이다.
 
-```text
+```text wide-ok
 국어 점수: 50
 영어 점수: 60
 한국사 점수: 70
@@ -279,7 +279,7 @@ print("평균 점수: %f" %ave)
 평균 점수: 60.200000
 ```
 
-```text
+```text wide-ok
 국어 점수: 50
 영어 점수: 35
 한국사 점수: 70
@@ -301,7 +301,7 @@ print("평균 점수: %f" %ave)
 
 **코드:** [Lab_CoinToss.py](Lab_CoinToss.py)
 
-```python
+```python wide-ok
 import random
 
 print("동전 던지기 게임을 시작합니다.")
@@ -324,14 +324,14 @@ print("게임이 종료되었습니다.")
 
 **실행 결과:** 1을 입력했을 때의 예이다. `coin`이 1이었으면 첫 번째 결과가, 0이었으면 두 번째 결과가 나온다.
 
-```text
+```text wide-ok
 동전 던지기 게임을 시작합니다.
 나온 숫자는 0과 1 중 무엇일까요?1
 맞았습니다.
 게임이 종료되었습니다.
 ```
 
-```text
+```text wide-ok
 동전 던지기 게임을 시작합니다.
 나온 숫자는 0과 1 중 무엇일까요?1
 틀렸습니다.
@@ -342,12 +342,12 @@ print("게임이 종료되었습니다.")
 
 **코드:** [Lab_NumberGuess.py](Lab_NumberGuess.py)
 
-```python
+```python wide-ok
 import random
 val = random.randint(1,10)
 guess = int(input("정수를 입력하시오(0~10): "))
 
-if guess > val:  #조건식 괄호의 삽입여부는 상관없음
+if guess > val:  #parentheses around the condition are optional
     print("입력한 값보다 작습니다.")
 elif guess < val:
     print("입력한 값보다 큽니다.")
@@ -364,7 +364,7 @@ print("답은 %d입니다." %val)
 
 **실행 결과:** 5를 입력하고 `val`이 7이었을 때의 예이다.
 
-```text
+```text wide-ok
 정수를 입력하시오(0~10): 5
 입력한 값보다 큽니다.
 답은 7입니다.
@@ -405,7 +405,7 @@ print("답은 %d입니다." %val)
 
 2. **중첩 if문 바꾸기:** 다음 조건문을 `and`를 쓴 `if-else`문 하나로 바꾸어 쓰라.
 
-   ```python
+   ```python wide-ok
    if x > 0:
        if y > 0:
            print("1사분면")

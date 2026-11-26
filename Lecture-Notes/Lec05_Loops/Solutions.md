@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -77,7 +77,7 @@ for i in range(30):
 
 **Code:**
 
-```python
+```python wide-ok
 n = int(input("정수를 입력하시오: "))
 
 fact = 1
@@ -88,7 +88,7 @@ print(n, "!은", fact, "이다.")
 
 **Output:**
 
-```text
+```text wide-ok
 정수를 입력하시오: 10
 10 !은 3628800 이다.
 ```
@@ -103,7 +103,7 @@ When the input is 5, `fact` changes as follows.
 
 The spaces between `10` and `!은` and between `3628800` and `이다.` in the output appear because `print()` puts one space between values separated by commas ([Lecture 5, Section 2.2](Concepts_Lecture.md#22-using-the-loop-variable)). To print without these spaces as in the sample run, build a single string with string formatting (Lecture 3) and print it. The following code also handles the case where a negative number is entered.
 
-```python
+```python wide-ok
 n = int(input("정수를 입력하시오: "))
 
 if n < 0:
@@ -115,22 +115,22 @@ else:
     print("%d!은 %d이다." % (n, fact))
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 10
 10!은 3628800이다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 0
 0!은 1이다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: 30
 30!은 265252859812191058636308480000000이다.
 ```
 
-```text
+```text wide-ok
 정수를 입력하시오: -3
 음수의 팩토리얼은 정의되지 않는다.
 ```
@@ -159,7 +159,7 @@ else:
 
 **Code:**
 
-```python
+```python wide-ok
 dan = int(input("원하는 단은: "))
 i = 1
 
@@ -170,7 +170,7 @@ while i <= 9:
 
 **Output:**
 
-```text
+```text wide-ok
 원하는 단은: 9
 9*1=9
 9*2=18

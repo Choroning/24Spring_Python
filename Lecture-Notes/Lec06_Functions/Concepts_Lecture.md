@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Explain the concept and advantages of functions, and define and call functions with the `def` statement
@@ -130,7 +130,7 @@ A function name should describe what the function does. The Python style guide P
 
 The following program defines and calls a function `print_address()` that prints three lines of an address.
 
-```python
+```python wide-ok
 def print_address():
     print("1 Jongno-gu, Seoul")
     print("7F, Python Building")
@@ -139,7 +139,7 @@ def print_address():
 print_address()
 ```
 
-```text
+```text wide-ok
 1 Jongno-gu, Seoul
 7F, Python Building
 Gildong Hong
@@ -162,7 +162,7 @@ sequenceDiagram
 
 A defined function can be called as many times as desired. The following example calls the same function three times.
 
-```python
+```python wide-ok
 def print_address():
     print("1 Jongno-gu, Seoul")
     print("7F, Python Building")
@@ -173,7 +173,7 @@ print_address()
 print_address()
 ```
 
-```text
+```text wide-ok
 1 Jongno-gu, Seoul
 7F, Python Building
 Gildong Hong
@@ -215,7 +215,7 @@ When line 1 is executed, the `def` statement on line 3 has not been executed yet
 
 Code that repeats the same computation and output can be grouped into a function. The following program prints the sum and average of 50 and 60 twice.
 
-```python
+```python wide-ok
 print("sum =", 50+60)
 print("average =", (50+60)/2)
 print("sum =", 50+60)
@@ -224,7 +224,7 @@ print("average =", (50+60)/2)
 
 Moving the two repeated statements into the body of a function `sumandavg()` gives the same output with two function calls.
 
-```python
+```python wide-ok
 def sumandavg():
     print("sum =", 50+60)
     print("average =", (50+60)/2)
@@ -235,7 +235,7 @@ sumandavg()
 
 Both programs print the following.
 
-```text
+```text wide-ok
 sum = 110
 average = 55.0
 sum = 110
@@ -248,7 +248,7 @@ The result of the division operator `/` is always a floating-point number, so th
 
 What a function does can be conveyed by its name and by comments, but Python provides a separate way to attach a description to the function itself. If a string literal is placed on the line right after the `def` statement, that is, as the first statement of the body, the string becomes the function's **docstring**. The docstring is stored in the `__doc__` attribute of the function object, and the built-in function `help()` reads and shows it. It is usually enclosed in three quotes (Lecture 3, Section 2.2) so that it can span several lines.
 
-```pycon
+```pycon wide-ok
 >>> def area(w, h):
 ...     """직사각형의 넓이를 반환한다.
 ...
@@ -282,7 +282,7 @@ A comment (Lecture 2, Section 12) is an explanation for people reading the code 
 
 Values (information) can be passed to a function. A value placed inside the parentheses and passed when calling a function is called an **argument**, also known as an **actual parameter**. A variable written inside the parentheses of the function definition to receive the passed value is called a **parameter**.
 
-```python
+```python wide-ok
 def print_address(name):
     print("1 Jongno-gu, Seoul")
     print("7F, Python Building")
@@ -291,7 +291,7 @@ def print_address(name):
 print_address("Gildong Hong")
 ```
 
-```text
+```text wide-ok
 1 Jongno-gu, Seoul
 7F, Python Building
 Gildong Hong
@@ -305,7 +305,7 @@ When `print_address("Gildong Hong")` is called, the argument `"Gildong Hong"` is
 
 Giving `sumandavg()` of Section 2.4 the parameters `a` and `b` lets it compute the sum and average of any two numbers.
 
-```python
+```python wide-ok
 def sumandavg(a, b):
     print("sum =", a+b)
     print("average =", (a+b)/2)
@@ -316,7 +316,7 @@ sumandavg(a, b)
 sumandavg(70, 80)
 ```
 
-```text
+```text wide-ok
 sum = 110
 average = 55.0
 sum = 150
@@ -380,7 +380,7 @@ When `calculate_area(5.0)` is called, 5.0 is assigned to `radius`, $3.14 \times 
 
 A return value can be used directly as part of another computation. The following function `avg()` returns the average of two numbers, and the caller passes that value to `print()`.
 
-```python
+```python wide-ok
 def avg(a, b):
     return (a+b)/2
 
@@ -390,14 +390,14 @@ print("sum =", a + b)
 print("average =", avg(a, b))
 ```
 
-```text
+```text wide-ok
 sum = 110
 average = 55.0
 ```
 
 A function without a `return` statement, or with a bare `return` and no value, returns the special value `None` [2]. `None` is a Python value that represents the absence of a value.
 
-```python
+```python wide-ok
 def say_hello():
     print("Hello")
 
@@ -405,7 +405,7 @@ result = say_hello()
 print(result)
 ```
 
-```text
+```text wide-ok
 Hello
 None
 ```
@@ -487,7 +487,7 @@ print(power(10, 2))
 
 A Python function can return two or more values. Write the values after `return` separated by commas, and receive them on the calling side with the same number of variables.
 
-```python
+```python wide-ok
 def sumandavg(a, b):
     sum = a+b
     avg = (a+b)/2
@@ -506,7 +506,7 @@ print("sum =", sum2)
 print("average =", avg2)
 ```
 
-```text
+```text wide-ok
 sum = 110
 average = 55.0
 sum = 150
@@ -572,7 +572,7 @@ flowchart TB
 
 A local variable can be used only inside its function. In the following code, the local variables are the parameter `radius` and `result`, which is assigned inside the function.
 
-```python
+```python wide-ok
 def calculate_area(radius):
     result = 3.14 * radius**2
     return result
@@ -582,7 +582,7 @@ area = calculate_area(r)
 print(result)
 ```
 
-```text
+```text wide-ok
 Radius of the circle: 10
 Traceback (most recent call last):
   File "area.py", line 7, in <module>
@@ -597,7 +597,7 @@ NameError: name 'result' is not defined
 
 A global variable can be used anywhere. In the following code, `r` is a global variable assigned outside the function, and the function `calculate_area()` takes no parameters and computes by reading the value of the global variable `r`.
 
-```python
+```python wide-ok
 def calculate_area():
     result = 3.14 * r**2
     return result
@@ -607,7 +607,7 @@ area = calculate_area()
 print(area)
 ```
 
-```text
+```text wide-ok
 Radius of the circle: 10
 314.0
 ```
@@ -620,7 +620,7 @@ When looking up the name `r` inside the function, there is no local variable `r`
 
 Writing the following in an attempt to store a computed value in a global variable inside a function gives an unexpected result.
 
-```python
+```python wide-ok
 def calculate_area(radius):
     area = 3.14 * radius**2   # meant to store the result in the global area
     return
@@ -631,7 +631,7 @@ calculate_area(r)
 print(area)
 ```
 
-```text
+```text wide-ok
 Radius of the circle: 10
 0
 ```
@@ -640,7 +640,7 @@ Radius of the circle: 10
 
 To store a value in a global variable inside a function, the **`global` statement** must declare that the name is a global variable.
 
-```python
+```python wide-ok
 def calculate_area(radius):
     global area
     area = 3.14 * radius**2
@@ -652,7 +652,7 @@ calculate_area(r)
 print(area)
 ```
 
-```text
+```text wide-ok
 Radius of the circle: 10
 314.0
 ```
@@ -661,7 +661,7 @@ With `global area`, the `area` inside the function refers to the global variable
 
 Even with the same name, a variable inside a function and a variable outside it are separate. In the following example, the two variables `a`, `b` inside the function and the two variables `a`, `b` outside it are different variables.
 
-```python
+```python wide-ok
 def avg():
     a=0
     b=0
@@ -673,7 +673,7 @@ print("average =", avg())
 print("sum =", a + b)
 ```
 
-```text
+```text wide-ok
 average = 0.0
 sum = 140
 ```
@@ -682,7 +682,7 @@ sum = 140
 
 Even when values are passed as arguments in the call, as below, the results of operations on `a` and `b` inside the function do not affect `a` and `b` outside the function.
 
-```python
+```python wide-ok
 def avg(a, b):
     a= a + 10
     b= b + 10
@@ -694,7 +694,7 @@ print("average =", avg(a, b))
 print("sum =", a + b)
 ```
 
-```text
+```text wide-ok
 average = 65.0
 sum = 110
 ```
@@ -703,7 +703,7 @@ In the call, the values 50 and 60 of the global variables `a` and `b` are assign
 
 In a second example as well, the values computed inside the function do not affect the outside.
 
-```python
+```python wide-ok
 def sumandavg(a, b):
     sum = a+b
     avg = (a+b)/2
@@ -717,14 +717,14 @@ print("sum =", sum)
 print("average =", avg)
 ```
 
-```text
+```text wide-ok
 sum = 0
 average = 0
 ```
 
 `sum` and `avg` inside the function are assigned values, so they are local variables. The 110 and 55.0 computed by the function disappear when the function ends, and the global variables `sum` and `avg` remain 0. Putting the `global` keyword before the variables makes the results appear outside the function. Several names can be declared at once, separated by commas.
 
-```python
+```python wide-ok
 def sumandavg(a, b):
     global sum, avg
     sum = a+b
@@ -739,7 +739,7 @@ print("sum =", sum)
 print("average =", avg)
 ```
 
-```text
+```text wide-ok
 sum = 110
 average = 55.0
 ```
@@ -807,7 +807,7 @@ A function can also be defined inside the body of another function. Such a funct
 
 This order is the LEGB rule introduced by its initials in the box at the end of Section 5.4. The following program places the same name `x` in three scopes.
 
-```python
+```python wide-ok
 x = "전역"
 
 def outer():
@@ -823,7 +823,7 @@ print("모듈:", x)
 print("내장:", len("abc"))
 ```
 
-```text
+```text wide-ok
 inner: 지역
 outer: 바깥 함수
 모듈: 전역
@@ -892,7 +892,7 @@ This traceback is the result of running the file with the `nonlocal count` line 
 
 In Python, the parameters of a function can have default values. This is called a **default argument**. If the argument corresponding to that parameter is omitted in a call, the default value is used.
 
-```python
+```python wide-ok
 def greet(name, msg="How have you been?"):
     print("Hello ", name + ', ' + msg)
 
@@ -900,7 +900,7 @@ greet("Younghee")
 greet("Cheolsu", "How are you doing?")
 ```
 
-```text
+```text wide-ok
 Hello  Younghee, How have you been?
 Hello  Cheolsu, How are you doing?
 ```
@@ -947,7 +947,7 @@ Keyword arguments make the meaning of each value visible in the call of a functi
 
 A default value is not created anew every time the function is called. It is evaluated **only once**, when the `def` statement runs and the function is created, and stored in the function object, and all later calls use the same value [2]. If the default value is an immutable object, such as a number or a string, the difference does not show, but if it is a mutable object (Lecture 3, Section 1.3), such as a list, the contents changed by an earlier call remain in the next call.
 
-```python
+```python wide-ok
 def add_item(item, basket=[]):
     basket.append(item)
     return basket
@@ -959,7 +959,7 @@ print(add_item("감"))
 print(add_item.__defaults__)
 ```
 
-```text
+```text wide-ok
 ['사과']
 ['사과', '배']
 ['포도', '귤']
@@ -969,7 +969,7 @@ print(add_item.__defaults__)
 
 The second call is easily expected to put only `배` (pear) into an empty basket, but it gave `['사과', '배']`. Tracing the object that the parameter `basket` refers to in each call reveals the cause.
 
-```text
+```text wide-ok
 def runs:                 default storage ──→ [ ]          one list is created and stored
 add_item("사과")          basket ──→ ['사과']              appended to the default list
 add_item("배")            basket ──→ ['사과', '배']        appended to the same list again
@@ -983,7 +983,7 @@ In the three calls that omit the argument, `basket` refers to the single list cr
 
 When a new list is needed on every call, use `None` as the default value, check in the body whether it is `None`, and create a new list at that point [2].
 
-```python
+```python wide-ok
 def add_item(item, basket=None):
     if basket is None:
         basket = []
@@ -994,7 +994,7 @@ print(add_item("사과"))
 print(add_item("배"))
 ```
 
-```text
+```text wide-ok
 ['사과']
 ['배']
 ```
@@ -1005,7 +1005,7 @@ print(add_item("배"))
 
 Just as `print()` accepts any number of arguments, a function that accepts an unspecified number of arguments can be defined. Putting `*` before a parameter name bundles the remaining positional arguments into a tuple (Lecture 7) that goes into that parameter, and putting `**` bundles the remaining keyword arguments into a dictionary (Lecture 7) of `name: value` pairs [2]. The names `*args` and `**kwargs` are often used by convention, but any names may be used.
 
-```pycon
+```pycon wide-ok
 >>> def total(*nums):
 ...     print(type(nums), nums)
 ...     s = 0
@@ -1077,14 +1077,14 @@ lambda argument1, argument2: expression
 - **Arguments:** Written after `lambda`, separated by commas; they correspond to the parameters of the function.
 - **Expression:** The single expression after the colon is the body of the function. The value of this expression is returned automatically, so `return` is not written. The body can contain only one expression, not statements such as `if` or `for` statements.
 
-```python
+```python wide-ok
 sum = lambda x, y: x+y
 
 print( "Sum of the integers : ", sum( 10, 20 ))
 print( "Sum of the integers : ", sum( 20, 20 ))
 ```
 
-```text
+```text wide-ok
 Sum of the integers :  30
 Sum of the integers :  40
 ```
@@ -1218,7 +1218,7 @@ The top-level code of a module is executed when it is imported. If one wants to 
 
 `calc_mod.py`:
 
-```python
+```python wide-ok
 print("top-level code of calc_mod is running")
 
 def add(a, b):
@@ -1244,14 +1244,14 @@ print(calc_mod.__name__)
 
 Running the module directly with `python calc_mod.py` gives the following.
 
-```text
+```text wide-ok
 top-level code of calc_mod is running
 test run only when executed directly: 5
 ```
 
 Running the program that imports the module with `python use_calc.py` gives the following.
 
-```text
+```text wide-ok
 top-level code of calc_mod is running
 30
 200

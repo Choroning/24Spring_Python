@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Explain why repetition structures are needed and distinguish count-controlled loops from condition-controlled loops
@@ -68,7 +68,7 @@
 
 Suppose an important guest visits a company and a welcome message must be shown 5 times on a large electronic display. With the syntax covered so far, the only way is to copy the same `print()` statement and paste it into 5 lines.
 
-```python
+```python wide-ok
 print("Welcome to our company!")
 print("Welcome to our company!")
 print("Welcome to our company!")
@@ -76,7 +76,7 @@ print("Welcome to our company!")
 print("Welcome to our company!")
 ```
 
-```text
+```text wide-ok
 Welcome to our company!
 Welcome to our company!
 Welcome to our company!
@@ -86,7 +86,7 @@ Welcome to our company!
 
 This works for 5 times, but printing the message 1000 times would require pasting the same line 1000 times. The program becomes needlessly long, the number of pasted lines is easy to get wrong, and changing the message means editing all 1000 lines. In such cases a **repetition structure** is used. The following two lines print the welcome message 1000 times.
 
-```python
+```python wide-ok
 for i in range(1000):
     print("Welcome to our company!")
 ```
@@ -125,12 +125,12 @@ for variable in sequence:
 
 After `in` comes a collection whose elements are arranged in order, such as a list (Lecture 3), that is, a **sequence**. More generally, any **iterable**, an object that can hand out its elements one at a time, can be used [2]. The following program executes the body as many times as the list `[1, 2, 3, 4, 5]` has elements, that is, 5 times.
 
-```python
+```python wide-ok
 for i in [1, 2, 3, 4, 5]:          # the header must end with a colon (:)
     print("Welcome to our company!")  # the body must be indented
 ```
 
-```text
+```text wide-ok
 Welcome to our company!
 Welcome to our company!
 Welcome to our company!
@@ -213,13 +213,13 @@ for i in [1, 2, 3, 4, 5]:
 
 The loop variable does not disappear after the loop ends; it keeps the value assigned last.
 
-```python
+```python wide-ok
 for i in [1, 2, 3]:
     print("in the loop:", i)
 print("after the loop:", i)
 ```
 
-```text
+```text wide-ok
 in the loop: 1
 in the loop: 2
 in the loop: 3
@@ -243,12 +243,12 @@ for variable in range(stop):
 
 `range(stop)` produces the integers from 0 to (stop - 1) in order. A loop of the form above therefore executes exactly stop times when the stop is positive, and never when the stop is 0 or less. The following program assigns 0, 1, 2, 3, 4 produced by `range(5)` to `i` in turn and executes the body 5 times.
 
-```python
+```python wide-ok
 for i in range(5):
     print("Welcome to our company!")
 ```
 
-```text
+```text wide-ok
 Welcome to our company!
 Welcome to our company!
 Welcome to our company!
@@ -522,7 +522,7 @@ A typical use of loops is to collect values one after another into a single resu
 
 To compute the sum from 1 to $n$, initialize an accumulator for the sum to 0 and add the value of the loop variable on each iteration.
 
-```python
+```python wide-ok
 n = 10
 total = 0                    # an additive accumulator starts at 0
 for i in range(1, n+1):
@@ -530,7 +530,7 @@ for i in range(1, n+1):
 print("Sum:", total)
 ```
 
-```text
+```text wide-ok
 Sum: 55
 ```
 
@@ -569,7 +569,7 @@ print(product)
 
 Besides sums and products, accumulators are used to remember the number of elements that satisfy a condition or the largest value seen so far. The following program finds both the number of scores of 80 or more and the highest score in a list of scores.
 
-```python
+```python wide-ok
 scores = [72, 95, 88, 61, 95]
 count = 0
 best = scores[0]
@@ -581,7 +581,7 @@ for s in scores:
 print("80점 이상:", count, "최고점:", best)
 ```
 
-```text
+```text wide-ok
 80점 이상: 3 최고점: 95
 ```
 
@@ -641,7 +641,7 @@ The `while` statement checks the condition **before** executing the body. Theref
 
 Figure 4 likens the `while` statement to a loop road. The child starts with `response = "아니"` ("no") and checks the condition `response == "아니"` at the entrance of the loop road. If the condition is true, the child goes once around the loop, asking the mother "엄마, 다 됐어?" ("Mom, is it ready?") with `input()`, changes `response` to the mother's answer, and comes back to the entrance. When the answer is no longer "아니" and the condition becomes false, the child leaves the loop road and arrives at `print("먹자")` ("Let us eat").
 
-```python
+```python wide-ok
 response = "no"
 while response == "no":
     response = input("Mom, is it ready? ")
@@ -650,7 +650,7 @@ print("Let us eat")
 
 The following is the result when "no" is entered twice and then "yes" is entered.
 
-```text
+```text wide-ok
 Mom, is it ready? no
 Mom, is it ready? no
 Mom, is it ready? yes
@@ -673,14 +673,14 @@ flowchart TD
 
 Suppose a user enters a password and the program checks whether it is correct. It is impossible to know in advance after how many attempts the user will enter the correct password, so the number of iterations cannot be fixed. The `while` statement is used in such cases.
 
-```python
+```python wide-ok
 password = ""
 while password != "pythonisfun":
     password = input("Enter the password: ")
 print("Login successful")
 ```
 
-```text
+```text wide-ok
 Enter the password: idontknow
 Enter the password: 12345678
 Enter the password: password
@@ -694,7 +694,7 @@ The initial value of `password`, the empty string `""`, differs from the correct
 
 The `while` statement can also repeat while counting. A variable that counts iterations in this way is called a **counter**. The following program computes the sum from 1 to 10 with the `while` statement.
 
-```python
+```python wide-ok
 count = 1
 sum = 0
 while count <= 10:
@@ -703,7 +703,7 @@ while count <= 10:
 print("The sum is", sum)
 ```
 
-```text
+```text wide-ok
 The sum is 55
 ```
 
@@ -745,7 +745,7 @@ This program never changes `count` in the body, so the condition `count <= 5` st
 
 Conversely, one can create an infinite loop on purpose and end the repetition from inside the body. Write `True`, which is always true, as the condition, and leave the loop with the `break` statement (Section 9.1) when the ending condition is met. The following program reads integers until 0 is entered and computes their total.
 
-```python
+```python wide-ok
 total = 0
 while True:                          # the condition is always true
     n = int(input("Integer (0 to stop): "))
@@ -755,7 +755,7 @@ while True:                          # the condition is always true
 print("Total:", total)
 ```
 
-```text
+```text wide-ok
 Integer (0 to stop): 3
 Integer (0 to stop): 5
 Integer (0 to stop): -2
@@ -769,7 +769,7 @@ This approach is useful when the value needed to decide whether to stop is read 
 
 A `while` statement suits cases in which the number of iterations cannot be known in advance. Finding the sum of the digits of an integer is an example. Even without knowing how many digits there are, using the facts that the remainder `n % 10` is the units digit and the quotient `n // 10` is the number with the units digit removed (Lecture 2, Section 10), the units digits can be peeled off and added one at a time until the number becomes 0.
 
-```python
+```python wide-ok
 n = 1234
 total = 0
 while n > 0:
@@ -780,7 +780,7 @@ while n > 0:
 print("자릿수의 합:", total)
 ```
 
-```text
+```text wide-ok
 4 4 123
 3 7 12
 2 9 1
@@ -958,7 +958,7 @@ Only when `i` is 5 is `continue` executed, which skips `print(i)` and moves dire
 
 Python's `for` and `while` statements can have an `else` clause. The `else` clause is executed only when the loop ends normally without being stopped by `break` [2]. It is useful for handling the case where a search for a desired value ends without finding it.
 
-```python
+```python wide-ok
 for n in [3, 5, 7]:
     if n % 2 == 0:
         print("even number found:", n)
@@ -967,7 +967,7 @@ else:
     print("no even number")
 ```
 
-```text
+```text wide-ok
 no even number
 ```
 
@@ -1008,7 +1008,7 @@ for n in [9, 7]:
 
 The `else` clause of a `while` statement follows the same rule. It runs when the loop ends because the condition becomes false, and does not run when the loop is left with `break` [2]. The following program accepts a password up to three times.
 
-```python
+```python wide-ok
 attempts = 0
 while attempts < 3:
     pw = input("비밀번호: ")
@@ -1021,14 +1021,14 @@ else:
 print("시도 횟수:", attempts)
 ```
 
-```text
+```text wide-ok
 비밀번호: aaa
 비밀번호: 1234
 로그인 성공
 시도 횟수: 2
 ```
 
-```text
+```text wide-ok
 비밀번호: a
 비밀번호: b
 비밀번호: c
@@ -1210,7 +1210,7 @@ When the inner loop sets `found` to `True` and leaves, the body of the outer loo
 
 8. **Tracing the else clause:** Write the output of the following program. How does the output change if `nums` is changed to `[4, 6, 9]`?
 
-   ```python
+   ```python wide-ok
    nums = [4, 6, 8]
    for x in nums:
        if x % 2 == 1:

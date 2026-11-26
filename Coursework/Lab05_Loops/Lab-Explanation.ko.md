@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. `for`문으로 리스트와 `range()`가 만드는 정수열을 차례로 순회할 수 있다
@@ -46,19 +46,19 @@
 
 ```text
 Coursework/Lab05_Loops/
-├── Lab-Explanation.ko.md          # 이 문서 (한국어)
-├── Lab-Explanation.md             # 이 문서 (영어)
-├── Lab_ForList.py                 # 2.1 리스트를 순회하는 for문
-├── Lab_ForRangeIndex.py           # 2.2 range()와 인덱스
-├── Lab_RangeStep.py               # 2.3 시작값, 종료값, 증가값
-├── Lab_RangeCountdown.py          # 2.4 거꾸로 세기
-├── Lab_RangeAndListIteration.py   # 2.5 range()와 리스트의 비교
-├── Lab_SumToN.py                  # 3.1 1부터 n까지의 합
-├── Lab_DigitSum.py                # 3.2 각 자리 숫자의 합
-├── Lab_TurtleCircles.py           # 3.3 터틀 그래픽으로 원 반복하기
-├── Lab_PasswordCheck.py           # 4.1 암호 확인
-├── Lab_WhileSumToN.py             # 4.2 while문으로 구하는 누적 합
-├── Lab_ForToWhile.py              # 4.3 for문을 while문으로 바꾸기
+├── Lab-Explanation.ko.md          # This document (Korean)
+├── Lab-Explanation.md             # This document (English)
+├── Lab_ForList.py                 # 2.1 A for statement over a list
+├── Lab_ForRangeIndex.py           # 2.2 range() and indices
+├── Lab_RangeStep.py               # 2.3 Start, stop, and step
+├── Lab_RangeCountdown.py          # 2.4 Counting down
+├── Lab_RangeAndListIteration.py   # 2.5 Comparing range() and a list
+├── Lab_SumToN.py                  # 3.1 The sum from 1 to n
+├── Lab_DigitSum.py                # 3.2 The sum of the digits
+├── Lab_TurtleCircles.py           # 3.3 Repeating circles with turtle graphics
+├── Lab_PasswordCheck.py           # 4.1 Password check
+├── Lab_WhileSumToN.py             # 4.2 A running sum with a while statement
+├── Lab_ForToWhile.py              # 4.3 Converting a for statement to a while statement
 ├── Lab_Break.py                   # 5.1 break
 └── Lab_Continue.py                # 5.2 continue
 ```
@@ -141,7 +141,7 @@ for i in range(4):
     print(i)
 a="*"*5
 print(a)
-for j in range(0,4,1): #0 시작, 3까지, 1씩 증가
+for j in range(0,4,1): #start at 0, up to 3, step 1
     print(j)
 ```
 
@@ -194,7 +194,7 @@ for i in range(10, 1, -1):
 
 ```python
 #for i in _____: => _____; range(s, stop, increase), list
-#배웠던 내용 리뷰
+#review of what we learned
 
 for i in range(0,10,1):
     print(i)
@@ -223,12 +223,12 @@ for i in range(0,10,1):
 
 **코드:** [Lab_SumToN.py](Lab_SumToN.py)
 
-```python
+```python wide-ok
 n = int(input("정수를 입력하시오: "))
 
 plus = 0
 for i in range(1, n+1):
-    plus = plus + i  #입력한 값(n)까지의 합 구하기
+    plus = plus + i  #sum up to the entered value (n)
 
 print(n, "까지의 양의 정수를 모두 더하면", plus, "이다.")
 ```
@@ -240,7 +240,7 @@ print(n, "까지의 양의 정수를 모두 더하면", plus, "이다.")
 
 **실행 결과:** 10을 입력한 경우이다.
 
-```text
+```text wide-ok
 정수를 입력하시오: 10
 10 까지의 양의 정수를 모두 더하면 55 이다.
 ```
@@ -251,7 +251,7 @@ print(n, "까지의 양의 정수를 모두 더하면", plus, "이다.")
 
 **코드:** [Lab_DigitSum.py](Lab_DigitSum.py)
 
-```python
+```python wide-ok
 num = int(input("네 자리 숫자를 입력하세요: "))
 
 #S1 = num // 1000
@@ -265,8 +265,8 @@ num = int(input("네 자리 숫자를 입력하세요: "))
 
 nums = 0
 for i in [3, 2, 1, 0]:
-    S1 = num // (10 ** i)  # 10의 i제곱 자리의 숫자
-    num -= S1 * (10 ** i)  # 그 자리의 값을 빼서 아래 자리만 남김
+    S1 = num // (10 ** i)  # digit at the 10^i place
+    num -= S1 * (10 ** i)  # subtract that digit so only the lower places remain
     nums += S1
 
 print("각 자리 숫자의 합:", nums)
@@ -290,12 +290,12 @@ print("각 자리 숫자의 합:", nums)
 
 **실행 결과:** 1234와 9075를 입력한 두 번의 실행이다. $9 + 0 + 7 + 5 = 21$이다.
 
-```text
+```text wide-ok
 네 자리 숫자를 입력하세요: 1234
 각 자리 숫자의 합: 10
 ```
 
-```text
+```text wide-ok
 네 자리 숫자를 입력하세요: 9075
 각 자리 숫자의 합: 21
 ```
@@ -331,7 +331,7 @@ for count in range(12):
 
 **코드:** [Lab_PasswordCheck.py](Lab_PasswordCheck.py)
 
-```python
+```python wide-ok
 password = ""
 while password != "pythonisfun":
     password = input("암호를 입력하시오: ")
@@ -344,7 +344,7 @@ print("로그인 성공")
 
 **실행 결과:** 틀린 암호 세 개를 입력한 뒤 올바른 암호를 입력한 경우이다.
 
-```text
+```text wide-ok
 암호를 입력하시오: idontknow
 암호를 입력하시오: 12345678
 암호를 입력하시오: password
@@ -356,7 +356,7 @@ print("로그인 성공")
 
 **코드:** [Lab_WhileSumToN.py](Lab_WhileSumToN.py)
 
-```python
+```python wide-ok
 n = int(input("정수를 입력하시오: "))
 Sum = 0
 
@@ -378,7 +378,7 @@ while (i <= n):
 
 **실행 결과:** 5를 입력한 경우이다. 두 줄씩 `i`와 누적 합이며, 마지막 합 15는 $5 \times 6 / 2$와 같다.
 
-```text
+```text wide-ok
 정수를 입력하시오: 5
 0
 0
@@ -402,10 +402,10 @@ while (i <= n):
 
 ```python
 #sum = 0
-#for i in range(1,11,1):  <- 1부터 11보다 작은 때까지 1씩 증가(1~10)
+#for i in range(1,11,1):  <- from 1 while less than 11, step 1 (1~10)
 #   sum = sum + i
 
-#while문으로 바꾸기
+#rewrite with a while statement
 
 Sum = 0
 i = 1
@@ -462,7 +462,7 @@ End of Program
 
 ```python
 for i in range(10):
-    if i == 5: continue  # i가 5일 때 다음 문장을 실행하지 않고 넘어감
+    if i == 5: continue  # when i is 5, skip the rest of the body and move on
     print(i)
 print("End of Program")
 ```

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-11-27
 
 Exercises 1-4 ask for programs written with loops, and Exercises 5-6 ask for rewriting one kind of loop as the other.
 
@@ -48,7 +48,7 @@ Exercises 1-4 ask for programs written with loops, and Exercises 5-6 ask for rew
 
 **Sample Run:**
 
-```text
+```text wide-ok
 정수를 입력하시오: 10
 10!은 3628800이다.
 ```
@@ -65,7 +65,7 @@ Exercises 1-4 ask for programs written with loops, and Exercises 5-6 ask for rew
 
 **Sample Run:**
 
-```text
+```text wide-ok
 원하는 단은: 9
 9*1=9
 9*2=18

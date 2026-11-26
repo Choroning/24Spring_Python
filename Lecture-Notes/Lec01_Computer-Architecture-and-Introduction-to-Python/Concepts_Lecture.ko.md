@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 폰 노이만 구조의 구성 요소와 프로그램 내장 방식을 설명할 수 있다
@@ -248,11 +248,11 @@ graph TD
 거꾸로 10진수를 2진수로 바꿀 때는 몫이 0이 될 때까지 2로 나누기를 되풀이하고, 나머지를 마지막에 구한 것부터 거꾸로 읽는다. 각 나머지는 그 단계의 수가 짝수인지 홀수인지, 곧 가장 낮은 자리의 비트를 알려 주고, 2로 나누는 것은 2진수를 한 자리 오른쪽으로 미는 것과 같기 때문이다.
 
 ```text
-13 ÷ 2 = 6  나머지 1   → 2^0 자리
- 6 ÷ 2 = 3  나머지 0   → 2^1 자리
- 3 ÷ 2 = 1  나머지 1   → 2^2 자리
- 1 ÷ 2 = 0  나머지 1   → 2^3 자리
-나머지를 아래에서 위로 읽으면 1101
+13 ÷ 2 = 6  remainder 1   → 2^0 place
+ 6 ÷ 2 = 3  remainder 0   → 2^1 place
+ 3 ÷ 2 = 1  remainder 1   → 2^2 place
+ 1 ÷ 2 = 0  remainder 1   → 2^3 place
+Reading the remainders from bottom to top gives 1101
 ```
 
 *그림 5. 10진수 13을 2진수로 바꾸는 반복 나눗셈*
@@ -299,7 +299,7 @@ TypeError: can only concatenate str (not "int") to str
 
 파이썬 3의 문자열(3강)은 유니코드 문자의 나열이다. `ord()`는 문자 하나의 번호를, `chr()`는 번호에 해당하는 문자를 돌려준다.
 
-```pycon
+```pycon wide-ok
 >>> ord("A")
 65
 >>> ord("a")
@@ -440,28 +440,28 @@ dis.dis("c = a + b")
 
 두 단계를 거친다는 사실은 오류가 언제 발견되는지에서 드러난다. 다음 두 파일은 둘째 줄에만 잘못이 있다.
 
-```python
-# check1.py: 둘째 줄의 괄호를 닫지 않음
+```python wide-ok
+# check1.py: the parenthesis on the second line is not closed
 print("첫째 줄")
 print("둘째 줄"
 ```
 
-```python
-# check2.py: 둘째 줄의 이름을 잘못 씀
+```python wide-ok
+# check2.py: the name on the second line is misspelled
 print("첫째 줄")
 print(totl)
 ```
 
 두 파일의 내용을 인터프리터에 표준 입력으로 넘겨 실행하면(`python3 < check1.py`) 각각 다음이 출력된다. IDLE이나 `python3 check1.py`로 실행하면 `<stdin>` 자리에 소스 파일의 경로가 표시되고, 두 번째 파일의 트레이스백에는 오류가 난 줄의 코드도 함께 표시된다.
 
-```text
+```text wide-ok
   File "<stdin>", line 2
     print("둘째 줄"
          ^
 SyntaxError: '(' was never closed
 ```
 
-```text
+```text wide-ok
 첫째 줄
 Traceback (most recent call last):
   File "<stdin>", line 2, in <module>
@@ -666,7 +666,7 @@ NameError: name 'totl' is not defined
 
 10. **오류의 종류:** 다음 파일을 실행하면 무엇이 출력되는가? 셋째 줄이 `print(total`로 괄호를 닫지 않은 것이라면 결과가 어떻게 달라지는가?
 
-    ```python
+    ```python wide-ok
     print("시작")
     total = 10
     print(totl)

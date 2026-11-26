@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Explain the relationship among programs, programming languages, and translator programs
@@ -100,12 +100,12 @@ Python is widely used as a first programming language because of the following f
 
 The following code shows how easy the syntax is. Even someone seeing it for the first time can guess that it prints that there is an apple if an apple is in the list of fruits.
 
-```python
+```python wide-ok
 if "apple" in ["strawberry", "banana", "grape", "apple"]:
     print("There is an apple")
 ```
 
-```text
+```text wide-ok
 There is an apple
 ```
 
@@ -185,7 +185,7 @@ Hello World!
 
 When `print()` receives several values separated by commas, it prints them one after another on the screen. The following is an example run in the interactive mode.
 
-```pycon
+```pycon wide-ok
 >>> print("The result is", 2*7, "units.")
 The result is 14 units.
 ```
@@ -250,7 +250,7 @@ On macOS, use the Command key instead of Ctrl. Figure 6 shows the following thre
 
 *Figure 6. An editor window opened by choosing New File from the File menu of the IDLE shell*
 
-```python
+```python wide-ok
 print("My favorite food is pizza!")
 print("pizza"*10)
 print("yum"*10)
@@ -262,7 +262,7 @@ Saving this code as `test.py` and choosing [Run] → [Run Module] displays a `RE
 
 *Figure 7. The result printed in the shell window by choosing Run Module from the Run menu of the editor window*
 
-```text
+```text wide-ok
 My favorite food is pizza!
 pizzapizzapizzapizzapizzapizzapizzapizzapizzapizza
 yumyumyumyumyumyumyumyumyumyum
@@ -460,8 +460,8 @@ The swap on line 9 is explained by the assignment rule of Section 7.1, namely th
 
 ```text
 Before:                  a = 1, b = 2
-① Compute right side:    (b, a) → (2, 1)
-② Store on the left:     a ← 2, b ← 1
+(1) Compute right side:  (b, a) → (2, 1)
+(2) Store on the left:   a ← 2, b ← 1
 After:                   a = 2, b = 1
 ```
 
@@ -596,14 +596,14 @@ The `~~~^~~` marker, shown in tracebacks from Python 3.11 on, points to the posi
 
 Like the work order of Section 1.1, a program that reads two integers from the user and prints their sum is as follows.
 
-```python
+```python wide-ok
 x = int(input("Enter the first integer: "))
 y = int(input("Enter the second integer: "))
 sum = x + y
 print("The sum of", x, "and", y, "is", sum)
 ```
 
-```text
+```text wide-ok
 Enter the first integer: 300
 Enter the second integer: 400
 The sum of 300 and 400 is 700
@@ -634,13 +634,13 @@ If `int()` is removed and the lines are written as `x = input(...)` and `y = inp
 
 For a value made of letters, such as a name, the string returned by `input()` is stored in a variable as is.
 
-```python
+```python wide-ok
 name = input("Enter your name: ")
 print("Nice to meet you,", name)
 print("Welcome to Python.")
 ```
 
-```text
+```text wide-ok
 Enter your name: Hong Gildong
 Nice to meet you, Hong Gildong
 Welcome to Python.
@@ -656,14 +656,14 @@ The string `"Hong Gildong"` entered by the user goes into the box named `name`, 
 
 Using the quotient operator `//` and the remainder operator `%` together gives both the quotient and the remainder of a division.
 
-```python
+```python wide-ok
 p = int(input("Enter the numerator: "))
 q = int(input("Enter the denominator: "))
 print("Quotient =", p // q)
 print("Remainder =", p % q)
 ```
 
-```text
+```text wide-ok
 Enter the numerator: 7
 Enter the denominator: 4
 Quotient = 1
@@ -674,12 +674,12 @@ Since 7 = 4 × 1 + 3, the quotient is 1 and the remainder is 3. The remainder op
 
 **Distinguishing even and odd numbers.** The remainder of an integer divided by 2 is 0 if the integer is even and 1 if it is odd.
 
-```python
+```python wide-ok
 number = int(input("Enter an integer: "))
 print(number % 2)
 ```
 
-```text
+```text wide-ok
 Enter an integer: 28
 0
 ```
@@ -754,7 +754,7 @@ A **compound assignment operator** is an operator, such as `+=`, that combines t
 
 Other arithmetic operators have compound assignment operators of the same form, such as `//=` and `**=`. The following program increases the value of `x` by 2 and then decreases it by 2 again.
 
-```python
+```python wide-ok
 x = 1000
 print("Initial x =", x)
 x += 2
@@ -763,7 +763,7 @@ x -= 2
 print("After x -= 2, x =", x)
 ```
 
-```text
+```text wide-ok
 Initial x = 1000
 After x += 2, x = 1002
 After x -= 2, x = 1000
@@ -781,14 +781,14 @@ After x -= 2, x = 1000
 
 A **comment** is like an explanatory note attached to source code. A comment explains what the program does and does not affect the result of the program. In Python, everything from `#` to the end of the line is a comment. A comment can take up a whole line or follow a statement.
 
-```python
+```python wide-ok
 # Read a Fahrenheit temperature from the user.
 ftemp = int(input("Fahrenheit: "))
 ctemp = (ftemp - 32.0) * 5.0 / 9.0   # Fahrenheit -> Celsius
 print("Celsius:", ctemp)             # print the Celsius temperature
 ```
 
-```text
+```text wide-ok
 Fahrenheit: 90
 Celsius: 32.22222222222222
 ```

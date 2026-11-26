@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 리스트의 요소를 인덱스로 읽고 바꾸며, `append()`, `insert()`, `remove()`, `del`, `pop()`, `index()`를 사용할 수 있다
@@ -59,30 +59,30 @@
 
 ```text
 Coursework/Lab07_Lists-and-Dictionaries/
-├── Lab-Explanation.ko.md              # 이 문서 (한국어)
-├── Lab-Explanation.md                 # 이 문서 (영어)
-├── Lab_ListType.py                    # 2.1 리스트의 자료형
-├── Lab_ListOperations.py              # 2.2 요소의 변경, 추가, 삭제와 탐색
-├── Lab_IndexSearch.py                 # 2.3 인덱스 찾기의 세 방법
-├── Lab_MinIndex.py                    # 2.4 가장 작은 값의 인덱스
-├── Lab_ListArgument.py                # 3.1 함수 안에서 바꾼 리스트
-├── Lab_ModifyListInFunction.py        # 3.2 요소를 바꾸는 두 방법
-├── Lab_AverageWithFunctions.py        # 3.3 함수로 나눈 평균 계산
-├── Lab_BubbleSort.py                  # 4.1 버블 정렬
-├── Lab_ListComprehension.py           # 4.2 리스트 컴프리헨션
-├── Lab_GlobalVariableAssignment.py    # 5.1 global 선언 없이 전역 변수에 대입하기
-├── Lab_LocalShadowing.py              # 5.2 지역 변수가 전역 변수를 가리는 경우
-├── Lab_GlobalList.py                  # 5.3 전역 리스트의 변경
-├── Lab_ListOfLists.py                 # 6.1 리스트를 요소로 갖는 리스트
-├── Lab_ListRepetition.py              # 6.2 리스트의 반복과 접합
-├── Lab_TwoDimensionalList.py          # 6.3 2차원 리스트 채우기
-├── Lab_ListCopy.py                    # 6.4 대입과 복사
-├── Lab_PhoneBook.py                   # 7.1 전화번호부
-├── Lab_ItemLookup.py                  # 7.2 물건 개수 조회
-├── Lab_DictionaryBasics.py            # 7.3 값의 조회, 변경, 추가, 삭제
-├── Lab_DictionaryMethods.py           # 7.4 딕셔너리의 메서드
-├── Lab_DiceCounters.py                # 8.1 변수 여섯 개로 세기
-└── Lab_DiceList.py                    # 8.2 리스트로 세기
+├── Lab-Explanation.ko.md              # This document (Korean)
+├── Lab-Explanation.md                 # This document (English)
+├── Lab_ListType.py                    # 2.1 The type of a list
+├── Lab_ListOperations.py              # 2.2 Changing, adding, deleting, and searching elements
+├── Lab_IndexSearch.py                 # 2.3 Three ways to find an index
+├── Lab_MinIndex.py                    # 2.4 The index of the smallest value
+├── Lab_ListArgument.py                # 3.1 A list changed inside a function
+├── Lab_ModifyListInFunction.py        # 3.2 Two ways to change an element
+├── Lab_AverageWithFunctions.py        # 3.3 An average computed with functions
+├── Lab_BubbleSort.py                  # 4.1 Bubble sort
+├── Lab_ListComprehension.py           # 4.2 List comprehensions
+├── Lab_GlobalVariableAssignment.py    # 5.1 Assigning to a global variable without global
+├── Lab_LocalShadowing.py              # 5.2 A local variable hiding a global variable
+├── Lab_GlobalList.py                  # 5.3 Changing a global list
+├── Lab_ListOfLists.py                 # 6.1 A list whose elements are lists
+├── Lab_ListRepetition.py              # 6.2 Repeating and concatenating lists
+├── Lab_TwoDimensionalList.py          # 6.3 Filling a 2D list
+├── Lab_ListCopy.py                    # 6.4 Assignment and copying
+├── Lab_PhoneBook.py                   # 7.1 A phone book
+├── Lab_ItemLookup.py                  # 7.2 Looking up an item count
+├── Lab_DictionaryBasics.py            # 7.3 Looking up, changing, adding, and deleting values
+├── Lab_DictionaryMethods.py           # 7.4 Dictionary methods
+├── Lab_DiceCounters.py                # 8.1 Counting with six variables
+└── Lab_DiceList.py                    # 8.2 Counting with a list
 ```
 
 *그림 1. 실습 7의 디렉토리 구성*
@@ -105,7 +105,7 @@ python3 Lab_ListOperations.py
 **코드:** [Lab_ListType.py](Lab_ListType.py)
 
 ```python
-#<class 'list'>라고 출력되는 것들
+#things that print as <class 'list'>
 a=[]
 print(type(a))
 
@@ -115,8 +115,8 @@ print(type(b))
 c=[1,2,'4']
 print(type(c))
 
-d=[1,2,3,c] #c가 존재하므로 오류 발생 X
-print(type(d)) #리스트 안에 리스트가 존재할 수 있음
+d=[1,2,3,c] #no error because c exists
+print(type(d)) #a list can contain a list
 ```
 
 - **리스트를 만드는 방법:** 빈 대괄호 `[]`와 `list()`는 모두 빈 리스트를 만든다. `type()`은 값의 자료형을 돌려주므로 네 줄 모두 `<class 'list'>`가 출력된다.
@@ -136,50 +136,50 @@ print(type(d)) #리스트 안에 리스트가 존재할 수 있음
 
 **코드:** [Lab_ListOperations.py](Lab_ListOperations.py)
 
-```python
-#리스트 항목 변경법
+```python wide-ok
+#how to change list items
 print("리스트 항목 변경법")
 heroes=["아이언맨","토르"]
 print(heroes)
 
-#변경
+#change
 print("\n변경")
 heroes[1]="닥터 스트레인지"
 print(heroes)
 
-#추가
+#add
 print("\n추가")
 heroes.append("스파이더맨")
-heroes.insert(2, "배트맨") #위치(인덱스) 지정
+heroes.insert(2, "배트맨") #specify a position (index)
 print(heroes)
 
-#삭제
+#delete
 print("\n삭제")
 heroes.remove("닥터 스트레인지")
-del heroes[0] #위치(인덱스) 지정
+del heroes[0] #specify a position (index)
 print(heroes)
 
-#pop은 리스트에서 마지막 항목을 삭제함
+#pop deletes the last item of the list
 print("\npop 활용")
 heroes9=["아이언맨","토르","헐크","스칼렛 위치"]
 last_hero=heroes9.pop()
 print(last_hero)
 
-#조건문 활용 예
+#example using a conditional
 print("\n조건문 활용 예")
 if "슈퍼맨" in heroes:
     heroes.remove("슈퍼맨")
 
-#탐색
+#search
 heroes8=["아이언맨","토르","헐크","스칼렛 위치"]
 print(heroes8.index("헐크"))
 
-#index를 직접 구현
+#implement index directly
 for i in range (len(heroes8)):
     if "헐크" in heroes8[i]:
         print("인덱스: ", i)
 
-#입력받은 데이터의 인덱스 출력
+#print the index of the entered data
 heroes7=["아이언맨","토르","헐크","스칼렛 위치"]
 ans=input("찾고자 하는 데이터: ")
 for i in range(len(heroes7)):
@@ -196,7 +196,7 @@ for i in range(len(heroes7)):
 
 **실행 결과:** 마지막 입력에 `토르`를 입력한 경우이다. 각 단계의 제목은 순서대로 "리스트 항목 변경법", "변경", "추가", "삭제", "pop 활용", "조건문 활용 예"이다.
 
-```text
+```text wide-ok
 리스트 항목 변경법
 ['아이언맨', '토르']
 
@@ -225,7 +225,7 @@ pop 활용
 
 **코드:** [Lab_IndexSearch.py](Lab_IndexSearch.py)
 
-```python
+```python wide-ok
 def index_(list_, g):
     f_index=0
     for i in range(len(h)):
@@ -242,8 +242,8 @@ for i in range(len(h)):
 print(index_(h,g))
 print(h.index(g))
 
-#수식에 따라 "헐"이 두개일때 모두 출력하거나
-#마지막 값만 출력하게 됨
+#depending on the expression, prints both "헐" entries
+#or prints only the last value
 ```
 
 - **반복문으로 모두 출력:** 메인 부분의 반복문은 `g`와 같은 요소를 만날 때마다 인덱스를 출력하므로 같은 값이 여러 번 있으면 모든 위치가 나온다.
@@ -252,7 +252,7 @@ print(h.index(g))
 
 **실행 결과:** `헐`을 입력한 경우이다. `"헐"`은 인덱스 2와 4에 있으므로 반복문은 2와 4를, `index_`는 4를, `index()`는 2를 출력한다.
 
-```text
+```text wide-ok
 i:헐
 2
 4
@@ -270,7 +270,7 @@ i:헐
 list_=[1, 3, 67, 8, 3, 5, -1, 3, -9, 10]
 temp=list_[0]
 
-#가장 작은 값의 인덱스 구하기
+#find the index of the smallest value
 min=0
 for i in range (len(list_)):
     if list_[i] < temp:
@@ -303,11 +303,11 @@ min index:  8
 **코드:** [Lab_ListArgument.py](Lab_ListArgument.py)
 
 ```python
-# 리턴받지 않고 하는 함수
+# a function that does not return
 def f_c(list_):
     list_[0]=100
 
-def f_c2(list_): # 이렇게 작성하지 않음.
+def f_c2(list_): # not written this way.
     list_a[0]=1
 
 ##main##
@@ -341,7 +341,7 @@ print(values)
 func2(values)
 print(values)
 
-# 또는
+# or
 
 def func1(list):
     return 99
@@ -377,13 +377,13 @@ for i in range(5):
     num.append(int(input(":")))
 
 sum_=0
-for j in num: #num 리스트의 원소 중 하나가 들어감
+for j in num: #one element of the num list is assigned
     sum_ += j
 
 avg = sum_ / 5
 print(avg)
 '''
-#위 코드를 함수를 이용하여 작성
+#write the code above using a function
 
 num=[]
 def insert_():
@@ -438,7 +438,7 @@ for i in range (0, 5, 1):
 
 print(datalist)
 
-for j in range(len(datalist)-1): # 비효율적인 방법
+for j in range(len(datalist)-1): # inefficient method
     for i in range(len(datalist)-1):
         if datalist[i] > datalist[i+1]:
             temp=datalist[i]
@@ -473,24 +473,24 @@ print(datalist)
 **코드:** [Lab_ListComprehension.py](Lab_ListComprehension.py)
 
 ```python
-# 예시1
+# example 1
 s=[]
 for x in range(10):
     s.append(x**2)
 print(s)
 
-ss=[x**2 for x in range(10)] # 함축
+ss=[x**2 for x in range(10)] # comprehension
 print(ss)
 
 
-# 예시2
+# example 2
 sss=[]
 for x in range(10):
     if x%2==0:
         sss.append(x**2)
 print(sss)
 
-ssss=[x**2 for x in range(10) if x%2==0] # 함축
+ssss=[x**2 for x in range(10) if x%2==0] # comprehension
 print(ssss)
 ```
 
@@ -528,7 +528,7 @@ def modify_global():
 def access_global():
     print("Accessing global variable:", global_var)
 
-# 함수 실행
+# run the function
 access_global()
 try:
     modify_global()
@@ -567,7 +567,7 @@ def access_global():
     global_var = 200
     print("Accessing global variable:",global_var)
 
-# 함수 실행
+# run the function
 access_global()
 try:
     modify_global()
@@ -604,7 +604,7 @@ def modify_global_list():
 def access_global_list():
     print("Accessing global variable:", global_list)
 
-# 함수 실행
+# run the function
 access_global_list()
 modify_global_list()
 access_global_list()
@@ -637,10 +637,10 @@ Accessing global variable: [1, 2, 3, 4, 5, 6, 7]
 s=[]
 s.append([1,2,3,4])
 s.append([1,2,3,4])
-s.append([5,6,7]) #열의 개수가 달라지면?
+s.append([5,6,7]) #what if the number of columns differs?
 print(s)
 print(len(s))
-print(len(s[0])) #열의 개수
+print(len(s[0])) #number of columns
 ```
 
 - **2차원 리스트:** 리스트를 요소로 갖는 리스트를 행과 열의 표처럼 쓸 수 있다. `s[i]`가 `i`번째 행이고 `s[i][j]`가 그 행의 `j`번째 요소이다.
@@ -682,7 +682,7 @@ print(c)
 
 **코드:** [Lab_TwoDimensionalList.py](Lab_TwoDimensionalList.py)
 
-```python
+```python wide-ok
 rows = 3
 cols = 5
 
@@ -690,7 +690,7 @@ s = []
 for row in range(rows):
     s += [[0]*cols]
 #for i in range(r):
-#    s.append([0]*5) 도 가능
+#    s.append([0]*5) also works
 
 print("s =", s)
 
@@ -698,9 +698,9 @@ for i in range(rows):
     for j in range(cols):
         data=int(input("추가할 값을 입력하세요:"))
         s[i][j] = data
-#자동으로 0~14로 채우려면
+#to fill automatically with 0~14
 #s[i][j]=n
-#n+=1 을 for i, for j 안에 채우면 됨
+#put n+=1 inside both for i and for j
 
 print("s =", s)
 ```
@@ -711,7 +711,7 @@ print("s =", s)
 
 **실행 결과:** 0부터 14까지를 차례로 입력한 경우이며, 15번의 입력 줄은 앞의 두 줄과 마지막 줄만 보이고 가운데를 생략했다.
 
-```text
+```text wide-ok
 s = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
 추가할 값을 입력하세요:0
 추가할 값을 입력하세요:1
@@ -733,22 +733,22 @@ a[3]=1000
 print(a)
 print(b)
 
-#리스트를 이렇게 복사하고 바꾸면
+#if you copy the list like this and change it,
 # a=[1,2,3,1000]
 # b=[1,2,3,4]
-#로 출력될 것이라고 예상할 수도 있지만
-# a와 b가 같은 리스트 객체를 가리키므로 b도 [1,2,3,1000]으로 출력된다
+#you might expect that to print,
+# but a and b point to the same list object, so b is also printed as [1,2,3,1000]
 
 b[3]=4
 print(a)
 print(b)
 
-#따라서 복사할 때
+#so when copying
 c=list(b)
 b[3]=10
 print(b)
 print(c)
-#이렇게 복사해야 바뀐 값까지 복사되지 않음
+#copy it like this so the changed value is not copied too
 ```
 
 - **대입은 복사가 아니다:** `b=a`는 리스트를 복사하지 않고, `b`가 `a`와 같은 리스트 객체를 가리키게 한다. 두 이름이 한 객체의 **별칭(alias)** 이 되므로 `a[3]`을 바꾸면 `b`에서도 바뀐 값이 보이고, `b[3]=4`로 되돌리면 `a`도 함께 되돌아간다.
@@ -778,7 +778,7 @@ print(c)
 
 **코드:** [Lab_PhoneBook.py](Lab_PhoneBook.py)
 
-```python
+```python wide-ok
 pb = {}
 pb["홍길동"] = "010-1234-5678"
 print("1: ", pb)
@@ -806,7 +806,7 @@ print(dict['Age'])
 
 **실행 결과:**
 
-```text
+```text wide-ok
 1:  {'홍길동': '010-1234-5678'}
 2:  {'홍길동': '010-1234-5678', '강감찬': '010-1234-5679'}
 3:  010-1234-5679
@@ -822,7 +822,7 @@ print(dict['Age'])
 
 **코드:** [Lab_ItemLookup.py](Lab_ItemLookup.py)
 
-```python
+```python wide-ok
 items = {"커피음료": 7, "펜": 3, "종이컵": 2, "우유": 1, "콜라": 4, "책": 5}
 
 item = input("물건의 이름을 입력하시오: ")
@@ -833,7 +833,7 @@ print(items[item])
 
 **실행 결과:** `펜`을 입력한 경우이다.
 
-```text
+```text wide-ok
 물건의 이름을 입력하시오: 펜
 3
 ```
@@ -854,20 +854,20 @@ person = {
 print(person["name"])
 print(person["age"])
 
-# 값 변경
+# change a value
 person["age"] = 31
 print(person["age"])
 
-# 새로운 키-값 쌍 추가
+# add a new key-value pair
 person["job"] = "Developer"
 print(person)
 
-#키-값 쌍 삭제
+#delete a key-value pair
 del person["city"]
 print(person)
 
-# 키를 인덱스처럼 사용할 수 있는 것이
-# 리스트와의 큰 차이
+# being able to use a key like an index
+# is the big difference from a list
 ```
 
 - **여러 줄로 쓰기:** 키-값 쌍이 많으면 한 줄에 하나씩 쓰며, 마지막 쌍 뒤의 쉼표는 있어도 된다.
@@ -906,7 +906,7 @@ items = person.items()
 print(items)
 
 name = person.get("name")
-# person["name"] 도 가능!
+# person["name"] also works!
 print(name)
 
 person.update({"age": 31, "job": "Developer"})
@@ -937,8 +937,8 @@ John
 
 **코드:** [Lab_DiceCounters.py](Lab_DiceCounters.py)
 
-```python
-#주사위 1000번 던져서 각 숫자가 나올 확률 (1)
+```python wide-ok
+#probability of each number when a die is thrown 1000 times (1)
 import random
 
 pro1 = 0
@@ -978,7 +978,7 @@ print("주사위가 6인 확률은 ", pro6 / 1000)
 
 **실행 결과:** 한 번의 실행 예이다.
 
-```text
+```text wide-ok
 주사위가 1인 확률은  0.181
 주사위가 2인 확률은  0.168
 주사위가 3인 확률은  0.182
@@ -993,8 +993,8 @@ print("주사위가 6인 확률은 ", pro6 / 1000)
 
 **코드:** [Lab_DiceList.py](Lab_DiceList.py)
 
-```python
-#주사위 1000번 던져서 각 숫자가 나올 확률 (2)
+```python wide-ok
+#probability of each number when a die is thrown 1000 times (2)
 import random
 
 pro_=[0]*6
@@ -1012,7 +1012,7 @@ for i in range(6):
 
 **실행 결과:** 한 번의 실행 예이다. 8.1절의 출력과 달리 `print()`에 숫자를 따로 넘기므로 숫자 뒤에 공백이 있다.
 
-```text
+```text wide-ok
 주사위가 1 인 확률은 0.154
 주사위가 2 인 확률은 0.165
 주사위가 3 인 확률은 0.177

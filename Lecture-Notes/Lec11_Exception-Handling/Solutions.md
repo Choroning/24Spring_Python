@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -35,7 +35,7 @@
 
 **(3) The fixed code:** Wrap only the part that interprets one person's score in `try`, and use a substitute string on `ValueError`. This is "recover with a substitute value" of Table 2 ([Lecture 11, Section 2.6](Concepts_Lecture.md#26-what-a-handler-can-do)).
 
-```python
+```python wide-ok
 def letter(score):
     if score >= 90:
         return "A"
@@ -60,7 +60,7 @@ for line in summary(data):
 
 **Output:**
 
-```text
+```text wide-ok
 Kim: A
 Lee: B
 Park: 점수 오류('7O')
@@ -84,7 +84,7 @@ Park: 점수 오류('7O')
 
 **Code:**
 
-```python
+```python wide-ok
 def read_int(prompt, low, high):
     while True:
         text = input(prompt)
@@ -104,7 +104,7 @@ print("입력한 월:", month)
 
 **Output:** The result of entering `삼월`, `13`, and `3` in turn.
 
-```text
+```text wide-ok
 월을 입력하시오 (1~12): 삼월
 정수를 입력해야 한다: '삼월'
 월을 입력하시오 (1~12): 13
@@ -130,7 +130,7 @@ print("입력한 월:", month)
 
 **Output:**
 
-```text
+```text wide-ok
 가 나 마 바
 25
 가 다 바
@@ -167,7 +167,7 @@ zero
 
 **Code:**
 
-```python
+```python wide-ok
 def calc(expr):
     try:
         a, op, b = expr.split()
@@ -194,7 +194,7 @@ for e in ["3 + 4", "10 / 4", "1 / 0", "2 ^ 3", "abc * 2", "1 +"]:
 
 **Output:**
 
-```text
+```text wide-ok
 3 + 4 => 7.0
 10 / 4 => 2.5
 1 / 0 => 오류: 0으로 나눌 수 없다
@@ -222,7 +222,7 @@ abc * 2 => 오류: could not convert string to float: 'abc'
 
 **Code:**
 
-```python
+```python wide-ok
 from pathlib import Path
 
 def total_of_files(paths):
@@ -273,7 +273,7 @@ print(total_of_files(["a.txt", "nothing.txt", "b.txt"]))
 
 **Code:**
 
-```python
+```python wide-ok
 class ValidationError(Exception):
     def __init__(self, field, message):
         super().__init__(field + ": " + message)
@@ -308,7 +308,7 @@ for s in tests:
 
 **Output:**
 
-```text
+```text wide-ok
 {'name': 'Kim', 'age': 20} -> 통과
 {'name': '', 'age': 20} -> 빈 칸: name
 {'name': 'Lee', 'age': 200} -> 검증 실패: age: 값 200, 허용 범위 0~150
@@ -332,7 +332,7 @@ for s in tests:
 
 **Code:**
 
-```python
+```python wide-ok
 class ConfigError(Exception):
     pass
 
@@ -363,7 +363,7 @@ for text in ["host = example.com\nport = 8080", "host = a\nport = eighty", "host
 
 **Output:**
 
-```text
+```text wide-ok
 ('example.com', 8080)
 설정 오류: port는 정수여야 한다: 'eighty' | 원인: ValueError
 설정 오류: port 설정이 없다 | 원인: KeyError
@@ -389,7 +389,7 @@ for text in ["host = example.com\nport = 8080", "host = a\nport = eighty", "host
 
 **Code:**
 
-```python
+```python wide-ok
 class Transaction:
     def __init__(self, data):
         self.data = data
@@ -424,7 +424,7 @@ print(balances)
 
 **Output:**
 
-```text
+```text wide-ok
 [70, 80]
 롤백: ValueError
 이체 실패: 잔액 부족

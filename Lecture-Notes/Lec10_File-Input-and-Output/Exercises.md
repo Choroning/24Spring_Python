@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 Exercise 1 computes byte counts under different encodings, and Exercises 2-5 read and write text files. Exercise 6 identifies the kind of a file in binary mode, and Exercises 7 and 8 work with CSV and JSON files. Unless stated otherwise, every text file is written and read in UTF-8.
 
@@ -31,7 +31,7 @@ Exercise 1 computes byte counts under different encodings, and Exercises 2-5 rea
 
 **Sample Run:**
 
-```text
+```text wide-ok
 Python: 문자 6, UTF-8 6바이트, cp949 6바이트
 파이썬: 문자 3, UTF-8 9바이트, cp949 6바이트
 Py파이썬3: 문자 6, UTF-8 12바이트, cp949 9바이트
@@ -51,7 +51,7 @@ ed 95 9c 0xd55c
 
 Save the following four lines (the third line is blank) to `notes.txt`, and then call the function.
 
-```text
+```text wide-ok
 파일은 바이트의 나열이다
 텍스트 파일은 인코딩을 따른다
 
@@ -74,7 +74,7 @@ with 문은 파일을 닫는다
 
 **Problem:** Read `scores.txt`, in which each line holds `name score`, and write the number of people, the average, and the person with the highest score to `result.txt`. Skip blank lines and lines starting with `#` (comments). Write the result file with the `file` parameter of `print()`, and write the average to two decimal places. The program first creates `scores.txt` with the following contents.
 
-```text
+```text wide-ok
 # 이름 점수
 Kim 85
 Lee 92
@@ -86,7 +86,7 @@ Choi 90
 
 **Sample Run:** The result of printing the contents of `result.txt`.
 
-```text
+```text wide-ok
 인원: 4
 평균: 86.25
 최고: Lee 92
@@ -106,7 +106,7 @@ Call `log()` three times and then print the contents of the log file.
 
 **Sample Run:** The result of the first run when no log file exists.
 
-```text
+```text wide-ok
 [001] 프로그램 시작
 [002] 파일 3개 처리
 [003] 프로그램 종료
@@ -128,7 +128,7 @@ Save `사과`, `배`, `포도` to `v1.txt`, `사과`, `배`, `귤`, `포도` to 
 
 **Sample Run:**
 
-```text
+```text wide-ok
 (3, '포도', '귤')
 None
 (3, '포도', '')
@@ -154,7 +154,7 @@ Create the following six files and identify each. `a.png` is the PNG signature f
 
 **Sample Run:**
 
-```text
+```text wide-ok
 a.png PNG 그림
 b.txt UTF-8 텍스트 (BOM)
 c.txt ASCII 텍스트
@@ -206,13 +206,13 @@ Load the settings and print them, increase `volume` by 1, append `"보고서" + 
 
 **Sample Run:** The results of the first run, when no settings file exists, and of the second run.
 
-```text
+```text wide-ok
 불러온 설정: {'user': 'guest', 'volume': 5, 'recent': []}
 저장한 설정: {'user': 'guest', 'volume': 6, 'recent': ['보고서6.txt']}
 기본값: {'user': 'guest', 'volume': 5, 'recent': []}
 ```
 
-```text
+```text wide-ok
 불러온 설정: {'user': 'guest', 'volume': 6, 'recent': ['보고서6.txt']}
 저장한 설정: {'user': 'guest', 'volume': 7, 'recent': ['보고서6.txt', '보고서7.txt']}
 기본값: {'user': 'guest', 'volume': 5, 'recent': []}

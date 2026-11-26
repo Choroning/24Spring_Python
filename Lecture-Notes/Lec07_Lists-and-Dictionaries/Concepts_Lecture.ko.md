@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 리스트를 만들고 인덱싱, 슬라이싱, 메서드로 요소를 조회, 추가, 변경, 삭제할 수 있다
@@ -93,12 +93,12 @@
 리스트는 대괄호 `[` `]` 안에 값을 쉼표로 구분하여 나열해서 만든다. 이 기본 문법과 `append()`, 인덱스를 이용한 접근은 [3강 8절](../Lec03_Data-Types/Concepts_Lecture.ko.md#8-리스트)에서 처음 소개하였다.
 
 ```python
-리스트 = [값1, 값2, ...]
+list_name = [value1, value2, ...]
 ```
 
 예를 들어 영웅 네 명을 적은 체크리스트와 학생 10명의 점수는 각각 다음과 같은 리스트 하나로 저장할 수 있다.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "토르", "헐크", "스칼렛 위치"]
 scores = [32, 56, 64, 72, 12, 37, 98, 77, 59, 69]
 print(heroes)
@@ -106,7 +106,7 @@ print(scores)
 print(type(scores))
 ```
 
-```text
+```text wide-ok
 ['아이언맨', '토르', '헐크', '스칼렛 위치']
 [32, 56, 64, 72, 12, 37, 98, 77, 59, 69]
 <class 'list'>
@@ -119,10 +119,10 @@ print(type(scores))
 리스트는 여러 방법으로 만든다. 요소가 하나도 없는 **빈 리스트(empty list)** 는 `[]`이나 `list()`로 만들고, 요소의 자료형은 서로 달라도 된다. 리스트 자체도 하나의 값이므로 다른 리스트의 요소가 될 수 있으며, 이런 리스트를 **중첩 리스트(nested list)** 라고 한다.
 
 ```python
-list1 = []                      # 빈 리스트
-list2 = list()                  # list 클래스로 만든 빈 리스트
-list3 = [12, "dog", 180.14]     # 자료형이 서로 다른 요소
-list4 = [["Seoul", 10], ["Paris", 12], ["London", 50]]   # 중첩 리스트
+list1 = []                      # empty list
+list2 = list()                  # empty list made by the list class
+list3 = [12, "dog", 180.14]     # elements of different types
+list4 = [["Seoul", 10], ["Paris", 12], ["London", 50]]   # nested list
 print(list1, list2)
 print(list3)
 print(list4[1])
@@ -153,8 +153,8 @@ Paris
 
 객체에 속한 메서드를 사용할 때는 객체의 이름 뒤에 점(`.`)을 찍고 메서드 이름을 쓴다. 이 표기를 **점 표기법(dot notation)** 이라고 한다.
 
-```python
-heroes.append("아이언맨")      # heroes 객체의 append 메서드를 호출한다
+```python wide-ok
+heroes.append("아이언맨")      # calls the append method of the heroes object
 ```
 
 `len(heroes)`처럼 괄호 안에 객체를 넘기는 **내장 함수(built-in function)** 와 `heroes.append(...)`처럼 점 뒤에 쓰는 메서드는 구별해야 한다. 내장 함수는 여러 자료형에 공통으로 쓰이고, 메서드는 그 객체의 자료형이 제공하는 기능이다. 예를 들어 `append()`는 리스트의 메서드이므로 문자열이나 튜플에는 없다.
@@ -173,15 +173,15 @@ heroes.append("아이언맨")      # heroes 객체의 append 메서드를 호출
 letters = ['A', 'B', 'C', 'D', 'E', 'F']
 
 ┌─────┬─────┬─────┬─────┬─────┬─────┐
-│ 'A' │ 'B' │ 'C' │ 'D' │ 'E' │ 'F' │    요소
+│ 'A' │ 'B' │ 'C' │ 'D' │ 'E' │ 'F' │    element
 └─────┴─────┴─────┴─────┴─────┴─────┘
-   0     1     2     3     4     5       양수 인덱스
-  -6    -5    -4    -3    -2    -1       음수 인덱스
+   0     1     2     3     4     5       positive index
+  -6    -5    -4    -3    -2    -1       negative index
 ```
 
 *그림 1. 리스트 `letters`의 요소와 양수 인덱스, 음수 인덱스*
 
-```python
+```python wide-ok
 letters = ['A', 'B', 'C', 'D', 'E', 'F']
 print(letters[0])
 print(letters[1])
@@ -193,7 +193,7 @@ shopping_list = ["두부", "양배추", "딸기", "사과", "토마토"]
 print(shopping_list[-1], shopping_list[-5])
 ```
 
-```text
+```text wide-ok
 A
 B
 C
@@ -213,16 +213,16 @@ F
 
 ```python
 letters = ['A', 'B', 'C', 'D', 'E', 'F']
-print(letters[0:3])      # 인덱스 0, 1, 2
-print(letters[:3])       # 처음부터 인덱스 2까지
-print(letters[3:])       # 인덱스 3부터 끝까지
-print(letters[:])        # 처음부터 끝까지 (리스트 전체의 복사본)
-print(letters[1:5:2])    # 인덱스 1, 3
-print(letters[::2])      # 인덱스 0, 2, 4
-print(letters[::-1])     # 거꾸로
-print(letters[-3:])      # 마지막 세 요소
-print(letters[4:100])    # end가 길이보다 커도 오류가 아니다
-print(letters[10:20])    # 범위에 요소가 없으면 빈 리스트
+print(letters[0:3])      # indices 0, 1, 2
+print(letters[:3])       # from the beginning to index 2
+print(letters[3:])       # from index 3 to the end
+print(letters[:])        # from the beginning to the end (a copy of the whole list)
+print(letters[1:5:2])    # indices 1, 3
+print(letters[::2])      # indices 0, 2, 4
+print(letters[::-1])     # reversed
+print(letters[-3:])      # the last three elements
+print(letters[4:100])    # an end larger than the length is not an error
+print(letters[10:20])    # an empty list if no element is in range
 ```
 
 ```text
@@ -241,9 +241,9 @@ print(letters[10:20])    # 범위에 요소가 없으면 빈 리스트
 슬라이스의 경계는 요소 사이의 칸막이로 생각하면 이해하기 쉽다. 칸막이에 0부터 번호를 붙이면 `letters[1:4]`는 칸막이 1과 4 사이의 요소 `'B'`, `'C'`, `'D'`이고, 결과의 길이는 `end - start` = 3이다.
 
 ```text
-0     1     2     3     4     5     6     칸막이 번호
+0     1     2     3     4     5     6     divider number
 │ 'A' │ 'B' │ 'C' │ 'D' │ 'E' │ 'F' │
-      └──── letters[1:4] ───┘
+      └── letters[1:4] ─┘
 ```
 
 *그림 2. 칸막이 번호로 본 슬라이스 `letters[1:4]`의 범위*
@@ -259,9 +259,9 @@ print(letters[10:20])    # 범위에 요소가 없으면 빈 리스트
 리스트의 요소를 처음부터 끝까지 하나씩 차례로 처리하는 것을 **순회(traversal)** 라고 한다. `for`문에 리스트를 주면 리스트의 요소가 차례대로 루프 변수에 대입되면서 반복 본문이 실행된다([5강 4.2절](../Lec05_Loops/Concepts_Lecture.ko.md#42-리스트의-순회)).
 
 ```python
-for 변수 in 리스트:
-    문장1
-    문장2
+for variable in list_name:
+    statement1
+    statement2
 ```
 
 아래 코드는 먼저 `scores[5] = 80`으로 인덱스 5의 요소를 80으로 바꾼 뒤, 리스트를 두 가지 방식으로 순회한다.
@@ -314,17 +314,17 @@ scores  ┌────┬────┬────┬────┬───
 
 리스트는 만든 뒤에도 요소를 바꿀 수 있는 **가변(mutable)** 자료형이다. 인덱스로 위치를 지정하고 대입 연산자 `=`로 새 값을 저장하면 그 위치의 요소가 바뀐다.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "토르", "헐크", "스칼렛 위치"]
 heroes[1] = "닥터 스트레인지"
 print(heroes)
-squares = [0, 1, 4, 9, 16, 25, 36, 48]   # 마지막 요소가 잘못되었다
+squares = [0, 1, 4, 9, 16, 25, 36, 48]   # the last element is wrong
 print(7 ** 2)
 squares[7] = 49
 print(squares)
 ```
 
-```text
+```text wide-ok
 ['아이언맨', '닥터 스트레인지', '헐크', '스칼렛 위치']
 49
 [0, 1, 4, 9, 16, 25, 36, 49]
@@ -336,21 +336,21 @@ print(squares)
 
 빈 리스트에서 시작하여 요소를 하나씩 넣어 가는 일이 흔하다. 빈 장바구니에 물건을 하나씩 담는 것과 같다. `append(x)`는 리스트의 끝에 `x`를 추가하고, `insert(i, x)`는 인덱스 `i`의 위치에 `x`를 끼워 넣는다.
 
-```python
+```python wide-ok
 heroes = []
 print(heroes.append("아이언맨"))
 heroes.append("닥터 스트레인지")
 print(heroes)
 ```
 
-```text
+```text wide-ok
 None
 ['아이언맨', '닥터 스트레인지']
 ```
 
 `append()`는 리스트 자체를 바꾸고 아무 값도 반환하지 않으므로, 그 반환값을 출력하면 값이 없음을 뜻하는 `None`이 나온다. 대화형 셸에서 `heroes.append("아이언맨")`을 입력해도 아무것도 출력되지 않는 것은 이 때문이다. 바뀐 리스트를 보려면 `print(heroes)`처럼 리스트를 따로 출력한다.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "닥터 스트레인지", "헐크", "스칼렛 위치"]
 heroes.append("스파이더맨")
 print(heroes)
@@ -365,7 +365,7 @@ a.append([5, 6])
 print(a)
 ```
 
-```text
+```text wide-ok
 ['아이언맨', '닥터 스트레인지', '헐크', '스칼렛 위치', '스파이더맨']
 ['아이언맨', '배트맨', '닥터 스트레인지', '헐크', '스칼렛 위치', '스파이더맨']
 ['아이언맨', '배트맨', '닥터 스트레인지', '헐크', '스칼렛 위치', '스파이더맨', '슈퍼맨']
@@ -380,7 +380,7 @@ print(a)
 
 요소를 삭제하는 방법은 세 가지이다. 값으로 찾아 지우는 `remove()`, 인덱스로 지우는 `del`문, 꺼내면서 지우는 `pop()`이다.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "토르", "헐크", "스칼렛 위치"]
 heroes.remove("스칼렛 위치")
 print(heroes)
@@ -398,7 +398,7 @@ first = heroes.pop(0)
 print(first, heroes)
 ```
 
-```text
+```text wide-ok
 ['아이언맨', '토르', '헐크']
 ['아이언맨', '토르', '헐크']
 ['토르', '헐크', '스칼렛 위치']
@@ -430,7 +430,7 @@ print(first, heroes)
 
 `index(x)`는 값이 `x`인 요소의 인덱스를 반환한다. 같은 값이 여럿이면 가장 앞에 있는 요소의 인덱스를 반환하고, 없으면 `ValueError`가 발생한다. 개수가 필요하면 `count(x)`를 쓴다.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "토르", "헐크", "스칼렛 위치"]
 print(heroes.index("헐크"))
 print("토르" in heroes, "슈퍼맨" in heroes, "슈퍼맨" not in heroes)
@@ -448,12 +448,12 @@ True False True
 
 `index()`가 내부에서 하는 일은 앞에서부터 요소를 하나씩 비교하다가 처음 일치하는 위치에서 멈추는 **순차 탐색(sequential search)** 이다. 같은 동작을 함수로 직접 쓰면 다음과 같다.
 
-```python
+```python wide-ok
 def find_index(items, target):
     for i in range(len(items)):
         if items[i] == target:
-            return i          # 처음 일치한 위치에서 바로 끝낸다
-    return -1                 # 끝까지 없으면 -1을 반환한다
+            return i          # stop at the first match
+    return -1                 # -1 if there is no match up to the end
 
 names = ["아", "토", "헐", "스", "헐"]
 print(find_index(names, "헐"))
@@ -498,7 +498,7 @@ apple
 
 `sort()`는 리스트의 요소를 오름차순으로 정렬하는 메서드이다. 사람들을 키가 작은 순서대로 줄 세우는 것처럼 작은 값이 앞에 오도록 요소를 재배열한다. 새 리스트를 만들지 않고 원래 리스트의 요소 순서를 바꾸며(제자리 정렬), 반환값은 `None`이다.
 
-```python
+```python wide-ok
 heroes = ["아이언맨", "토르", "헐크", "스칼렛 위치"]
 heroes.sort()
 print(heroes)
@@ -513,7 +513,7 @@ print(data, new)
 print(sorted(["b", "B", "a", "A"]))
 ```
 
-```text
+```text wide-ok
 ['스칼렛 위치', '아이언맨', '토르', '헐크']
 None [1, 2, 5, 9]
 [9, 5, 2, 1]
@@ -532,7 +532,7 @@ None [1, 2, 5, 9]
 
 `sort()`와 `sorted()`는 요소 자체를 비교하는 대신 다른 값을 기준으로 정렬할 수도 있다. 키워드 인수 `key`에 함수를 주면, 파이썬은 각 요소에 그 함수를 한 번씩 적용한 결과를 비교의 기준으로 삼는다 [3]. 요소 자체는 바뀌지 않고 순서만 그 기준을 따른다.
 
-```pycon
+```pycon wide-ok
 >>> words = ["banana", "Apple", "cherry", "fig"]
 >>> sorted(words)
 ['Apple', 'banana', 'cherry', 'fig']
@@ -579,15 +579,15 @@ TypeError: '<' not supported between instances of 'str' and 'int'
 ```text
   [ expression   for i in old_list   if filter(i) ]
         │                │                 │
-        │                │                 └─ 선택 사항: 이 조건이 참인 i만 새 리스트에 추가된다
-        │                └─ 루프 변수 i가 입력 리스트 old_list의 요소를 차례로 가리킨다
-        └─ 출력식: 계산 결과가 새 리스트의 요소가 된다
+        │                │                 └─ optional: only an i for which this condition is true is added
+        │                └─ the loop variable i refers to the elements of the input list old_list in turn
+        └─ output expression: its value becomes an element of the new list
 
   S = [ x**2   for x in range(10) ]
          │         │       │
-         │         │       └─ 입력 시퀀스
-         │         └─ 입력 시퀀스의 각 요소 x에 대하여
-         └─ 출력식 x**2의 값이 새 리스트의 요소가 된다
+         │         │       └─ input sequence
+         │         └─ for each element x of the input sequence
+         └─ the value of the output expression x**2 becomes an element of the new list
 ```
 
 *그림 4. 리스트 컴프리헨션의 구성 요소*
@@ -660,7 +660,7 @@ print([w.upper() for w in words if len(w) > 4])
 *표 2. 학생 세 명의 과목별 값을 나타낸 표*
 
 ```python
-# 2차원 리스트를 생성한다.
+# Create a two-dimensional list.
 s = [
     [ 1,  2,  3,  4,  5],
     [ 6,  7,  8,  9, 10],
@@ -687,7 +687,7 @@ print(s[2])
 행과 열의 개수가 프로그램 실행 중에 정해지면 반복문으로 2차원 리스트를 만든다.
 
 ```python
-# 동적으로 2차원 리스트를 생성한다.
+# Create a two-dimensional list dynamically.
 rows = 3
 cols = 5
 
@@ -712,7 +712,7 @@ s = [[7, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
 > **주의:** `[[0]*cols]*rows`로 같은 모양을 한 줄에 만들면 행들이 모두 **같은 리스트 객체 하나**를 가리킨다 [4]. 리스트의 `*`는 요소를 복제하지 않고 같은 요소에 대한 참조를 반복하기 때문이다. 이 경우 한 행의 요소를 바꾸면 모든 행이 함께 바뀐다. 행마다 새 리스트가 필요하면 반복문이나 `[[0]*cols for _ in range(rows)]`처럼 리스트 컴프리헨션을 쓴다(`_`는 값을 쓰지 않는 루프 변수에 관례로 붙이는 이름이다).
 
 ```python
-t = [[0]*3]*2          # 2 x 3 표처럼 보인다
+t = [[0]*3]*2          # looks like a 2 x 3 table
 print(t)
 t[0][0] = 7
 print(t)
@@ -757,7 +757,7 @@ s = [
     [11, 12, 13, 14, 15]
 ]
 
-# 행과 열의 개수를 구한다.
+# Find the numbers of rows and columns.
 rows = len(s)
 cols = len(s[0])
 
@@ -789,7 +789,7 @@ for r in range(rows):
 **튜플(tuple)** 은 리스트처럼 여러 값을 순서대로 저장하지만 만든 뒤에는 바꿀 수 없는 자료형이다. 소괄호 `(` `)` 안에 요소를 쉼표로 구분하여 쓴다.
 
 ```python
-튜플 = (항목1, 항목2, ..., 항목n)
+tuple_name = (item1, item2, ..., itemn)
 ```
 
 ```python
@@ -896,7 +896,7 @@ True True
 
 튜플의 요소들을 같은 개수의 변수에 한 번에 나누어 대입하는 것을 **튜플 언패킹(tuple unpacking)** 또는 튜플 대입이라고 한다.
 
-```python
+```python wide-ok
 student1 = ("철수", 19, "CS")
 (name, age, major) = student1
 print(name)
@@ -907,7 +907,7 @@ a, b = b, a
 print(a, b)
 ```
 
-```text
+```text wide-ok
 철수
 19
 CS
@@ -922,7 +922,7 @@ CS
 
 튜플이 불변이라는 성질은 튜플을 딕셔너리의 키나 세트의 요소(10절, 11절)로 쓸 수 있게 한다. 세트와 딕셔너리는 요소나 키를 빨리 찾기 위해 각 값을 정수로 바꾼 **해시값(hash value)** 으로 저장 위치를 정하는데, 저장한 뒤에 내용이 바뀌어 해시값이 달라지면 그 값을 다시 찾을 수 없다. 그래서 내용이 바뀌지 않아 해시값이 일정한 **해시 가능(hashable)** 한 객체만 키와 요소가 될 수 있다 [6].
 
-```pycon
+```pycon wide-ok
 >>> point = (3, 4)
 >>> d = {point: "A 지점", (0, 0): "원점"}
 >>> d[(3, 4)]
@@ -1009,7 +1009,7 @@ e Hello! ababab True
 
 두 리스트를 합칠 때는 **접합 연산자(concatenation operator)** `+`를 쓰고, 같은 리스트를 여러 번 이어 붙일 때는 **반복 연산자(repetition operator)** `*`를 쓴다. 두 연산 모두 피연산자를 바꾸지 않고 새 리스트를 만든다.
 
-```python
+```python wide-ok
 marvel_heroes = ["스파이더맨", "헐크", "아이언맨"]
 dc_heroes = ["슈퍼맨", "배트맨", "원더우먼"]
 heroes = marvel_heroes + dc_heroes
@@ -1019,7 +1019,7 @@ print(values)
 print([0] * 5)
 ```
 
-```text
+```text wide-ok
 ['스파이더맨', '헐크', '아이언맨', '슈퍼맨', '배트맨', '원더우먼']
 [1, 2, 3, 1, 2, 3, 1, 2, 3]
 [0, 0, 0, 0, 0]
@@ -1066,7 +1066,7 @@ False
 
 ```python
 scores = [10, 20, 30, 40, 50]
-values = scores          # 새 리스트가 생기지 않는다: 같은 리스트의 두 번째 이름
+values = scores          # no new list: a second name for the same list
 values[2] = 99
 print(scores)
 print(values)
@@ -1095,7 +1095,7 @@ values ──┘
 
 ```python
 scores = [10, 20, 30, 40, 50]
-values = list(scores)    # 같은 요소를 가진 새 리스트
+values = list(scores)    # a new list with the same elements
 values[2] = 99
 print(scores)
 print(values)
@@ -1113,8 +1113,8 @@ False False True
 ```
 
 ```text
-scores ──▶ [10, 20, 30, 40, 50]       (원래 리스트)
-values ──▶ [10, 20, 99, 40, 50]       (새 리스트, values[2]만 바뀌었다)
+scores ──▶ [10, 20, 30, 40, 50]       (original list)
+values ──▶ [10, 20, 99, 40, 50]       (new list, only values[2] changed)
 ```
 
 *그림 7. `list(scores)`로 만든 새 리스트 `values`와 원래 리스트 `scores`*
@@ -1131,14 +1131,14 @@ values ──▶ [10, 20, 99, 40, 50]       (새 리스트, values[2]만 바뀌�
 import copy
 
 table = [[1, 2], [3, 4]]
-shallow = list(table)          # table[:]이나 table.copy()와 같다
+shallow = list(table)          # same as table[:] or table.copy()
 deep = copy.deepcopy(table)
 
 print(shallow is table, shallow[0] is table[0])
 print(deep is table, deep[0] is table[0])
 
-table[0][0] = 99               # 안쪽 리스트를 바꾼다
-table.append([5, 6])           # 바깥 리스트를 바꾼다
+table[0][0] = 99               # change an inner list
+table.append([5, 6])           # change the outer list
 print(table)
 print(shallow)
 print(deep)
@@ -1199,11 +1199,11 @@ print(values)
 ```
 
 ```text
-func2(values) 호출 중
+during the call func2(values)
 
-values ──┐                                 전역 이름
+values ──┐                                 global name
          ├──▶ [99, 1, 1, 2, 3, 5, 8]
-list_  ──┘                                 지역 이름
+list_  ──┘                                 local name
 ```
 
 *그림 9. 호출 중에 인수 `values`와 매개변수 `list_`가 같은 리스트를 가리키는 모습*
@@ -1212,11 +1212,11 @@ list_  ──┘                                 지역 이름
 
 ```python
 def rebind(lst):
-    lst = [7, 7, 7]      # 지역 이름이 새 리스트를 가리키게 된다
+    lst = [7, 7, 7]      # the local name now refers to a new list
     print("inside:", lst)
 
 def add_one(n):
-    n = n + 1            # int는 불변: 새 정수 객체가 n에 대입된다
+    n = n + 1            # int is immutable: a new int object is bound to n
     print("inside:", n)
 
 values = [0, 1, 2]
@@ -1248,11 +1248,11 @@ global_list = [1, 2, 3, 4]
 global_var = 10
 
 def modify_list():
-    global_list.append(5)      # 전역 리스트의 내용을 바꾼다: global이 필요 없다
+    global_list.append(5)      # mutates the global list: no global needed
     global_list.extend([6, 7])
 
 def modify_var():
-    global global_var          # 전역 이름에 대입하려면 필요하다
+    global global_var          # needed to assign to the global name
     global_var = 20
 
 modify_list()
@@ -1302,7 +1302,7 @@ UnboundLocalError: cannot access local variable 'global_var' where it is not ass
 **세트(set)** 는 수학의 집합을 나타내는 자료형이다. 세트에는 같은 요소가 두 번 들어갈 수 없고, 요소 사이에 순서가 없다. 중괄호 `{` `}` 안에 요소를 쉼표로 구분하여 쓰거나, `set()`에 리스트 같은 시퀀스를 주어 만든다.
 
 ```python
-세트 = {항목1, 항목2, ..., 항목n}
+set_name = {item1, item2, ..., itemn}
 ```
 
 ```python
@@ -1337,7 +1337,7 @@ print(type({}), type(set()))
 
 `in` 연산자로 요소가 세트에 있는지 검사하고, `for`문으로 모든 요소를 순회한다.
 
-```python
+```python wide-ok
 numbers = {2, 1, 3}
 if 1 in numbers:
     print("집합 안에 1이 있습니다.")
@@ -1346,7 +1346,7 @@ for x in numbers:
 print()
 ```
 
-```text
+```text wide-ok
 집합 안에 1이 있습니다.
 1 2 3
 ```
@@ -1460,7 +1460,7 @@ print(A.union(B), A.intersection(B), A.difference(B), A.symmetric_difference(B))
 
 리스트 컴프리헨션(5절)의 대괄호를 중괄호로 바꾸면 **세트 컴프리헨션(set comprehension)** 이 되어, 식의 결과들로 세트를 만든다. 결과가 세트이므로 중복은 하나만 남는다.
 
-```pycon
+```pycon wide-ok
 >>> nums = [3, 1, 3, 2, 1]
 >>> {n * n for n in nums}
 {9, 4, 1}
@@ -1520,7 +1520,7 @@ graph LR
 
 딕셔너리는 중괄호 안에 `키: 값` 쌍을 쉼표로 구분하여 쓰거나, 빈 딕셔너리 `{}`나 `dict()`를 만든 뒤 `딕셔너리[키] = 값`으로 항목을 하나씩 넣는다.
 
-```python
+```python wide-ok
 phone_book = {}
 phone_book["홍길동"] = "010-1234-5678"
 print(phone_book)
@@ -1531,7 +1531,7 @@ phone_book["이순신"] = "010-1234-5680"
 print(phone_book)
 ```
 
-```text
+```text wide-ok
 {'홍길동': '010-1234-5678'}
 {'홍길동': '010-1234-5678', '강감찬': '010-1234-5679', '이순신': '010-1234-5680'}
 ```
@@ -1545,7 +1545,7 @@ print(phone_book)
 
 `딕셔너리[키]`는 키에 연결된 값을 반환한다. 키가 없으면 `KeyError`가 나므로, 키가 없을 수 있으면 `get()` 메서드나 `in` 연산자를 쓴다.
 
-```python
+```python wide-ok
 contacts = {'Kim': '01012345678', 'Park': '01012345679', 'Lee': '01012345680'}
 print(contacts['Kim'])
 print(contacts.get('Kim'))
@@ -1556,7 +1556,7 @@ if "Kim" in contacts:
 print('01012345678' in contacts, '01012345678' in contacts.values())
 ```
 
-```text
+```text wide-ok
 01012345678
 01012345678
 None
@@ -1571,13 +1571,13 @@ False True
 
 다음 예는 학생 한 명의 정보를 항목 이름을 키로 하여 저장한다.
 
-```python
+```python wide-ok
 dict = {'Name': '홍길동', 'Age': 7, 'Class': '초급'}
 print(dict['Name'])
 print(dict['Age'])
 ```
 
-```text
+```text wide-ok
 홍길동
 7
 ```
@@ -1622,7 +1622,7 @@ None
 
 `keys()`, `values()`, `items()`는 각각 키 전체, 값 전체, `(키, 값)` 튜플 전체를 담은 **뷰 객체(view object)** 를 반환한다. 뷰는 딕셔너리를 들여다보는 창과 같아서, 딕셔너리가 바뀌면 이미 만든 뷰에도 그 변화가 반영된다.
 
-```python
+```python wide-ok
 phone_book = {"홍길동": "010-1234-5678", "강감찬": "010-1234-5679", "이순신": "010-1234-5680"}
 print(phone_book.keys())
 print(phone_book.values())
@@ -1633,7 +1633,7 @@ for name, number in phone_book.items():
     print(name, number)
 ```
 
-```text
+```text wide-ok
 dict_keys(['홍길동', '강감찬', '이순신'])
 dict_values(['010-1234-5678', '010-1234-5679', '010-1234-5680'])
 dict_items([('홍길동', '010-1234-5678'), ('강감찬', '010-1234-5679'), ('이순신', '010-1234-5680')])
