@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-08
 
 ## Table of Contents
 
@@ -111,25 +111,6 @@
 | W14 | 6/3, 6/6 | Tuples and sets | No class (6/6 Memorial Day) |
 | W15 | 6/10, 6/13 | Recursion | Final exam (6/13) |
 | W16 | 6/17, 6/20 | Final Exam | No class |
-
-- The planned topics follow the weekly content of the syllabus. The syllabus planned Practicality as the core competency for every week except weeks 8 and 16 and Creative Convergence for weeks 8 and 16, and lists the lecture materials as the textbook for every class week.
-- CH1 파이썬 시작 continued over weeks 2-3, CH4 반목문_강의용 over weeks 5-6, CH5 함수_강의용 over weeks 7 and 9, CH6 리스트와 딕셔너리 over weeks 10-12, and CH7 클래스와 객체 over weeks 13-14.
-- CH1_2 연산자 is a step-by-step solution of the last problems of CH1 파이썬 시작. CH3_2 조건문_추가문제 revisits the problems in the latter part of CH3 조건문_강의용 and adds one problem on judging a subject cutoff failure in an exam.
-- Unlike the topic order of the syllabus, the actual progress followed the chapter order of the lecture decks. No deck covered inheritance and polymorphism, files and exception handling, or recursion from the syllabus, and tuples and sets were covered in CH6 리스트와 딕셔너리.
-- On 4/11 in week 6 and 4/18 in week 7, students who wished gave voluntary presentations introducing programs they had written themselves. The voluntary presentations were separate from the midterm exam and were not graded as assignments. The library reading room seat reservation program presented on 4/18 is in [`Coursework`](Coursework/README.md).
-- There was no class on 5/6 in week 10, a substitute holiday, or on 6/6 in week 14, Memorial Day. The midterm exam was held in week 8 and the final exam on 6/13 in week 15, and there was no class in week 16.
-- The lecture decks correspond to the lecture notes as follows. Because the deck numbers start from CH0 and there are supplementary decks (CH1_2, CH3_2), the decks of the same chapter are grouped into one unit and numbered from `Lec01`.
-  - CH0 Intro Lecture, CH0 컴퓨터 구조: [Lec01](Lecture-Notes/Lec01_Computer-Architecture-and-Introduction-to-Python/Concepts_Lecture.md)
-  - CH1 파이썬 시작, CH1_2 연산자: [Lec02](Lecture-Notes/Lec02_Getting-Started-with-Python/Concepts_Lecture.md)
-  - CH2 자료의종류: [Lec03](Lecture-Notes/Lec03_Data-Types/Concepts_Lecture.md)
-  - CH3 조건문_강의용, CH3_2 조건문_추가문제: [Lec04](Lecture-Notes/Lec04_Conditional-Statements/Concepts_Lecture.md)
-  - CH4 반목문_강의용: [Lec05](Lecture-Notes/Lec05_Loops/Concepts_Lecture.md)
-  - CH5 함수_강의용: [Lec06](Lecture-Notes/Lec06_Functions/Concepts_Lecture.md)
-  - CH6 리스트와 딕셔너리: [Lec07](Lecture-Notes/Lec07_Lists-and-Dictionaries/Concepts_Lecture.md)
-  - CH7 클래스와 객체: [Lec08](Lecture-Notes/Lec08_Classes-and-Objects/Concepts_Lecture.md)
-- [`Lec09`](Lecture-Notes/Lec09_Inheritance-and-Polymorphism/Concepts_Lecture.md) (inheritance and polymorphism, week 12), [`Lec10`](Lecture-Notes/Lec10_File-Input-and-Output/Concepts_Lecture.md) and [`Lec11`](Lecture-Notes/Lec11_Exception-Handling/Concepts_Lecture.md) (files and exception handling, week 13), and [`Lec12`](Lecture-Notes/Lec12_Recursion/Concepts_Lecture.md) (recursion, week 15) are supplementary units on syllabus topics that were not taught in class.
-- The class times, room, textbook, and assessment announced in CH0 Intro Lecture are kept in this document, and the introduction of what the course covers is summarized in Lecture 1.
-- The lab code numbers in `Coursework` (`Lab04`-`Lab08`) follow the lecture units with the same numbers. The units are listed in the [`Lecture-Notes` index](Lecture-Notes/README.md), and the lab code in the [`Coursework` index](Coursework/README.md).
 
 ---
 

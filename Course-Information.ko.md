@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-12-08
 
 ## 목차
 
@@ -111,25 +111,6 @@
 | 14주차 | 6/3, 6/6 | 튜플, 세트 | 휴강(6/6 현충일) |
 | 15주차 | 6/10, 6/13 | 재귀 | 기말고사(6/13) |
 | 16주차 | 6/17, 6/20 | 기말고사 | 수업 없음 |
-
-- 계획된 주제는 강의계획서의 주별 학습 내용을 따릅니다. 강의계획서는 8주차와 16주차를 뺀 모든 주차의 핵심역량을 실무실용으로, 8주차와 16주차의 핵심역량을 창의융합으로 계획했으며, 모든 수업 주차의 교재를 강의자료로 표시했습니다.
-- CH1 파이썬 시작은 2\~3주차, CH4 반목문_강의용은 5\~6주차, CH5 함수_강의용은 7주차와 9주차, CH6 리스트와 딕셔너리는 10\~12주차, CH7 클래스와 객체는 13\~14주차에 이어서 다뤘습니다.
-- CH1_2 연산자는 CH1 파이썬 시작의 마지막 문제들을 단계별로 푼 자료입니다. CH3_2 조건문_추가문제는 CH3 조건문_강의용의 뒷부분 문제를 다시 다루고 시험 과락 판별 문제 하나를 더한 자료입니다.
-- 실제 진도는 강의계획서의 주제 순서와 달리 강의자료의 장 순서를 따랐습니다. 강의계획서에 있는 상속과 다형성, 파일과 예외 처리, 재귀를 다룬 강의자료는 없었고, 튜플과 세트는 CH6 리스트와 딕셔너리에서 다뤘습니다.
-- 6주차 4/11과 7주차 4/18에는 희망하는 학생이 직접 작성한 프로그램을 소개하는 자율 발표가 있었습니다. 자율 발표는 중간고사와 별개이며 과제로 채점하지 않았습니다. 4/18에 발표한 도서관 열람실 좌석 예약 프로그램은 [`Coursework`](Coursework/README.ko.md)에 있습니다.
-- 10주차 5/6은 대체공휴일, 14주차 6/6은 현충일이어서 수업이 없었습니다. 8주차에 중간고사를, 15주차 6/13에 기말고사를 치렀으며, 16주차에는 수업이 없었습니다.
-- 강의자료와 강의 노트의 대응은 다음과 같습니다. 강의자료의 번호는 CH0부터 시작하고 보충 자료(CH1_2, CH3_2)가 있으므로, 같은 장의 자료를 한 단원으로 묶어 `Lec01`부터 번호를 매겼습니다.
-  - CH0 Intro Lecture, CH0 컴퓨터 구조: [Lec01](Lecture-Notes/Lec01_Computer-Architecture-and-Introduction-to-Python/Concepts_Lecture.ko.md)
-  - CH1 파이썬 시작, CH1_2 연산자: [Lec02](Lecture-Notes/Lec02_Getting-Started-with-Python/Concepts_Lecture.ko.md)
-  - CH2 자료의종류: [Lec03](Lecture-Notes/Lec03_Data-Types/Concepts_Lecture.ko.md)
-  - CH3 조건문_강의용, CH3_2 조건문_추가문제: [Lec04](Lecture-Notes/Lec04_Conditional-Statements/Concepts_Lecture.ko.md)
-  - CH4 반목문_강의용: [Lec05](Lecture-Notes/Lec05_Loops/Concepts_Lecture.ko.md)
-  - CH5 함수_강의용: [Lec06](Lecture-Notes/Lec06_Functions/Concepts_Lecture.ko.md)
-  - CH6 리스트와 딕셔너리: [Lec07](Lecture-Notes/Lec07_Lists-and-Dictionaries/Concepts_Lecture.ko.md)
-  - CH7 클래스와 객체: [Lec08](Lecture-Notes/Lec08_Classes-and-Objects/Concepts_Lecture.ko.md)
-- [`Lec09`](Lecture-Notes/Lec09_Inheritance-and-Polymorphism/Concepts_Lecture.ko.md)(12주차의 상속과 다형성), [`Lec10`](Lecture-Notes/Lec10_File-Input-and-Output/Concepts_Lecture.ko.md)과 [`Lec11`](Lecture-Notes/Lec11_Exception-Handling/Concepts_Lecture.ko.md)(13주차의 파일과 예외 처리), [`Lec12`](Lecture-Notes/Lec12_Recursion/Concepts_Lecture.ko.md)(15주차의 재귀)는 강의계획서의 주제이지만 수업에서 진행하지 않아 보충한 단원입니다.
-- CH0 Intro Lecture의 강의 시간, 장소, 교재, 평가 안내는 이 문서에 두고, 과목이 다루는 내용의 소개는 1강에 정리했습니다.
-- `Coursework`의 실습 코드 번호(`Lab04`\~`Lab08`)는 같은 번호의 강의 단원을 따릅니다. 단원 목록은 [`Lecture-Notes` 색인](Lecture-Notes/README.ko.md)에, 실습 코드는 [`Coursework` 색인](Coursework/README.ko.md)에 있습니다.
 
 ---
 
