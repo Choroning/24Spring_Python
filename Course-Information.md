@@ -19,9 +19,8 @@
 
 ## 1. Instructor and Research Lab
 
-- **Instructor:** Prof. Seungyeon Kim
-- **Research Lab:** Room 311, Second Science Building
-- **Office Hours:** Monday, Tuesday, and Thursday, 2:00-5:00
+- **Instructor:** Prof. Seungyeon Kim (김승연)
+- **Office Hours:** Monday, Tuesday, and Thursday, 2:00-5:00, in the professor's office, Room 311, Second Science Building.
 
 ---
 
@@ -29,32 +28,15 @@
 
 ## 2. Schedule and Class Format
 
-- **Credits (Hours):** 3 (3)
+- **Course Description:** Students learn Python, a representative programming language used in a wide range of fields. The course covers the basics of programming and selection statements, loops, functions, objects, and so on, and connects classes with the C language when needed.
+- **Course Type:** Academic Foundations
+- **Department:** Department of Computer Science and Software Engineering
 - **Intended For:** First-year students
+- **Prerequisites:** None.
+- **Credits:** 3 (3 hours per week)
 - **Class Times:** Monday period 4, Thursday periods 1-2
 - **Classroom:** Nongshim International Hall Room 208
-- **Class Format:** The activity types in the syllabus are lecture, presentation, and lab, with the following details.
-  1. Lectures are given using the textbook.
-  2. Time is set aside for answering questions about the lecture content or for presentations.
-  3. Classes are held in person in principle, and in unavoidable cases in-person classes, online classes, and recorded lectures are combined.
-- **Course Content:** The Week 1 course introduction material describes the course content as follows.
-  1. Understanding Python: the basics of programming and selection statements, loops, functions, objects, and so on.
-  2. Theory and practice: each week, lab problems related to the theory class are prepared and worked through.
-  3. Connection with other languages: when needed, classes are connected with the C language.
-- **Attendance:** The syllabus marks the course as subject to optional attendance checking, and the Week 1 course introduction material announced that attendance counts toward the grade ([3. Assessment](#3-assessment)).
-- **Exam Supervision:** Exams are not held unsupervised.
-- **Class Description:** The course aims to teach Python, a representative programming language used in a wide range of fields.
-- **Course and Departmental Objectives:** A general studies course for first-year students, designed to deepen the understanding of programs and to build implementation skills.
-- **Study Objectives:**
-  1. Understand Python.
-  2. Understand programming and analyze other programs.
-  3. Implement new ideas.
-- **Design Objectives:** The class design consists of lectures and presentations.
-  1. Lecture: Centered on the designated textbook, lectures proceed interactively, not only through the instructor's lecture but also through questions from students.
-  2. Presentation: Centered on what was learned in the previous class, students write new programs themselves and discuss them with each other.
-- **Core Competency:** The syllabus marks the relevance of the course to the Practicality competency as very high.
-- **Prerequisites:** The syllabus designates no recommended prerequisites or enrollment requirements.
-- **Lab Environment:** Code is written and run in IDLE, which comes with the Python installed from [python.org](https://www.python.org/). Installation and usage are summarized in [Lecture 2](Lecture-Notes/Lec02_Getting-Started-with-Python/Concepts_Lecture.md).
+- **Class Format:** Classes are held in person in principle, and in unavoidable cases online classes or recorded lectures are combined. Classes consist of lectures using the textbook, weekly lab problems related to the theory, and time for answering questions about the lecture content or for presentations, in which students introduce programs they wrote themselves with what they have learned and discuss them together. The lab environment is IDLE, which comes with the Python downloaded from [python.org](https://www.python.org/), and installation and usage are covered in [Lecture 2](Lecture-Notes/Lec02_Getting-Started-with-Python/Concepts_Lecture.md).
 
 ---
 
@@ -69,9 +51,11 @@
 | Final exam | 40% |
 | Participation | 10% |
 
-- The table above is the assessment scheme in the syllabus. The syllabus marks the scores as disclosed.
-- The assessment plan in the syllabus is to hold a midterm exam and a final exam and, if needed, a project assignment related to the class content. Exams are held in person in principle and may be replaced by online exams or assignments in consideration of social distancing.
-- The Week 1 course introduction material (2024-03-04) announced, with the proviso that it might change, an assessment of 90% exams and 10% attendance. The exams are coding exams, with the midterm at 40% and the final at 50%. Missing one third or more of the classes results in an F.
+- **Grading:** The table above gives the weights in the syllabus, and the Week 1 course introduction material announced, with the proviso that they might change, weights of 40% for the midterm exam, 50% for the final exam, and 10% for attendance. Assessment scores are disclosed.
+- **Midterm Exam:** Held in week 8 as an in-person coding exam.
+- **Midterm Exam Scope:** from the `CH0 Intro Lecture` deck through the `CH5 함수_강의용` deck, that is, Lectures 1-6.
+- **Final Exam:** Held on 2024-06-13 (Thu) as an in-person coding exam.
+- **Final Exam Scope:** from the `CH6 리스트와 딕셔너리` deck through the `CH7 클래스와 객체` deck, that is, Lectures 7-8.
 
 ---
 
@@ -79,13 +63,7 @@
 
 ## 4. Course Policies
 
-- **Academic Ethics:** Students who take part in the university's educational activities have the following general duties in every part of completing the curriculum, including attending lectures, preparing and submitting assignments, and taking exams.
-  1. Participate actively in all learning with a sincere and honest mind and a passionate attitude, in line with the purpose of the university and its educational philosophy.
-  2. Be aware of one's position as an educated person receiving higher education, and devote oneself to creative academic inquiry based on moral sensitivity.
-  3. Faithfully keep the promises made to faculty or fellow students in connection with educational activities.
-  4. Respect the personality of faculty and fellow students and observe basic courtesy.
-- If credits are found to have been obtained through dishonest acts, such as plagiarizing assignments, reusing assignments from other classes, or cheating on exams, or through other improper means, the credits are canceled even if they have already been granted, and disciplinary actions such as reprimand, suspension, expulsion, or dismissal may be taken in consideration of the circumstances.
-- The university operates a plagiarism detection system (SafeAssign on Blackboard) to raise awareness of academic ethics and to encourage creativity, and students must check in advance whether an assignment constitutes plagiarism when submitting it.
+- **Attendance:** Attendance counts toward the grade, and missing one third or more of the classes results in an F.
 
 ---
 
@@ -122,10 +100,5 @@
 |:-----|:-----|
 | Reference Book | I. Chun, *두근두근 파이썬*. Paju, South Korea: Life & Power Press, 2017. |
 | Reference Book | S. Kim, C. Kim, and C. Park, *컴퓨팅 사고와 함께하는 파이썬 기초부터 인공지능 응용까지*. Yeondu Edition, 2019. |
-| Lecture Slides | PDF slides for each chapter provided by the instructor (CH0-CH7) and supplementary decks (CH1_2 연산자, CH3_2 조건문_추가문제) |
-| Lecture Videos | Two lecture videos of week 14 |
+| Lecture Slides | PDF slides for each chapter provided by the instructor (CH0-CH7), supplementary decks (CH1_2 연산자, CH3_2 조건문_추가문제), and recorded lectures for some weeks |
 | Supplementary-Unit Reference | Python Software Foundation, *The Python Tutorial*, *The Python Language Reference*, *The Python Standard Library*, Python 3.13 (<https://docs.python.org/3.13/>) |
-
-- The syllabus states that the main textbook would be announced later. The Week 1 course introduction material states that the lecture slides refer to 두근두근 파이썬 (Life & Power Press) and that any Python book is acceptable.
-- The lecture slides were made with reference to 두근두근 파이썬 and do not correspond one to one with its chapters.
-- The Chapter 3 review problem of CH3 조건문_강의용 (pages 26-33) and the function definition part of CH5 함수_강의용 (page 30) name 컴퓨팅 사고와 함께하는 파이썬 기초부터 인공지능 응용까지 as their reference.
