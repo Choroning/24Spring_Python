@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-16
 
 ## Table of Contents
 
@@ -89,6 +89,8 @@
 | W14 | 6/3, 6/6 | Tuples and sets | No class (6/6 Memorial Day) |
 | W15 | 6/10, 6/13 | Recursion | Final exam (6/13) |
 | W16 | 6/17, 6/20 | Final Exam | No class |
+
+`Lec09`-`Lec12` are supplementary units on topics that were only in the syllabus and were not taught in class.
 
 ---
 
