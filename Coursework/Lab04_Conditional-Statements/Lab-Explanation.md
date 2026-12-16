@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Use an `if-else` statement to run one of two blocks depending on whether a condition is true or false
@@ -26,8 +26,6 @@
 - [4. Random Numbers and Conditional Statements](#4-random-numbers-and-conditional-statements)
   - [4.1 Coin Toss Game](#41-coin-toss-game)
   - [4.2 Number Guessing](#42-number-guessing)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -371,80 +369,3 @@ print("답은 %d입니다." %val)
 ```
 
 > **Note:** This program compares only once and ends. To ask again until the answer is guessed, the input and comparison must be wrapped in the `while` statement of Lecture 5.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| `if-else` statement | Runs the `if` block if the condition is true and the `else` block if it is false, and a block is the statements indented to the same depth from the line after the colon. |
-| Converting input | `input()` returns a string, so it is converted with `int()` or `float()` before numeric comparison. |
-| Boundary values | `>` and `>=` differ in whether the boundary value itself is included, so the threshold itself should be tried as an input. |
-| `and` and `or` | `and` is true when all conditions are true and `or` when any one is true, and the remaining conditions are not evaluated once the result is determined. |
-| Nested `if` statements | A condition joined by `and` can be split into an outer `if` and an inner `if`, which makes it easy to handle each failed condition differently. |
-| `if-elif-else` statement | Checks the conditions from the top, runs only the first block whose condition is true, and runs the `else` block if all are false. |
-| Random numbers | `random.randrange(n)` returns an integer from 0 to n-1, and `random.randint(a, b)` an integer from a to b. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Boundary value:** What does `Lab_Scholarship.py` print for an input of 90? What must change to make 90 points eligible for the scholarship as well?
-
-   <details>
-   <summary>Answer</summary>
-
-   With the condition `score > 90`, 90 is false, so the `else` block runs and prints `에휴`. Changing the condition to `score >= 90` makes 90 points print `합격입니다.` and `장학금도 받을 수 있습니다.` as well.
-
-   </details>
-
-2. **Rewriting nested if statements:** Rewrite the following conditional statement as a single `if-else` statement that uses `and`.
-
-   ```python wide-ok
-   if x > 0:
-       if y > 0:
-           print("1사분면")
-       else:
-           print("아님")
-   else:
-       print("아님")
-   ```
-
-   <details>
-   <summary>Answer</summary>
-
-   Put `print("1사분면")` under `if x > 0 and y > 0:` and `print("아님")` under `else:`. `1사분면` (first quadrant) is printed only when both the outer and inner conditions are true and `아님` (not) in every other case, which is the same as joining the two conditions with `and`.
-
-   </details>
-
-3. **De Morgan's law:** Rewrite the condition of `Lab_SubjectCutoff.py` with `and` so that it judges "no cutoff failure".
-
-   <details>
-   <summary>Answer</summary>
-
-   It is `kor >= 40 and eng >= 40 and his >= 40 and se1 >= 40 and se2 >= 40`. If this expression is true the program prints `과락 아님`, and otherwise `과락`. Each comparison is negated and `or` is replaced with `and`.
-
-   </details>
-
-4. **Range of random numbers:** List all values that `random.randrange(2)` and `random.randint(1, 10)` can return.
-
-   <details>
-   <summary>Answer</summary>
-
-   `random.randrange(2)` does not include the end value 2, so it returns 0 and 1. `random.randint(1, 10)` includes the end value, so it returns 1, 2, 3, 4, 5, 6, 7, 8, 9, and 10.
-
-   </details>
-
-5. **Order of elif:** In `Lab_NumberGuess.py`, which block runs when `val` is 3 and the input is 4? Does the result change if `elif` is replaced with `if`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `4 > 3` is true, so the first block runs and prints `입력한 값보다 작습니다.`, and the remaining conditions are not checked. If `elif` is replaced with `if`, there are two separate statements, `if` and `if-else`, so the condition of the second `if`, `4 < 3`, is false and its `else` block also prints `정답입니다.`.
-
-   </details>

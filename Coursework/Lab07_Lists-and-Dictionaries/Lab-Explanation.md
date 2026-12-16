@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Read and change list elements by index, and use `append()`, `insert()`, `remove()`, `del`, `pop()`, and `index()`
@@ -46,8 +46,6 @@
 - [8. Dice-Throwing Simulation](#8-dice-throwing-simulation)
   - [8.1 Counting with Six Variables](#81-counting-with-six-variables)
   - [8.2 Counting with a List](#82-counting-with-a-list)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -1020,91 +1018,3 @@ for i in range(6):
 주사위가 5 인 확률은 0.163
 주사위가 6 인 확률은 0.175
 ```
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Changing lists | A list is a mutable type, and its elements are changed, added, and deleted with index assignment, `append()`, `insert()`, `remove()`, `del`, and `pop()`. |
-| Searching | `in` tells whether a value is contained and `index()` returns the first matching index, and using `index()` or `remove()` on an absent value raises a `ValueError`. |
-| Passing references | A list passed to a function is the same object, so changing its elements inside the function is reflected for the caller. |
-| Bubble sort | $n-1$ passes that compare and swap adjacent elements sort the list, and each pass moves the largest value to the back. |
-| List comprehension | `[expression for variable in iterable if condition]` creates a new list of the expression's values for the elements that satisfy the condition. |
-| `global` and lists | Assigning to a name inside a function makes it local, but merely changing the object, as with `append()`, needs no `global` declaration. |
-| 2D lists | A new list must be created for each row, and `[[0]*c]*r` creates aliases that share one row. |
-| Assignment and copying | `b = a` creates an alias of the same object, and `list(a)`, `a[:]`, and `a.copy()` create shallow copies. |
-| Dictionaries | Values are found by key, assigning to an existing key changes it and to an absent key adds it, and reading an absent key with `[]` raises a `KeyError`. |
-| Dictionary methods | `keys()`, `values()`, and `items()` give views, `get()` gives a default when the key is absent, and `update()` changes and adds several pairs. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Tracing list operations:** Write `x` after running `x.insert(1, 9)`, `x.remove(3)`, and `x.append(x.pop(0))` in turn on `x = [1, 2, 3]`.
-
-   <details>
-   <summary>Answer</summary>
-
-   It becomes `[1, 9, 2, 3]` after `insert(1, 9)` and `[1, 9, 2]` after `remove(3)`. `x.pop(0)` takes out the 1 at index 0, leaving `[9, 2]`, and `append()` attaches that 1 at the end, so the result is `[9, 2, 1]`.
-
-   </details>
-
-2. **Functions and lists:** Write the output of the following code and explain why.
-
-   ```python
-   def f(a):
-       a.append(4)
-       a = [0]
-   x = [1, 2, 3]
-   f(x)
-   print(x)
-   ```
-
-   <details>
-   <summary>Answer</summary>
-
-   `[1, 2, 3, 4]`. `a.append(4)` changes the same list object as `x`, so the change is reflected for the caller. The following `a = [0]` only makes the local variable `a` refer to a new list and does not change the object that `x` refers to.
-
-   </details>
-
-3. **Passes of bubble sort:** When bubble sort is applied to `[3, 1, 4, 2]`, write the list after the first pass and the number of passes needed to sort it.
-
-   <details>
-   <summary>Answer</summary>
-
-   In the first pass, 3 and 1 are swapped to give `[1, 3, 4, 2]`, 3 and 4 stay, and 4 and 2 are swapped to give `[1, 3, 2, 4]`. In the second pass, 3 and 2 are swapped to give `[1, 2, 3, 4]`, so this input is sorted in two passes. With four elements, three passes are enough for any input.
-
-   </details>
-
-4. **Aliases in a 2D list:** What does `s` become after `s = [[0] * 3] * 2` followed by `s[1][2] = 5`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `[[0, 0, 5], [0, 0, 5]]`. The outer `* 2` holds two references to the same row list, so changing one row changes both.
-
-   </details>
-
-5. **Dictionaries:** For `d = {"a": 1}`, write the results of `d.get("b", 0)` and `d["b"]`. What does `d` become after `d["b"] = 2`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `d.get("b", 0)` returns the default 0 because the key `"b"` is absent, and `d["b"]` raises a `KeyError`. `d["b"] = 2` assigns to an absent key, so a new pair is added and `d` becomes `{"a": 1, "b": 2}`.
-
-   </details>
-
-6. **UnboundLocalError:** How does the output change if only the line `global_var = 20` in `modify_global` of `Lab_GlobalVariableAssignment.py` is deleted?
-
-   <details>
-   <summary>Answer</summary>
-
-   With no assignment left inside the function, `global_var` is looked up as the global variable and no error occurs. The output is the four lines `Accessing global variable: 10`, `Before modification: 10`, `After modification: 10`, and `Accessing global variable: 10`.
-
-   </details>

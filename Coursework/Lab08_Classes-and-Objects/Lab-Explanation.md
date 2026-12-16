@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Define a class, create objects, and call their methods
@@ -24,8 +24,6 @@
   - [3.2 Instance Variables Beginning with `__`](#32-instance-variables-beginning-with-__)
 - [4. Interaction between Objects](#4-interaction-between-objects)
   - [4.1 Attack and Heal](#41-attack-and-heal)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -274,70 +272,3 @@ A: 100 B: 90 C: 150
 ```
 
 > **Caution:** A method and an instance variable must not share a name. If the heal method were named `r`, the constructor's `self.r=50` would create an integer `r` on the object, and since an instance variable is found before a method of the class when a name is looked up on an object, `C.r(B)` would try to call the integer 50 and raise `TypeError: 'int' object is not callable`.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Classes and objects | A class is a blueprint for objects, and calling the class creates an object with its own instance variables. |
-| `self` | The first parameter of a method, referring to the object that called the method. |
-| Instance variables | Assigning to `self.name` creates a variable belonging to that object, and reading it before the assignment raises an `AttributeError`. |
-| Constructor | `__init__()` is called automatically when an object is created and initializes its instance variables. |
-| Getters and setters | Instance variables are handled with methods that return values, such as `get()`, and methods that change them, such as `set()`. |
-| Information hiding | An instance variable beginning with `__` is renamed to `_ClassName__name` and cannot be accessed by its original name outside the class. |
-| Name clashes | When a name is looked up on an object, instance variables are found before methods, so the two must have different names. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Instance variables per object:** Using the class of `Lab_Counter.py`, create `a = Counter()` and `b = Counter()`, call `reset()` on both, then call `a.increment()` twice and `b.increment()` once. What are `a.get()` and `b.get()`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `a.get()` is 2 and `b.get()` is 1. `count` is an instance variable that each object has separately, so method calls on one object do not affect the value of another.
-
-   </details>
-
-2. **The role of the constructor:** What happens if the line `a.reset()` is deleted from `Lab_Counter.py`? What happens if the same is done with the class of `Lab_CounterConstructor.py`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The class of `Lab_Counter.py` has no constructor, so `increment()` reads `self.count` before `count` has been created and an `AttributeError` occurs. The class of `Lab_CounterConstructor.py` initializes `count` to 0 in the constructor when the object is created, so `increment()` works normally without `reset()`.
-
-   </details>
-
-3. **Return value versus printing:** The `get()` of `Lab_CounterConstructor.py` prints the value and does not return it. With this class, what is stored in `x` when `x = C.get()` runs?
-
-   <details>
-   <summary>Answer</summary>
-
-   `get()` has no `return` statement, so `None` is stored. To use the value in other computations, it must be returned with `return self.count` as in `Lab_CounterAccessors.py`.
-
-   </details>
-
-4. **Name mangling:** For the object `C` of `Lab_CounterPrivate.py`, what does `C.get()` return after `C._Counter__count = 5` runs?
-
-   <details>
-   <summary>Answer</summary>
-
-   It returns 5. `self.__count` inside the class is stored as `self._Counter__count`, so assigning through the changed name changes the hidden variable. Name mangling only guards against accidental access and is not complete protection.
-
-   </details>
-
-5. **self and parameters:** Rewrite the body of the `heal` method of `Lab_AttackAndHeal.py` so that `C.heal(B)` increases `B`'s hit points by `C`'s heal amount, and write the output in that case.
-
-   <details>
-   <summary>Answer</summary>
-
-   Write the body as `person.hp += self.r`. Then `B.hp` becomes 90 after the attack and 140 after adding 50, while `C.hp` stays 100, so `A: 100 B: 140 C: 100` is printed.
-
-   </details>

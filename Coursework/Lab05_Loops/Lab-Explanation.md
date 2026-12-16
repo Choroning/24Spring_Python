@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Iterate over a list and over the integer sequence made by `range()` with a `for` statement
@@ -33,8 +33,6 @@
 - [5. break and continue](#5-break-and-continue)
   - [5.1 break](#51-break)
   - [5.2 continue](#52-continue)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -486,76 +484,3 @@ End of Program
 ```
 
 > **Caution:** In a `while` statement, running `continue` before the statement that updates the loop variable checks the condition again with the variable unchanged, which can cause an infinite loop. In a `while` statement, the loop variable must be updated before `continue`.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| `for` statement | Takes the elements of the iterable one at a time, assigns each to the loop variable, and runs the block, repeating until no elements remain. |
-| `range(start, stop, step)` | Produces integers from the start value, changing by the step, up to just before the stop value, and with one argument the start is 0 and the step is 1. |
-| Negative step | With a negative step the sequence counts from larger to smaller numbers, and the stop value is still excluded. |
-| Accumulation | The accumulator variable is initialized to 0 before the loop, and values are added in the block with `+=`. |
-| Splitting digits | `//` gives the digit of a place, and subtracting its place value or keeping the remainder with `%` moves on to the next place. |
-| `while` statement | Repeats the block while the condition is true, and without an update of the loop variable it becomes an infinite loop. |
-| Converting `for` to `while` | The start value becomes the initialization before the loop, the stop value the condition, and the step the update at the end of the block. |
-| `break` and `continue` | `break` ends the loop, and `continue` skips the rest of the current iteration and moves to the next one. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Elements of range():** List all integers produced by `range(2, 11, 3)` and `range(5, 0, -2)`.
-
-   <details>
-   <summary>Answer</summary>
-
-   `range(2, 11, 3)` gives 2, 5, and 8. The next value, 11, is the stop value and is excluded. `range(5, 0, -2)` gives 5, 3, and 1, and the next value, -1, passes the stop value 0 and is excluded.
-
-   </details>
-
-2. **Tracing a running sum:** How does the value of `plus` change in each iteration when 4 is entered into `Lab_SumToN.py`?
-
-   <details>
-   <summary>Answer</summary>
-
-   When `i` is 1, 2, 3, and 4, `plus` becomes 1, 3, 6, and 10 in turn, and finally `4 까지의 양의 정수를 모두 더하면 10 이다.` is printed. This equals $4 \times 5 / 2 = 10$.
-
-   </details>
-
-3. **Sum of the digits:** Give `S1` in each iteration and the final output when 2024 is entered into `Lab_DigitSum.py`.
-
-   <details>
-   <summary>Answer</summary>
-
-   `S1` is 2024 // 1000 = 2, 24 // 100 = 0, 24 // 10 = 2, and 4 // 1 = 4, and the sum is $2 + 0 + 2 + 4 = 8$, so `각 자리 숫자의 합: 8` is printed.
-
-   </details>
-
-4. **Converting to a while statement:** Write a `while` statement that does the same as the following `for` statement.
-
-   ```python
-   for k in range(10, 0, -2):
-       print(k)
-   ```
-
-   <details>
-   <summary>Answer</summary>
-
-   Initialize `k = 10` and put `print(k)` and `k -= 2` under `while k > 0:`. Because the step is negative, the condition is `k > 0`, and 10, 8, 6, 4, and 2 are printed.
-
-   </details>
-
-5. **break and continue:** How does the output change if `break` in `Lab_Break.py` is replaced with `continue`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `continue` does not end the loop and skips only `print(i)` when `i` is 5, so 0, 1, 2, 3, 4, 6, 7, 8, 9 and `End of Program` are printed. This is the same as the output of `Lab_Continue.py`.
-
-   </details>

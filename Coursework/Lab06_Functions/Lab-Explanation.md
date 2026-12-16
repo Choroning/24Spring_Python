@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Define and call functions, and store their return values in variables or print them
@@ -35,8 +35,6 @@
 - [5. Modules](#5-modules)
   - [5.1 Importing a Module](#51-importing-a-module)
   - [5.2 An Alias with import as](#52-an-alias-with-import-as)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -600,79 +598,3 @@ def div(a,b):
 ```text
 610
 ```
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Defining and calling functions | A body defined with `def` runs each time the function is called, and a function must be defined before it is called. |
-| Return values | `return` hands a value back to the caller, and a function without `return` or with a bare `return` hands back `None`. |
-| Returning several values | `return a, b` returns one tuple, and `x, y = f()` receives its elements separately. |
-| Type hints | `x: int` and `-> int` only describe expected types and are not checked at run time. |
-| Local and global variables | A name assigned inside a function is local, changing a global variable requires a `global` declaration, and reading it does not. |
-| Default and keyword arguments | A parameter with a default value can be omitted, and passing `name=value` assigns regardless of order. |
-| `lambda` | Creates in one line an anonymous function that returns the value of one expression. |
-| Modules | A single `.py` file is a module, and `import`, `import as`, and `from ... import` bring in its names. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **A function without a return value:** What is printed if the last line of `Lab_FunctionWithoutReturn.py` is replaced with the two lines `z = f(x)` and `print(z)`?
-
-   <details>
-   <summary>Answer</summary>
-
-   Running `f(x)` makes the `print(y)` inside the function print `123`, and since `f` has no `return`, `None` is stored in `z` and `None` is printed. The output is the two lines `123` and `None`.
-
-   </details>
-
-2. **Unpacking:** What happens when `a, b = g()` runs, given `def g(): return 1, 2, 3`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `g()` returns the tuple `(1, 2, 3)` with three elements, but there are two variables on the left, so a `ValueError` (too many values to unpack) occurs. The number of variables must match, as in `a, b, c = g()`.
-
-   </details>
-
-3. **When global is needed:** Which of the following two functions raises an error when run without a `global count` declaration, and why?
-
-   ```python
-   count = 0
-   def show():
-       print(count)
-   def add_one():
-       count = count + 1
-   ```
-
-   <details>
-   <summary>Answer</summary>
-
-   `add_one`. Because `count` is assigned inside the function, `count` is a local variable throughout that function, and when the `count` on the right is read it has no value yet, so an `UnboundLocalError` occurs. `show` only reads it, so it prints the global value 0.
-
-   </details>
-
-4. **Keyword arguments:** Write the output of `calc(z=1, x=2, y=3)`.
-
-   <details>
-   <summary>Answer</summary>
-
-   By name, `x=2, y=3, z=1`, so 2, 3, and 1 are printed one per line in the order `x`, `y`, `z`.
-
-   </details>
-
-5. **Combining module functions:** What is printed when `print(t8.sub(t8.div(c, a), b))` runs in `Lab_ModuleAlias.py`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `t8.div(30, 10)` uses the `/` operator, so it is the real number 3.0, and `t8.sub(3.0, 20)` is -17.0. Therefore `-17.0` is printed.
-
-   </details>
