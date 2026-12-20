@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. 함수의 개념과 장점을 설명하고 `def`문으로 함수를 정의하고 호출할 수 있다
@@ -1060,7 +1060,7 @@ TypeError: show() missing 1 required positional argument: 'c'
 - **14행:** 1은 `a`에, 남은 위치 인수 2와 3은 `args`에, `sep="/"`는 `sep`에, 이름이 없는 `x=9`는 `kw`에 들어간다.
 - **16행:** 풀어 낸 값이 두 개뿐이어서 매개변수 `c`에 대응할 인수가 없으므로 `TypeError`가 발생한다.
 
-> **참고:** 파이썬 3.8부터는 매개변수 목록에 `/`를 두어 그 앞의 매개변수를 위치 인수로만 받게 할 수 있다 [5]. `def f(a, b, /, c):`에서 `a`와 `b`는 키워드 인수로 전달할 수 없다. 파이썬 3.7에는 없는 문법이며, `help(len)`이 `len(obj, /)`로 표시되는 것처럼 내장 함수의 설명에서 자주 보인다.
+> **참고:** 파이썬 3.8부터는 매개변수 목록에 `/`를 두어 그 앞의 매개변수를 위치 인수로만 받게 할 수 있다 [5]. `def f(a, b, /, c):`에서 `a`와 `b`는 키워드 인수로 전달할 수 없다. 이 표기는 `help(len)`이 `len(obj, /)`로 표시되는 것처럼 내장 함수의 설명에서 자주 보인다.
 
 ---
 
@@ -1113,6 +1113,8 @@ print(sorted([-5, 2, -1, 4], key=lambda v: abs(v)))
 
 두 번째 줄은 람다 함수를 만들자마자 인수 3, 4로 호출한다. 세 번째 줄의 내장 함수 `sorted()`는 리스트를 정렬한 새 리스트를 반환하는데, `key`로 받은 함수의 결과를 기준으로 정렬한다. 여기서는 절댓값을 기준으로 정렬하므로 $\vert -1 \vert = 1$, $\vert 2 \vert = 2$, $\vert 4 \vert = 4$, $\vert -5 \vert = 5$의 순서가 된다.
 
+> **보충:** **`map()`과 `filter()`.** 함수를 인수로 받는 내장 함수에는 `sorted()` 말고도 `map()`과 `filter()`가 있다. `map(함수, 리스트)`는 각 요소에 함수를 적용한 결과를, `filter(함수, 리스트)`는 함수의 결과가 참인 요소만 차례로 내놓는다 [6]. 두 함수는 리스트가 아니라 값을 하나씩 내놓는 반복자(iterator)를 돌려주므로, 결과를 한꺼번에 보려면 `list()`로 감싼다. 예를 들어 `list(map(lambda n: n * n, [1, 2, 3]))`은 `[1, 4, 9]`이고, `list(filter(lambda n: n % 2 == 0, [1, 2, 3, 4]))`는 `[2, 4]`이다. 같은 일은 [7강 5절](../Lec07_Lists-and-Dictionaries/Concepts_Lecture.ko.md#5-리스트-컴프리헨션)의 리스트 컴프리헨션으로 `[n * n for n in [1, 2, 3]]`, `[n for n in [1, 2, 3, 4] if n % 2 == 0]`처럼 쓸 수도 있으며, 파이썬 문서도 `filter(function, iterable)`이 식 `(item for item in iterable if function(item))`과 같다고 설명한다 [6].
+
 > **주의:** PEP 8은 람다 함수를 변수에 대입하여 이름을 붙이기보다 `def`문을 쓰도록 권장한다 [1]. 이름이 필요한 함수라면 `def`가 더 읽기 쉽고 오류 메시지에도 함수 이름이 나타나기 때문이다. 또 위 예처럼 변수 이름을 `sum`으로 지으면 내장 함수 `sum()`을 가리게 된다.
 
 ---
@@ -1134,7 +1136,7 @@ flowchart TB
 
 *그림 7. 모듈 a.py, b.py와 초기화 파일 __init__.py로 이루어진 패키지*
 
-`__init__.py`는 그 폴더가 패키지임을 나타내고, 패키지를 처음 불러올 때 실행할 초기화 코드를 담는 파일이다. 이 파일이 없는 폴더도 이름 공간 패키지(namespace package)라는 특수한 형태로 불러올 수 있지만, 일반적인 패키지에는 이 파일을 둔다 [6]. 모듈로 프로그램을 나누면 관련된 함수를 한 파일에 모아 관리할 수 있고, 한 번 작성한 함수를 여러 프로그램에서 다시 쓸 수 있다.
+`__init__.py`는 그 폴더가 패키지임을 나타내고, 패키지를 처음 불러올 때 실행할 초기화 코드를 담는 파일이다. 이 파일이 없는 폴더도 이름 공간 패키지(namespace package)라는 특수한 형태로 불러올 수 있지만, 일반적인 패키지에는 이 파일을 둔다 [7]. 모듈로 프로그램을 나누면 관련된 함수를 한 파일에 모아 관리할 수 있고, 한 번 작성한 함수를 여러 프로그램에서 다시 쓸 수 있다.
 
 ### 8.2 모듈의 작성과 사용
 
@@ -1201,7 +1203,7 @@ h.add(10, 20)
 
 ### 8.3 import문이 모듈을 찾는 방법
 
-`import h`가 실행되면 파이썬은 다음 순서로 일을 한다 [6].
+`import h`가 실행되면 파이썬은 다음 순서로 일을 한다 [7].
 
 1. **이미 불러온 모듈인지 확인한다.** 같은 프로그램에서 이미 불러온 모듈이면 그 모듈을 다시 사용하고, 아래 단계를 건너뛴다.
 2. **모듈 검색 경로에서 `h.py`를 찾는다.** 검색 경로는 `sys.path`라는 목록에 들어 있으며, 실행한 프로그램 파일이 있는 폴더(대화형 셸이면 현재 폴더), 환경 변수 `PYTHONPATH`에 지정한 폴더, 표준 라이브러리와 설치한 외부 패키지가 있는 폴더의 순서로 찾는다.
@@ -1214,7 +1216,7 @@ h.add(10, 20)
 
 ### 8.4 직접 실행할 때와 import될 때
 
-모듈의 맨 위 수준 코드는 `import`될 때 실행된다. 모듈 파일 안에 함수를 시험하는 코드를 넣어 두고 싶을 때, 그 코드가 `import`할 때마다 실행되면 곤란하다. 이때 모듈마다 자동으로 만들어지는 변수 `__name__`을 이용한다. `__name__`은 파일을 직접 실행하면 `"__main__"`이고, 다른 파일이 `import`하면 모듈 이름이 된다 [6].
+모듈의 맨 위 수준 코드는 `import`될 때 실행된다. 모듈 파일 안에 함수를 시험하는 코드를 넣어 두고 싶을 때, 그 코드가 `import`할 때마다 실행되면 곤란하다. 이때 모듈마다 자동으로 만들어지는 변수 `__name__`을 이용한다. `__name__`은 파일을 직접 실행하면 `"__main__"`이고, 다른 파일이 `import`하면 모듈 이름이 된다 [7].
 
 `calc_mod.py`:
 
@@ -1440,4 +1442,5 @@ calc_mod
 3. Python Software Foundation, "Execution model," *The Python Language Reference*, Python 3.13. https://docs.python.org/3.13/reference/executionmodel.html
 4. Python Software Foundation, "Classes," *The Python Tutorial*, Python 3.13. https://docs.python.org/3.13/tutorial/classes.html
 5. Python Software Foundation, "What's New In Python 3.8," *Python 3 Documentation*, Python 3.13. https://docs.python.org/3.13/whatsnew/3.8.html
-6. Python Software Foundation, "Modules," *The Python Tutorial*, Python 3.13. https://docs.python.org/3.13/tutorial/modules.html
+6. Python Software Foundation, "Built-in Functions," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/functions.html
+7. Python Software Foundation, "Modules," *The Python Tutorial*, Python 3.13. https://docs.python.org/3.13/tutorial/modules.html

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Distinguish text files from binary files, and compute how a string becomes bytes when encoded in UTF-8 and cp949
@@ -118,7 +118,7 @@ A가 A가
 
 - **`encode()` and `decode()`:** `str.encode(encoding)` turns a string into `bytes`, and `bytes.decode(encoding)` turns `bytes` into a string. Encoding and decoding with the same encoding returns the original string.
 - **The difference in length:** `"A가"` has 2 characters, but it is 4 bytes in UTF-8 and 3 bytes in cp949. `len()` counts characters for a `str` and bytes for a `bytes`.
-- **How `bytes` are displayed:** As in `b'A\xea\xb0\x80'`, printable ASCII characters appear as they are and other bytes appear as `\x` followed by two hexadecimal digits. `list(b)` shows each byte as an integer, and `b.hex(" ")` shows them in hexadecimal. The form `hex(" ")`, which inserts a separator, is available from Python 3.8 [3]; in 3.7, `b.hex()` without arguments gives the hexadecimal digits joined without separators, as in `41eab080`.
+- **How `bytes` are displayed:** As in `b'A\xea\xb0\x80'`, printable ASCII characters appear as they are and other bytes appear as `\x` followed by two hexadecimal digits. `list(b)` shows each byte as an integer, and `b.hex(" ")` shows them in hexadecimal with a space between bytes. `b.hex()` without arguments gives the hexadecimal digits joined without separators, as in `41eab080` [3].
 - **The size of Hangul:** `"한글 파이썬"`, made of one space and five Hangul syllables, is $1 + 5 \times 3 = 16$ bytes in UTF-8 and $1 + 5 \times 2 = 11$ bytes in cp949. All 11,172 Hangul syllables (from U+AC00 `가` to U+D7A3 `힣`) are 3 bytes each in UTF-8 and 2 bytes each in cp949.
 
 UTF-8 is a variable-length encoding that uses 1-4 bytes depending on the size of the code point [4].
@@ -175,7 +175,7 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc7 in position 0: invalid 
 - **Reading UTF-8 bytes as cp949:** The six bytes are wrongly grouped into cp949's 2-byte units, producing entirely different characters. `errors="replace"` means replace bytes that cannot be interpreted with `�` (U+FFFD); without this argument an error occurs. Meaningless characters that result from reading with the wrong encoding in this way are commonly called garbled text (mojibake).
 - **Reading cp949 bytes as UTF-8:** The first byte `0xC7` is `11000111` in binary, the start of a 2-byte character, but the next byte `0xD1` (`11010001`) does not start with `10`, which violates the rules of UTF-8. Hence the `UnicodeDecodeError`.
 
-The same thing happens when opening files. If `open()` is not given an `encoding`, Python 3.13 uses the operating system's locale encoding [1]. On macOS and most Linux systems this is UTF-8, but on Korean Windows it is cp949. The following `win_default.py` reproduces, with `encoding="cp949"`, the situation of reading a UTF-8 file as cp949.
+The same thing happens when opening files. If `open()` is not given an `encoding`, Python up to 3.14 uses the operating system's locale encoding [1]. On macOS and most Linux systems this is UTF-8, but on Korean Windows it is cp949. From Python 3.15, UTF-8 mode is on by default, so UTF-8 is used regardless of the operating system even when no `encoding` is given [5]. The following `win_default.py` reproduces, with `encoding="cp949"`, the situation of reading a UTF-8 file as cp949.
 
 ```python wide-ok
 with open("memo.txt", "w", encoding="utf-8") as f:
@@ -193,7 +193,7 @@ Traceback (most recent call last):
 UnicodeDecodeError: 'cp949' codec can't decode byte 0x84 in position 9: illegal multibyte sequence
 ```
 
-A file saved without `encoding` on macOS and read without `encoding` on Korean Windows produces exactly this error. Conversely, writing a character that cp949 cannot represent (such as an emoji) to a cp949 file causes a `UnicodeEncodeError`. Therefore, **always state `encoding="utf-8"` explicitly** when opening text files [5]. Every example in this unit does so.
+Reading a UTF-8 file made on macOS without `encoding` in Python 3.14 or earlier on Korean Windows produces exactly this error. Conversely, reading an old cp949 file from Korean Windows without `encoding` in Python 3.15 or later decodes it as UTF-8 and raises a `UnicodeDecodeError`. Also, writing a character that cp949 cannot represent (such as an emoji) to a cp949 file causes a `UnicodeEncodeError`. Therefore, so that a program behaves the same on every version and operating system, **always state `encoding="utf-8"` explicitly** when opening text files [5], [6]. Every example in this unit does so.
 
 > **Caution:** Old text files made on Korean Windows and CSV files exported by some programs may be stored in cp949. Such files must be read with `encoding="cp949"`, and if the encoding is unknown, the bytes must be read and examined to decide. Because the encoding cannot be determined with certainty from a file's contents, the surest approach is for the parties exchanging files to agree on the encoding.
 
@@ -230,7 +230,7 @@ print(text, end="")
 
 `open(file name, mode, encoding=encoding)` opens a file and returns an object that handles it.
 
-> **Definition:** A **file object** is an object that represents an open file and lets the file's data be read and written through methods such as `read()` and `write()` [6]. A file object remembers the **file position**, the place where the next read or write happens.
+> **Definition:** A **file object** is an object that represents an open file and lets the file's data be read and written through methods such as `read()` and `write()` [7]. A file object remembers the **file position**, the place where the next read or write happens.
 
 - **Opening with `"w"` and writing:** `write()` writes a string to the file and returns the **number of characters** written. `"첫째 줄\n"` has 5 characters: 3 Hangul syllables, 1 space, and 1 newline. The file stores the $3 \times 3 + 1 + 1 = 11$ bytes of its UTF-8 encoding.
 - **`write()` does not end the line:** Unlike `print()`, `write()` writes only the string it receives. To end a line, put `\n` at the end of the string explicitly.
@@ -313,7 +313,7 @@ How to handle such errors without stopping the program is covered in Lecture 11.
 
 An open file must always be closed. If it is not, the data written last may not be recorded in the file (Section 4.5), and the operating system limits how many files one program can have open at once. Calling `f.close()` directly, however, has two weaknesses: it is easy to forget, and if an error occurs before `close()` is reached, it is never called.
 
-The `with` statement closes the file automatically when the indented block ends. It closes the file even if an error occurs in the block [5].
+The `with` statement closes the file automatically when the indented block ends. It closes the file even if an error occurs in the block [6].
 
 ```python
 with open("memo.txt", encoding="utf-8") as f:
@@ -390,7 +390,7 @@ with open("scores.txt", encoding="utf-8") as f:
 
 - **`read()`:** Reads the entire file as one string. Newlines are included as `\n` characters, so the length is $7 + 7 + 8 + 1 + 8 = 31$ characters.
 - **`read(n)`:** Reads at most `n` characters from the file position. The first `read(6)` read `'Kim 85'` and moved the file position past it, so the second `read(6)` starts reading at the newline.
-- **`tell()`:** Reports the current file position. This file contains only ASCII characters, so 12 equals the number of bytes read, but in general the value that text-mode `tell()` returns is neither a character count nor a byte count; it is only good for passing back to `seek()` [6].
+- **`tell()`:** Reports the current file position. This file contains only ASCII characters, so 12 equals the number of bytes read, but in general the value that text-mode `tell()` returns is neither a character count nor a byte count; it is only good for passing back to `seek()` [7].
 
 `read()` is simple, but it loads the whole file into memory. Reading a log file of several gigabytes with `read()` can exhaust memory, so large files are processed one line at a time as in Section 3.3.
 
@@ -414,7 +414,7 @@ with open("scores.txt", encoding="utf-8") as f:
 
 - **`readline()`:** Reads and returns one line, up to and including the newline character. The returned string ends with `\n`.
 - **`readlines()`:** Reads all remaining lines and returns a list whose elements are the lines. Two lines were already read, so the list starts from the third line.
-- **End of file:** When nothing is left to read, `readline()` returns the empty string `''`. A blank line is `'\n'`, so it is distinguishable from the end of the file [5].
+- **End of file:** When nothing is left to read, `readline()` returns the empty string `''`. A blank line is `'\n'`, so it is distinguishable from the end of the file [6].
 
 This property allows a file to be read one line at a time with a `while` statement.
 
@@ -438,7 +438,7 @@ When a blank line is met, `line` is `'\n'`, so the loop does not stop; it stops 
 
 ### 3.3 Iterating over a File Object
 
-A file object can be iterated over with a `for` statement, giving one line per iteration. It does the same job as the `while` statement of Section 3.2 more briefly, and it keeps only one line in memory at a time, so it works for large files too [5]. This is the default way to process a text file line by line.
+A file object can be iterated over with a `for` statement, giving one line per iteration. It does the same job as the `while` statement of Section 3.2 more briefly, and it keeps only one line in memory at a time, so it works for large files too [6]. This is the default way to process a text file line by line.
 
 ```python
 with open("scores.txt", encoding="utf-8") as f:
@@ -620,7 +620,7 @@ b'a\r\nb\r\n'
 
 ### 4.5 Buffering and flush()
 
-Writing to the disk directly at every `write()` call would be very slow, because disk access takes far longer than memory access. Therefore a file object collects the data to be written in a **buffer** in memory and hands it to the operating system all at once when the buffer fills or the file is closed. `flush()` sends the data collected in the buffer out immediately [6].
+Writing to the disk directly at every `write()` call would be very slow, because disk access takes far longer than memory access. Therefore a file object collects the data to be written in a **buffer** in memory and hands it to the operating system all at once when the buffer fills or the file is closed. `flush()` sends the data collected in the buffer out immediately [7].
 
 ```python wide-ok
 f = open("buf.txt", "w", encoding="utf-8")
@@ -652,7 +652,7 @@ Even after `write()` has finished, reading through another file object finds the
 
 ### 5.1 Reading and Writing Bytes
 
-Adding `b` to the mode opens a file in binary mode. In binary mode there is no encoding and no newline translation; `read()` returns `bytes` and `write()` accepts `bytes` [5]. The following program creates and reads a file that imitates the beginning of a PNG image file. Every PNG file begins with the fixed 8 bytes `89 50 4E 47 0D 0A 1A 0A`, and programs check this signature to decide whether a file is a PNG [7].
+Adding `b` to the mode opens a file in binary mode. In binary mode there is no encoding and no newline translation; `read()` returns `bytes` and `write()` accepts `bytes` [6]. The following program creates and reads a file that imitates the beginning of a PNG image file. Every PNG file begins with the fixed 8 bytes `89 50 4E 47 0D 0A 1A 0A`, and programs check this signature to decide whether a file is a PNG [8].
 
 ```python wide-ok
 header = b"\x89PNG\r\n\x1a\n"
@@ -705,7 +705,7 @@ TypeError: a bytes-like object is required, not 'str'
 
 Indexing `bytes` gives an integer from 0 to 255 (`0x89` is 137), and slicing gives `bytes`. To write a string to a file opened in binary mode, it must first be converted with `encode()`. Also, binary mode accepts no `encoding`; `open("x.bin", "rb", encoding="utf-8")` causes `ValueError: binary mode doesn't take an encoding argument`.
 
-> **Caution:** Opening a binary file such as an image, music, or compressed file in text mode causes decoding errors or corrupts the file because newline translation changes bytes [5]. Handle files that are not text with `"rb"` and `"wb"`, whatever their contents.
+> **Caution:** Opening a binary file such as an image, music, or compressed file in text mode causes decoding errors or corrupts the file because newline translation changes bytes [6]. Handle files that are not text with `"rb"` and `"wb"`, whatever their contents.
 
 ### 5.2 seek() and tell()
 
@@ -721,7 +721,7 @@ byte offset  0                       8           12                          21
 
 *Figure 2. File positions that seek() moves to in a 21-byte file*
 
-In binary mode the file position is measured in bytes, so it can be moved freely to any position. In text mode a single character can span several bytes, so `seek()` should be given only `seek(0)`, which goes to the beginning, `seek(0, 2)`, which goes to the end, or a value previously returned by `tell()` [6].
+In binary mode the file position is measured in bytes, so it can be moved freely to any position. In text mode a single character can span several bytes, so `seek()` should be given only `seek(0)`, which goes to the beginning, `seek(0, 2)`, which goes to the end, or a value previously returned by `tell()` [7].
 
 ### 5.3 Copying a Large File in Pieces
 
@@ -761,7 +761,7 @@ True
 
 ### 6.1 Path Objects
 
-Joining paths as strings, as in `"data" + "/" + "scores.txt"`, requires dealing directly with separators that differ by operating system (`/` and `\`) and with duplicated separators. `Path` from the standard module `pathlib` handles paths as objects [8]. Joining `Path` objects, or a `Path` and a string, with the `/` operator creates a child path. This `/` is an instance of the operator overloading covered in Lecture 9.
+Joining paths as strings, as in `"data" + "/" + "scores.txt"`, requires dealing directly with separators that differ by operating system (`/` and `\`) and with duplicated separators. `Path` from the standard module `pathlib` handles paths as objects [9]. Joining `Path` objects, or a `Path` and a string, with the `/` operator creates a child path. This `/` is an instance of the operator overloading covered in Lecture 9.
 
 ```python
 from pathlib import Path
@@ -824,7 +824,7 @@ Both times, `settings.txt` is created in the same `proj` folder as `script_dir.p
 
 ### 6.2 Working with Files and Folders
 
-`Path` has methods that create folders, look inside folders, and read, write, and delete files [8].
+`Path` has methods that create folders, look inside folders, and read, write, and delete files [9].
 
 ```python wide-ok
 from pathlib import Path
@@ -854,9 +854,9 @@ True True
 16
 ```
 
-- **`mkdir(parents=True, exist_ok=True)`:** Creates a folder. `parents=True` also creates the intermediate folder `data` if it is missing, and `exist_ok=True` raises no error if the folder already exists. Without these two arguments, an existing folder causes a `FileExistsError` and a missing intermediate folder causes a `FileNotFoundError` [8].
+- **`mkdir(parents=True, exist_ok=True)`:** Creates a folder. `parents=True` also creates the intermediate folder `data` if it is missing, and `exist_ok=True` raises no error if the folder already exists. Without these two arguments, an existing folder causes a `FileExistsError` and a missing intermediate folder causes a `FileNotFoundError` [9].
 - **`write_text()` and `read_text()`:** Open the file, write or read it, and close it in one call. They suit short files, and `encoding` is stated explicitly just as with `open()`.
-- **`iterdir()` and `glob()`:** `iterdir()` gives every entry in the folder, and `glob("*.txt")` gives only the entries whose names match the pattern, one `Path` at a time. `*` matches any characters. The order is not fixed, so the names were sorted with `sorted()` before printing [8].
+- **`iterdir()` and `glob()`:** `iterdir()` gives every entry in the folder, and `glob("*.txt")` gives only the entries whose names match the pattern, one `Path` at a time. `*` matches any characters. The order is not fixed, so the names were sorted with `sorted()` before printing [9].
 - **`unlink()`:** Deletes a file. A deleted file does not go to the trash and cannot be recovered.
 - **`stat().st_size`:** Reports the size of the file in bytes. `"a.txt의 내용\n"` has 6 ASCII characters, 3 Hangul syllables, and 1 newline, so it is $6 + 3 \times 3 + 1 = 16$ bytes.
 
@@ -870,7 +870,7 @@ True True
 
 > **Definition:** **CSV (comma-separated values)** is a text file format that writes one row of a table per line and separates the values within a row with commas.
 
-It is the format most often used when spreadsheet programs and data analysis tools exchange tables. If a value contains a comma, a double quotation mark, or a newline, the value is enclosed in double quotation marks, and double quotation marks inside the value are doubled. Because of these rules, splitting CSV directly with `split(",")` gives wrong results. The standard module `csv` handles the rules [9].
+It is the format most often used when spreadsheet programs and data analysis tools exchange tables. If a value contains a comma, a double quotation mark, or a newline, the value is enclosed in double quotation marks, and double quotation marks inside the value are doubled. Because of these rules, splitting CSV directly with `split(",")` gives wrong results. The standard module `csv` handles the rules [10].
 
 ### 7.2 csv.writer and csv.reader
 
@@ -897,8 +897,8 @@ with open("scores.csv", encoding="utf-8", newline="") as f:
 
 - **`csv.writer(f)`:** Takes a file object and creates an object that writes CSV. `writerow(list)` writes one row, and `writerows(list of lists)` writes several rows. The number 85 is written automatically as the string `85`.
 - **Quoting:** The value `Lee, Jr.`, which contains a comma, the value containing double quotation marks, and the value containing a newline were enclosed in double quotation marks, and each `"` inside a value was written as `""`.
-- **End of a row:** The `csv` module writes `\r\n` at the end of each row by default [9].
-- **`newline=""`:** The `csv` module handles newlines itself, so the file must be opened without newline translation. Without this argument, newlines inside quoted values are misinterpreted, and on Windows an extra `\r` is added when writing [9].
+- **End of a row:** The `csv` module writes `\r\n` at the end of each row by default [10].
+- **`newline=""`:** The `csv` module handles newlines itself, so the file must be opened without newline translation. Without this argument, newlines inside quoted values are misinterpreted, and on Windows an extra `\r` is added when writing [10].
 
 ```python
 import csv
@@ -925,7 +925,7 @@ print(lines[2].split(","))
 
 - **`csv.reader(f)`:** Gives one row per iteration as a list of strings. The commas and newlines inside quoted values have been restored.
 - **`next(reader)`:** A built-in function that takes out the next row. Taking out the header row first leaves the `for` statement to loop over the data rows only.
-- **Every value is a string:** Even the score is read as `'85'`, so convert it with `int()` before computing [9].
+- **Every value is a string:** Even the score is read as `'85'`, so convert it with `int()` before computing [10].
 - **The failure of splitting directly:** Splitting lines and commas by hand, as in the last line, cuts `Lee, Jr.` into two pieces and mixes quotation marks and `\r` into the values.
 
 ### 7.3 DictWriter and DictReader
@@ -960,7 +960,7 @@ print(total)
 255
 ```
 
-- **`DictWriter`:** The names and order of the columns must be given with `fieldnames`. `writeheader()` writes the column names on the first line, and `writerows()` writes the values of each dictionary in that order. If a dictionary has a key not in `fieldnames`, a `ValueError` occurs by default [9].
+- **`DictWriter`:** The names and order of the columns must be given with `fieldnames`. `writeheader()` writes the column names on the first line, and `writerows()` writes the values of each dictionary in that order. If a dictionary has a key not in `fieldnames`, a `ValueError` occurs by default [10].
 - **`DictReader`:** Uses the first row as the column names and gives the remaining rows as `{column name: value}` dictionaries. The values are still strings.
 - **The total:** $85 + 92 + 78 = 255$.
 
@@ -976,7 +976,7 @@ print(total)
 
 > **Definition:** **JSON (JavaScript Object Notation)** is a text format that represents structured data by nesting objects (sets of name-value pairs), arrays, strings, numbers, true and false, and null.
 
-While CSV suits tables in which every row has the same columns, JSON suits nested data, such as a list containing dictionaries that contain lists in turn. It is widely used as the format in which web services exchange data, and also for configuration files. The standard module `json` maps Python values and JSON text as follows [10].
+While CSV suits tables in which every row has the same columns, JSON suits nested data, such as a list containing dictionaries that contain lists in turn. It is widely used as the format in which web services exchange data, and also for configuration files. The standard module `json` maps Python values and JSON text as follows [11].
 
 | Python | JSON | Example |
 |:-----|:-----|:-----|
@@ -993,7 +993,7 @@ JSON strings must be enclosed in double quotation marks, and true and false are 
 
 ### 8.2 json.dump() and json.load()
 
-`json.dump(value, file)` writes a Python value to a file as JSON text, and `json.load(file)` reads JSON text from a file and returns it as a Python value. There are also `json.dumps()` and `json.loads()`, which exchange strings instead of files (the final `s` stands for string). JSON files are written and read in UTF-8 [5].
+`json.dump(value, file)` writes a Python value to a file as JSON text, and `json.load(file)` reads JSON text from a file and returns it as a Python value. There are also `json.dumps()` and `json.loads()`, which exchange strings instead of files (the final `s` stands for string). JSON files are written and read in UTF-8 [6].
 
 ```python wide-ok
 import json
@@ -1035,8 +1035,8 @@ print(loaded == profile, type(loaded["scores"]))
 True <class 'list'>
 ```
 
-- **`ensure_ascii`:** With the default `True`, non-ASCII characters are replaced by escapes such as `\ud64d`. The meaning is the same but people cannot read it, so JSON containing Hangul is written with `ensure_ascii=False` [10].
-- **`indent=2`:** Indents nested structures by two spaces per level so that people can read them easily. If omitted, everything is written on one line [10].
+- **`ensure_ascii`:** With the default `True`, non-ASCII characters are replaced by escapes such as `\ud64d`. The meaning is the same but people cannot read it, so JSON containing Hangul is written with `ensure_ascii=False` [11].
+- **`indent=2`:** Indents nested structures by two spaces per level so that people can read them easily. If omitted, everything is written on one line [11].
 - **Value correspondence:** `False` was written as `false` and `None` as `null`, and reading turns them back into `False` and `None`.
 - **Round trip:** The `loaded` value read back equals the original dictionary.
 
@@ -1059,7 +1059,7 @@ print(back == data)
 False
 ```
 
-- **Keys are always strings:** The keys of a JSON object can only be strings, so the integer key 1 becomes `"1"` and comes back as the string `'1'` when read [10].
+- **Keys are always strings:** The keys of a JSON object can only be strings, so the integer key 1 becomes `"1"` and comes back as the string `'1'` when read [11].
 - **Tuples become lists:** JSON has no tuples, so a tuple is written as an array and becomes a list when read.
 - **Values that cannot be represented:** Sets and objects of user-defined classes have no corresponding JSON form. `json.dumps({"s": {1, 2}})` causes `TypeError: Object of type set is not JSON serializable`, so convert such values to lists or dictionaries before saving.
 
@@ -1220,9 +1220,10 @@ When saving data to a file, choose the format and the way of opening the file ac
 2. Python Software Foundation, "codecs - Codec registry and base classes," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/codecs.html
 3. Python Software Foundation, "Built-in Types," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/stdtypes.html
 4. F. Yergeau, "UTF-8, a transformation format of ISO 10646," RFC 3629, Nov. 2003. https://www.rfc-editor.org/rfc/rfc3629
-5. Python Software Foundation, "Input and Output," *The Python Tutorial*, Python 3.13. https://docs.python.org/3.13/tutorial/inputoutput.html
-6. Python Software Foundation, "io - Core tools for working with streams," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/io.html
-7. W3C, "Portable Network Graphics (PNG) Specification (Third Edition)," W3C Recommendation, 2025. https://www.w3.org/TR/png-3/
-8. Python Software Foundation, "pathlib - Object-oriented filesystem paths," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/pathlib.html
-9. Python Software Foundation, "csv - CSV File Reading and Writing," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/csv.html
-10. Python Software Foundation, "json - JSON encoder and decoder," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/json.html
+5. Python Software Foundation, "What's new in Python 3.15," *Python 3.15 Documentation*. https://docs.python.org/3.15/whatsnew/3.15.html
+6. Python Software Foundation, "Input and Output," *The Python Tutorial*, Python 3.13. https://docs.python.org/3.13/tutorial/inputoutput.html
+7. Python Software Foundation, "io - Core tools for working with streams," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/io.html
+8. W3C, "Portable Network Graphics (PNG) Specification (Third Edition)," W3C Recommendation, 2025. https://www.w3.org/TR/png-3/
+9. Python Software Foundation, "pathlib - Object-oriented filesystem paths," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/pathlib.html
+10. Python Software Foundation, "csv - CSV File Reading and Writing," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/csv.html
+11. Python Software Foundation, "json - JSON encoder and decoder," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/json.html

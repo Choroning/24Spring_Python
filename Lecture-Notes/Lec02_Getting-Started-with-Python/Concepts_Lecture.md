@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain the relationship among programs, programming languages, and translator programs
@@ -120,39 +120,23 @@ There is an apple
 
 ### 3.1 Installing Python
 
-Python can be downloaded free of charge from the official website http://www.python.org/. Go to the site and choose the latest version for the operating system in use from the Downloads menu.
+Python can be downloaded free of charge from the Downloads menu of the official website https://www.python.org/. A new feature version comes out every October. From 3.13 on, each version receives bug fixes and security fixes for its first two years and only security fixes for the next three years, and its support ends five years after its release [1], [2]. The table of support status by version on the download page (Active Python releases) also lists the end of support for 3.15, released on 2026-10-09, as 2031-10 [3]. So download the latest stable version at the time of installation. The old Python 2 reached its end of support on 2020-01-01 [4] and differs from Python 3 in parts of its syntax, so install Python 3 when learning Python today.
 
-![Figure 3. The download page of python.org and the support status of each version](../../images/Lec02_p05.png)
-
-*Figure 3. The download page of python.org and the support status of each version*
-
-The "Download Python 3.10.2" button in Figure 3 shows the latest version at the time the screen was captured. New release versions keep coming out, so download the latest stable version at the time of installation. The table at the bottom (Active Python Releases) shows when support ends for each version. The old Python 2 (2.7) reached its end of support (end-of-life) on 2020-01-01 and differs from Python 3 in parts of its syntax, so install Python 3 when learning Python today.
-
-Running the installer for Windows displays the following window. Figure 4 is an example for version 3.5.0, but the latest versions have the same layout.
-
-![Figure 4. The first screen of the Python installer for Windows](../../images/Lec02_p06.png)
-
-*Figure 4. The first screen of the Python installer for Windows*
-
-1. Check **Add Python to PATH** at the bottom. This allows Python to be run with the `python` command from any folder in a terminal such as the Command Prompt.
-2. Make sure that **Install launcher for all users (recommended)** is checked. The launcher is a program that finds and runs the installed Python with the `py` command.
-3. Click **Install Now**. This option installs IDLE, pip (a tool for installing external libraries), and the documentation together with Python, and creates shortcuts and file associations for `.py` files.
+On Windows, the method recommended by the official documentation is the **Python install manager**, which is obtained from the download page of python.org or from the Microsoft Store. Installing the install manager makes the `python` and `py` commands available in a terminal, and running `python` when no Python is installed yet installs the latest version automatically [5]. The older Windows installer added the install folder to PATH when **Add Python to PATH** was checked on its first screen, but this installer is deprecated since 3.14 and is no longer produced from 3.16 on [5].
 
 > **Definition:** **PATH** is an environment variable holding the list of folders in which the operating system looks for the executable file matching a command name. If the folder where Python is installed is not in PATH, the operating system cannot find Python even when `python` is entered in a terminal.
-
-> **Note:** The screens and option names of the installer change from version to version. Windows installers like the one in Figure 4 are no longer produced from Python 3.16 on, and the official Python documentation recommends the **Python install manager** instead [1]. Whichever method is used, Python should then be runnable from a terminal by its command name.
 
 On macOS, the macOS installer from python.org is used, and Linux usually has `python3` installed already. After installation, enter `python --version` in a terminal (`python3 --version` on macOS and Linux) to check the installed version.
 
 ### 3.2 IDLE and the Interactive Mode
 
-**IDLE** is the Integrated Development and Learning Environment installed together with Python [2]. It provides a shell window for entering and running code and an editor window for writing code in files. On Windows, search for IDLE in the Start menu or find IDLE in the Python 3.x folder and run it.
+**IDLE** is the Integrated Development and Learning Environment installed together with Python [6]. It provides a shell window for entering and running code and an editor window for writing code in files. On Windows, IDLE can be run by searching for it in the Start menu, and on any operating system it can also be run by entering `python -m idlelib` (`python3 -m idlelib` on macOS and Linux) in a terminal [6].
 
 When IDLE starts, the **Python shell** window opens. The first lines show the Python version information, and the `>>>` below them is the **prompt**, a sign that Python is waiting for a command. Typing `print("hello world!")` after the prompt and pressing Enter prints the result on the next line right away.
 
-![Figure 5. The IDLE shell after printing hello world!](../../images/Lec02_p07.png)
+![Figure 3. The IDLE shell after printing hello world!](../../images/Lec02_p07.png)
 
-*Figure 5. The IDLE shell after printing hello world!*
+*Figure 3. The IDLE shell after printing hello world!*
 
 > **Definition:** The **interactive mode** is the mode in which Python executes each line as soon as it is entered and shows the result, and it is also called the interpreter mode.
 
@@ -192,7 +176,7 @@ The result is 14 units.
 
 The argument `2*7` is calculated to 14 before it is printed. `print()` puts one space between values and moves to a new line after the last value. So the output is `The result is 14 units.`.
 
-> **Note:** The character placed between values and the character added at the end can be changed with the `sep` and `end` arguments of `print()`. Their default values are a single space and a newline character, respectively [3]. For example, `print("2024", "03", "11", sep="-")` puts a hyphen between the values and prints `2024-03-11`.
+> **Note:** The character placed between values and the character added at the end can be changed with the `sep` and `end` arguments of `print()`. Their default values are a single space and a newline character, respectively [7]. For example, `print("2024", "03", "11", sep="-")` puts a hyphen between the values and prints `2024-03-11`.
 
 ---
 
@@ -223,7 +207,7 @@ After starting IDLE, entering the calculation that converts 90 degrees Fahrenhei
 
 In the interactive mode, entering just a variable name or an expression, without `print()`, also displays its value. For example, entering `>>> ctemp` shows `32.22222222222222`.
 
-> **Note:** **Division that differs from C.** In C, dividing an integer by an integer is integer division, which keeps only the quotient. So if `.0` is removed from the constants of the formula and the calculation uses integers only, `5 / 9` becomes 0, and when the Fahrenheit temperature is the integer 90, `(90 - 32) * 5 / 9` becomes 32 instead of 32.222..., so no digits after the decimal point appear in the result. In Python 3, `/` always produces a floating-point result even when the operands are integers, so `5 / 9` is `0.5555555555555556` and `(90 - 32) * 5 / 9` is `32.22222222222222` [4]. Division that keeps only the quotient uses a separate operator, `//` (Section 8.2).
+> **Note:** **Division that differs from C.** In C, dividing an integer by an integer is integer division, which keeps only the quotient. So if `.0` is removed from the constants of the formula and the calculation uses integers only, `5 / 9` becomes 0, and when the Fahrenheit temperature is the integer 90, `(90 - 32) * 5 / 9` becomes 32 instead of 32.222..., so no digits after the decimal point appear in the result. In Python 3, `/` always produces a floating-point result even when the operands are integers, so `5 / 9` is `0.5555555555555556` and `(90 - 32) * 5 / 9` is `32.22222222222222` [8]. Division that keeps only the quotient uses a separate operator, `//` (Section 8.2).
 
 ### 5.2 Script Mode and Source Files
 
@@ -233,22 +217,7 @@ Therefore, the instructions are saved in a file with a text editor, and then the
 
 ### 5.3 Writing, Saving, and Running a Source File in IDLE
 
-Handling a source file in IDLE takes four steps.
-
-| Step | Menu | Shortcut | What It Does |
-|:-----|:-----|:-----|:-----|
-| Write | [File] → [New File] in the shell window | Ctrl+N | Opens an empty editor window |
-| Save | [File] → [Save] in the editor window | Ctrl+S | Saves the code as a `.py` file |
-| Run | [Run] → [Run Module] in the editor window | F5 | Runs the saved file and prints the result in the shell window |
-| Reopen | [File] → [Open] | Ctrl+O | Going to the folder where the file was saved and selecting it shows the source again in an editor window |
-
-*Table 1. Menus for writing, saving, running, and reopening a source file in IDLE*
-
-On macOS, use the Command key instead of Ctrl. Figure 6 shows the following three-line program entered in an editor window opened with [File] → [New File].
-
-![Figure 6. An editor window opened by choosing New File from the File menu of the IDLE shell](../../images/Lec02_p13.png)
-
-*Figure 6. An editor window opened by choosing New File from the File menu of the IDLE shell*
+Handling a source file in IDLE takes four steps. Choose [File] → [New File] in the shell window to open an empty editor window and write the code, save it as a `.py` file with [File] → [Save], and choose [Run] → [Run Module] (shortcut F5) to run the saved file and print the result in the shell window. A saved file can be opened again with [File] → [Open] and edited. The following is a three-line program entered in an editor window.
 
 ```python wide-ok
 print("My favorite food is pizza!")
@@ -258,9 +227,9 @@ print("yum"*10)
 
 Saving this code as `test.py` and choosing [Run] → [Run Module] displays a `RESTART` line in the shell window, followed by the output.
 
-![Figure 7. The result printed in the shell window by choosing Run Module from the Run menu of the editor window](../../images/Lec02_p15.png)
+![Figure 4. The result printed in the shell window by choosing Run Module from the Run menu of the editor window](../../images/Lec02_p15.png)
 
-*Figure 7. The result printed in the shell window by choosing Run Module from the Run menu of the editor window*
+*Figure 4. The result printed in the shell window by choosing Run Module from the Run menu of the editor window*
 
 ```text wide-ok
 My favorite food is pizza!
@@ -278,9 +247,9 @@ The three statements are executed in order from the top. Multiplying a string by
 
 **Turtle graphics** is a facility for drawing pictures by moving a turtle-shaped cursor (the turtle) on a Cartesian coordinate plane. Think of a turtle with a pen attached to its tail: as it walks across the screen, its trail is left as a line.
 
-![Figure 8. The trail of a turtle that has walked across the screen, left as a line](../../images/Lec02_p19.png)
+![Figure 5. The trail of a turtle that has walked across the screen, left as a line](../../images/Lec02_p19.png)
 
-*Figure 8. The trail of a turtle that has walked across the screen, left as a line*
+*Figure 5. The trail of a turtle that has walked across the screen, left as a line*
 
 > **Definition:** A **Cartesian plane** is a plane on which the position of a point is written $(x, y)$ using a horizontal x-axis and a vertical y-axis. In the turtle graphics window, the center of the window is the origin $(0, 0)$, x increases to the right, and y increases upward.
 
@@ -299,9 +268,9 @@ t.right(90)
 t.forward(100)
 ```
 
-![Figure 9. The red square drawn by the code above and the turtle at its final position](../../images/Lec02_p21.png)
+![Figure 6. The red square drawn by the code above and the turtle at its final position](../../images/Lec02_p21.png)
 
-*Figure 9. The red square drawn by the code above and the turtle at its final position*
+*Figure 6. The red square drawn by the code above and the turtle at its final position*
 
 - **`import turtle`:** Loads the `turtle` **module** of the standard library so that its features can be used as `turtle.name`. Modules are covered in Lecture 6.
 - **`t = turtle.Turtle()`:** Creates one turtle and stores it in the variable `t`. The turtle starts at the origin $(0, 0)$ facing right (east). Something created in this way is called an object, and how to create objects is covered in Lecture 8.
@@ -309,7 +278,7 @@ t.forward(100)
 - **`t.forward(100)`:** Moves 100 forward in the direction the turtle is facing, drawing a line.
 - **`t.right(90)`:** Turns 90 degrees to the right (clockwise) in place. To turn left, use `t.left(angle)`.
 
-The state of the turtle is determined by its position and heading. In the default (standard) mode, the heading is an angle measured counterclockwise with east as 0 degrees, so north is 90 degrees, west is 180 degrees, and south is 270 degrees [5]. Tracing the state after each command gives the following.
+The state of the turtle is determined by its position and heading. In the default (standard) mode, the heading is an angle measured counterclockwise with east as 0 degrees, so north is 90 degrees, west is 180 degrees, and south is 270 degrees [9]. Tracing the state after each command gives the following.
 
 | Order | Command | Position $(x, y)$ | Heading |
 |:-----|:-----|:-----|:-----|
@@ -322,11 +291,11 @@ The state of the turtle is determined by its position and heading. In the defaul
 | 6 | `t.right(90)` | (0, -100) | 90 degrees (north) |
 | 7 | `t.forward(100)` | (0, 0) | 90 degrees (north) |
 
-*Table 2. Position and heading of the turtle while it draws the square*
+*Table 1. Position and heading of the turtle while it draws the square*
 
-The turtle moves from the origin right, down, left, and up in that order, so the square is drawn to the lower right of the origin, and the turtle returns to the origin facing up. The arrow at the upper-left corner of the square in Figure 9 is this final state. Changing every `right(90)` to `left(90)` draws the square to the upper right of the origin.
+The turtle moves from the origin right, down, left, and up in that order, so the square is drawn to the lower right of the origin, and the turtle returns to the origin facing up. The arrow at the upper-left corner of the square in Figure 6 is this final state. Changing every `right(90)` to `left(90)` draws the square to the upper right of the origin.
 
-> **Caution:** In IDLE, the turtle graphics window stays open after the program ends, but when the program is run from a terminal with `python filename.py`, the window closes the moment the program ends. In that case, put `turtle.done()` on the last line of the program so that it waits until the user closes the window [5].
+> **Caution:** In IDLE, the turtle graphics window stays open after the program ends, but when the program is run from a terminal with `python filename.py`, the window closes the moment the program ends. In that case, put `turtle.done()` on the last line of the program so that it waits until the user closes the window [9].
 
 ---
 
@@ -387,7 +356,7 @@ A variable can store any kind of data. The same variable may hold an integer and
 | Floating-point number | `float` | 3.2, 3.14, 0.12 |
 | String | `str` | `'Hello World!'`, `"123"` |
 
-*Table 3. Basic data types stored in variables and their examples*
+*Table 2. Basic data types stored in variables and their examples*
 
 Even the same digits become a string when enclosed in quotation marks, and are not calculated like numbers. `+` between integers is addition, but `+` between strings is concatenation, which joins the two strings (Lecture 3).
 
@@ -404,7 +373,7 @@ Even the same digits become a string when enclosed in quotation marks, and are n
 
 The following rules must be followed when making variable names.
 
-- Use English letters and digits. Python 3 also accepts Unicode letters such as Hangul in names, but PEP 8 requires ASCII-only names that use English words wherever feasible in the standard library and encourages open source projects with a global audience to adopt the same policy [6].
+- Use English letters and digits. Python 3 also accepts Unicode letters such as Hangul in names, but PEP 8 requires ASCII-only names that use English words wherever feasible in the standard library and encourages open source projects with a global audience to adopt the same policy [10].
 - Uppercase and lowercase letters are distinguished. `Score` and `score` are different variables.
 - A name must start with a letter and must not start with a digit.
 - A name may start with `_` (the underscore character), and underscores may also appear in the middle.
@@ -420,7 +389,7 @@ The following rules must be followed when making variable names.
 | `2nd_base` | No | Cannot start with a digit |
 | `money#` | No | Symbols such as `#` cannot be used |
 
-*Table 4. Examples of variable names and whether they are allowed*
+*Table 3. Examples of variable names and whether they are allowed*
 
 Using a name that breaks the rules causes an error. A name starting with a digit is read by Python as a malformed number and gives `SyntaxError: invalid decimal literal`, and `for = 3`, which uses a keyword, gives `SyntaxError: invalid syntax` (messages of Python 3.13). In `money# = 100`, everything from `#` to the end of the line is treated as a comment (Section 12), leaving only `money`, so a `NameError` occurs for the undefined name `money`. The list of Python keywords can be checked with the `keyword` module.
 
@@ -432,7 +401,7 @@ Using a name that breaks the rules causes an error. A name starting with a digit
 35
 ```
 
-There are two conventions for names made of several words. **Camel case** writes the first letter of the variable in lowercase and the first letter of each remaining word in uppercase. For example, as in `myNewCar`, the first `m` is lowercase and the first letters of the remaining words are uppercase. The name comes from the capital letters rising like the humps of a camel. On the other hand, PEP 8, Python's official style guide, recommends **snake case**, which joins lowercase words with underscores, for variable and function names (`my_new_car`) [6]. Whichever is chosen, it is best to use one consistently within a program and to use names that reveal the meaning of the value, such as `score` and `total_price`, rather than `a` and `b`.
+There are two conventions for names made of several words. **Camel case** writes the first letter of the variable in lowercase and the first letter of each remaining word in uppercase. For example, as in `myNewCar`, the first `m` is lowercase and the first letters of the remaining words are uppercase. The name comes from the capital letters rising like the humps of a camel. On the other hand, PEP 8, Python's official style guide, recommends **snake case**, which joins lowercase words with underscores, for variable and function names (`my_new_car`) [10]. Whichever is chosen, it is best to use one consistently within a program and to use names that reveal the meaning of the value, such as `score` and `total_price`, rather than `a` and `b`.
 
 ### 7.4 Assigning Several Variables
 
@@ -465,7 +434,7 @@ Before:                  a = 1, b = 2
 After:                   a = 2, b = 1
 ```
 
-*Figure 10. How the multiple assignment `a, b = b, a` swaps two values*
+*Figure 7. How the multiple assignment `a, b = b, a` swaps two values*
 
 If assignment could target only one variable at a time, as in C, the original value 1 of `a` would be lost the moment `a = b` ran, so a swap would need one more temporary variable, as in `temp = a`, `a = b`, `b = temp`. Multiple assignment reduces these three statements to one.
 
@@ -502,7 +471,7 @@ graph TD
     E -->|"evaluate"| V["Value of the expression 40"]
 ```
 
-*Figure 11. The operands and operator that make up the expression 5 * 8, and its value*
+*Figure 8. The operands and operator that make up the expression 5 * 8, and its value*
 
 ### 8.2 Arithmetic Operators
 
@@ -517,11 +486,11 @@ Python represents addition, subtraction, multiplication, division, and the remai
 | Division | `/` | `7 / 4` | 1.75 |
 | Remainder | `%` | `7 % 4` | 3 |
 
-*Table 5. Python's arithmetic operators and examples of their calculation*
+*Table 4. Python's arithmetic operators and examples of their calculation*
 
-The multiplication symbol is `*`, not ×. There are two division operators. `/` is division calculated to the digits after the decimal point, and even `8 / 4`, which divides evenly, gives the floating-point number `2.0`. `//` is **floor division**, which gives only the quotient, and `%` gives the **remainder** left after division. Dividing 7 by 4 gives a quotient of 1 and a remainder of 3, so `7 // 4` is 1 and `7 % 4` is 3. In C, the same `/` produces a quotient or a floating-point result depending on whether the operands are integers or floating-point numbers, but in Python variables are not declared with data types, so the data types of the operands cannot be known just by looking at the code, and the two divisions are therefore distinguished as different operators [4].
+The multiplication symbol is `*`, not ×. There are two division operators. `/` is division calculated to the digits after the decimal point, and even `8 / 4`, which divides evenly, gives the floating-point number `2.0`. `//` is **floor division**, which gives only the quotient, and `%` gives the **remainder** left after division. Dividing 7 by 4 gives a quotient of 1 and a remainder of 3, so `7 // 4` is 1 and `7 % 4` is 3. In C, the same `/` produces a quotient or a floating-point result depending on whether the operands are integers or floating-point numbers, but in Python variables are not declared with data types, so the data types of the operands cannot be known just by looking at the code, and the two divisions are therefore distinguished as different operators [8].
 
-> **Caution:** When negative numbers are involved, `//` does not discard the digits after the decimal point but rounds down toward the left on the number line, that is, toward the smaller integer. So `-7 // 2` is -4, not -3, and `-7 % 2` is 1. For integers `a` and `b` (with `b` not 0), `a == (a // b) * b + a % b` always holds in Python, and the result of `%` is 0 or has the same sign as the divisor `b` [7]. For example, (-4) × 2 + 1 = -7.
+> **Caution:** When negative numbers are involved, `//` does not discard the digits after the decimal point but rounds down toward the left on the number line, that is, toward the smaller integer. So `-7 // 2` is -4, not -3, and `-7 % 2` is 1. For integers `a` and `b` (with `b` not 0), `a == (a // b) * b + a % b` always holds in Python, and the result of `%` is 0 or has the same sign as the divisor `b` [11]. For example, (-4) × 2 + 1 = -7.
 
 ### 8.3 Calculations Mixing Integers and Floats
 
@@ -533,7 +502,7 @@ Whether the result of an arithmetic operation is an integer or a float is determ
 | Integer and integer | `/` | Always a float | `7 / 7` is 1.0 |
 | At least one float | All arithmetic operators | Float | `7 + 2.0` is 9.0, `7 // 2.0` is 3.0 |
 
-*Table 6. Data type of the result of arithmetic operations by operands and operator*
+*Table 5. Data type of the result of arithmetic operations by operands and operator*
 
 When an integer and a float are computed together, Python converts the integer to a float before computing, because Python treats the integer as narrower than the float and, in mixed arithmetic, widens the narrower operand to the type of the other. A float does not hold every integer exactly, however, so an integer with many digits gains an error or exceeds the range when it is converted to a float (Lecture 3, Section 1.4). So `//` and `%` also give the quotient and remainder as floats when an operand is a float. Exponentiation `**` gives a float when the exponent is negative or a float.
 
@@ -624,7 +593,7 @@ flowchart LR
     P -->|"700"| S["sum"]
 ```
 
-*Figure 12. How two inputs become 700 through input(), int(), and addition*
+*Figure 9. How two inputs become 700 through input(), int(), and addition*
 
 If `int()` is removed and the lines are written as `x = input(...)` and `y = input(...)`, then `x` and `y` are the strings `"300"` and `"400"`, and `+` joins the two strings (Section 7.2). So the output is `The sum of 300 and 400 is 300400`. Using `float()` instead of `int()` converts the input to floating-point numbers, printing `The sum of 300.0 and 400.0 is 700.0`.
 
@@ -736,7 +705,7 @@ Substituting a principal of 1000, an annual rate of 5% (0.05), and a period of 1
 
 Because `**` is calculated before `*` (Section 13), $(1 + 0.05)^{10} = 1.05^{10} \approx 1.628894626777442$ is found first and then multiplied by 1000. The principal plus interest after 10 years is about 1628.89.
 
-> **Note:** Floating-point numbers are stored in binary inside the computer, so a value such as 0.05 that cannot be represented exactly in binary is stored as the nearest approximation. As a result, a small error can appear in the last digits of floating-point calculations. For example, `0.1 + 0.2` is `0.30000000000000004` [8]. Values that must be exact, such as money, are printed after rounding the result.
+> **Note:** Floating-point numbers are stored in binary inside the computer, so a value such as 0.05 that cannot be represented exactly in binary is stored as the nearest approximation. As a result, a small error can appear in the last digits of floating-point calculations. For example, `0.1 + 0.2` is `0.30000000000000004` [12]. Values that must be exact, such as money, are printed after rounding the result.
 
 ### 11.2 Compound Assignment Operators
 
@@ -750,7 +719,7 @@ A **compound assignment operator** is an operator, such as `+=`, that combines t
 | `x /= y` | `x = x / y` |
 | `x %= y` | `x = x % y` |
 
-*Table 7. Compound assignment operators and their meanings*
+*Table 6. Compound assignment operators and their meanings*
 
 Other arithmetic operators have compound assignment operators of the same form, such as `//=` and `**=`. The following program increases the value of `x` by 2 and then decreases it by 2 again.
 
@@ -821,9 +790,9 @@ graph TD
     end
 ```
 
-*Figure 13. Expression trees showing the order of calculation in x + y * z and (x + y) * z*
+*Figure 10. Expression trees showing the order of calculation in x + y * z and (x + y) * z*
 
-In Figure 13, the lower operator is calculated first (①). In `x + y * z`, `y * z` is calculated first and `x` is added to the result, while in `(x + y) * z`, `x + y` in the parentheses is calculated first and the result is multiplied by `z`.
+In Figure 10, the lower operator is calculated first (①). In `x + y * z`, `y * z` is calculated first and `x` is added to the result, while in `(x + y) * z`, `x + y` in the parentheses is calculated first and the result is multiplied by `z`.
 
 ```pycon
 >>> 10 + 20 / 2
@@ -846,11 +815,11 @@ The first expression calculates 20 / 2 = 10.0 first, giving 10 + 10.0 = 20.0. Th
 | 6 | `&` | Bitwise AND operator |
 | 7 | `^` `\|` | Bitwise XOR operator, bitwise OR operator |
 
-*Table 8. Precedence of the arithmetic and bitwise operators (1 is the highest)*
+*Table 7. Precedence of the arithmetic and bitwise operators (1 is the highest)*
 
 The **unary operators** of rank 2 are operators attached to a single operand: the sign `-` in `-5`, the sign `+` in `+5`, and `~`, which flips bits (Section 13.3). The `+` and `-` of rank 4 are addition and subtraction as binary operators placed between two operands.
 
-When operators of the same precedence follow one another, they are calculated according to their **associativity**. Most operators are calculated from left to right, so `7 - 4 - 1` is (7 - 4) - 1 = 2 and `8 / 4 / 2` is (8 / 4) / 2 = 1.0. Only exponentiation `**` is calculated from right to left, so `2 ** 3 ** 2` is $2^{(3^2)} = 2^9 = 512$, which differs from `(2 ** 3) ** 2` = 64 [7].
+When operators of the same precedence follow one another, they are calculated according to their **associativity**. Most operators are calculated from left to right, so `7 - 4 - 1` is (7 - 4) - 1 = 2 and `8 / 4 / 2` is (8 / 4) / 2 = 1.0. Only exponentiation `**` is calculated from right to left, so `2 ** 3 ** 2` is $2^{(3^2)} = 2^9 = 512$, which differs from `(2 ** 3) ** 2` = 64 [11].
 
 ```pycon
 >>> 7 - 4 - 1
@@ -863,11 +832,11 @@ When operators of the same precedence follow one another, they are calculated ac
 4
 ```
 
-> **Caution:** `**` is calculated before a unary operator on its left, so `-2 ** 2` is $-(2^2) = -4$. To square a negative number, use parentheses, as in `(-2) ** 2`. On the other hand, a unary operator on the right is applied first, so `2 ** -1` is $2^{-1} = 0.5$. Also, Table 8 is simplified; in Python, `&`, `^`, and `|` each have a different rank, in that order. Relational operators (`<`, `==`, and so on) and logical operators (`not`, `and`, `or`) have lower precedence than all the operators in the table and are covered in Lecture 4 [7].
+> **Caution:** `**` is calculated before a unary operator on its left, so `-2 ** 2` is $-(2^2) = -4$. To square a negative number, use parentheses, as in `(-2) ** 2`. On the other hand, a unary operator on the right is applied first, so `2 ** -1` is $2^{-1} = 0.5$. Also, Table 7 is simplified; in Python, `&`, `^`, and `|` each have a different rank, in that order. Relational operators (`<`, `==`, and so on) and logical operators (`not`, `and`, `or`) have lower precedence than all the operators in the table and are covered in Lecture 4 [11].
 
 ### 13.3 Bitwise Operators
 
-Ranks 5-7 of Table 8 are **bitwise operators**, which calculate bit by bit (0 or 1) when integers are written in binary. 6 is `110` in binary and 3 is `011`, so the following rules are applied to each position.
+Ranks 5-7 of Table 7 are **bitwise operators**, which calculate bit by bit (0 or 1) when integers are written in binary. 6 is `110` in binary and 3 is `011`, so the following rules are applied to each position.
 
 | A | B | A AND B (`&`) | A OR B (`\|`) | A XOR B (`^`) |
 |:-----|:-----|:-----|:-----|:-----|
@@ -876,7 +845,7 @@ Ranks 5-7 of Table 8 are **bitwise operators**, which calculate bit by bit (0 or
 | 1 | 0 | 0 | 1 | 1 |
 | 1 | 1 | 1 | 1 | 0 |
 
-*Table 9. Results of AND, OR, and XOR on a single bit*
+*Table 8. Results of AND, OR, and XOR on a single bit*
 
 AND is 1 only when both bits are 1, OR is 1 when at least one is 1, and XOR is 1 only when the two bits differ.
 
@@ -925,7 +894,7 @@ The bit shift operators `<<` and `>>` move all bits to the left or right. `6 << 
 | 7. Four arithmetic operations on two integers | Arithmetic operators and the floating-point result of `/` (Section 8.2) |
 | 8. Sum of digits | Taking out digits one at a time with `//` and `%` (Section 10) |
 
-*Table 10. The exercises and the concepts each one uses*
+*Table 9. The exercises and the concepts each one uses*
 
 **True/False Check:**
 
@@ -951,7 +920,7 @@ The bit shift operators `<<` and `>>` move all bits to the left or right. `6 << 
 | Program | A document listing the instructions for a computer to carry out; the computer carries out only the instructions written, in order. |
 | Programming languages and translation | A person writes source code in a high-level language, and a compiler or interpreter turns it into a form the machine can execute. |
 | Features of Python | Its syntax is easy, it runs on many platforms, its libraries are rich, and graphics are easy to use. |
-| Installation and IDLE | Download Python 3 from python.org, check Add Python to PATH when installing, and write code with the IDLE shell and editor. |
+| Installation and IDLE | Download and install the latest stable version of Python 3 from python.org (with the Python install manager on Windows), and write code with the IDLE shell and editor. |
 | Interactive mode | Statements entered after `>>>` in the shell are executed immediately, and the code entered disappears when the shell is closed. |
 | Script mode | Code is saved in a `.py` source file and the entire file is run with Run Module (F5). |
 | `print()` | Prints several comma-separated values with one space between them and then moves to a new line. |
@@ -1095,11 +1064,15 @@ The bit shift operators `<<` and `>>` move all bits to the left or right. `6 << 
 
 ## References
 
-1. Python Software Foundation, "Using Python on Windows," *Python Setup and Usage*, accessed Nov. 4, 2026. https://docs.python.org/3/using/windows.html
-2. Python Software Foundation, "IDLE: Python editor and shell," *The Python Standard Library*, accessed Nov. 4, 2026. https://docs.python.org/3/library/idle.html
-3. Python Software Foundation, "Built-in Functions," *The Python Standard Library*, accessed Nov. 4, 2026. https://docs.python.org/3/library/functions.html
-4. M. Zadka and G. van Rossum, "PEP 238: Changing the Division Operator," *Python Enhancement Proposals*, 2001. https://peps.python.org/pep-0238/
-5. Python Software Foundation, "turtle: Turtle graphics," *The Python Standard Library*, accessed Nov. 4, 2026. https://docs.python.org/3/library/turtle.html
-6. G. van Rossum, B. Warsaw, and A. Coghlan, "PEP 8: Style Guide for Python Code," *Python Enhancement Proposals*, 2001. https://peps.python.org/pep-0008/
-7. Python Software Foundation, "Expressions," *The Python Language Reference*, accessed Nov. 4, 2026. https://docs.python.org/3/reference/expressions.html
-8. Python Software Foundation, "Floating-Point Arithmetic: Issues and Limitations," *The Python Tutorial*, accessed Nov. 4, 2026. https://docs.python.org/3/tutorial/floatingpoint.html
+1. Ł. Langa, "PEP 602: Annual Release Cycle for Python," *Python Enhancement Proposals*, 2019. https://peps.python.org/pep-0602/
+2. Python Software Foundation, "Status of Python versions," *Python Developer's Guide*, accessed Dec. 20, 2026. https://devguide.python.org/versions/
+3. Python Software Foundation, "Download Python," *Python.org*, accessed Dec. 20, 2026. https://www.python.org/downloads/
+4. Python Software Foundation, "Sunsetting Python 2," *Python.org*, accessed Dec. 20, 2026. https://www.python.org/doc/sunset-python-2/
+5. Python Software Foundation, "Using Python on Windows," *Python Setup and Usage*, accessed Dec. 20, 2026. https://docs.python.org/3/using/windows.html
+6. Python Software Foundation, "IDLE: Python editor and shell," *The Python Standard Library*, accessed Dec. 20, 2026. https://docs.python.org/3/library/idle.html
+7. Python Software Foundation, "Built-in Functions," *The Python Standard Library*, accessed Nov. 4, 2026. https://docs.python.org/3/library/functions.html
+8. M. Zadka and G. van Rossum, "PEP 238: Changing the Division Operator," *Python Enhancement Proposals*, 2001. https://peps.python.org/pep-0238/
+9. Python Software Foundation, "turtle: Turtle graphics," *The Python Standard Library*, accessed Nov. 4, 2026. https://docs.python.org/3/library/turtle.html
+10. G. van Rossum, B. Warsaw, and A. Coghlan, "PEP 8: Style Guide for Python Code," *Python Enhancement Proposals*, 2001. https://peps.python.org/pep-0008/
+11. Python Software Foundation, "Expressions," *The Python Language Reference*, accessed Nov. 4, 2026. https://docs.python.org/3/reference/expressions.html
+12. Python Software Foundation, "Floating-Point Arithmetic: Issues and Limitations," *The Python Tutorial*, accessed Nov. 4, 2026. https://docs.python.org/3/tutorial/floatingpoint.html

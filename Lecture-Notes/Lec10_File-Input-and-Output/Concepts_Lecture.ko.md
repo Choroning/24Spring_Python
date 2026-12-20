@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. 텍스트 파일과 이진 파일을 구분하고, 문자열이 UTF-8과 cp949로 인코딩되어 바이트가 되는 과정을 계산할 수 있다
@@ -118,7 +118,7 @@ A가 A가
 
 - **`encode()`와 `decode()`:** `str.encode(인코딩)`은 문자열을 `bytes`로, `bytes.decode(인코딩)`은 `bytes`를 문자열로 바꾼다. 같은 인코딩으로 인코딩하고 디코딩하면 원래 문자열로 돌아온다.
 - **길이의 차이:** `"A가"`는 문자 2개이지만 UTF-8로는 4바이트, cp949로는 3바이트이다. `len()`은 `str`에서는 문자 수를, `bytes`에서는 바이트 수를 센다.
-- **`bytes`의 표시:** `b'A\xea\xb0\x80'`처럼 출력 가능한 ASCII 문자는 그대로, 나머지 바이트는 `\x` 다음에 두 자리 16진수로 보인다. `list(b)`는 각 바이트를 정수로, `b.hex(" ")`는 16진수로 보여 준다. 구분 문자를 넣는 `hex(" ")`의 형태는 파이썬 3.8부터 쓸 수 있으며 [3], 3.7에서는 인수 없는 `b.hex()`가 `41eab080`처럼 구분 없이 이어진 16진수를 준다.
+- **`bytes`의 표시:** `b'A\xea\xb0\x80'`처럼 출력 가능한 ASCII 문자는 그대로, 나머지 바이트는 `\x` 다음에 두 자리 16진수로 보인다. `list(b)`는 각 바이트를 정수로, `b.hex(" ")`는 바이트 사이에 공백을 넣은 16진수로 보여 준다. 인수 없는 `b.hex()`는 `41eab080`처럼 구분 없이 이어진 16진수를 준다 [3].
 - **한글의 크기:** 공백 하나와 한글 5자로 된 `"한글 파이썬"`은 UTF-8로 $1 + 5 \times 3 = 16$바이트, cp949로 $1 + 5 \times 2 = 11$바이트이다. 한글 음절 11,172자(U+AC00 `가`부터 U+D7A3 `힣`까지)는 UTF-8에서 모두 3바이트, cp949에서 모두 2바이트이다.
 
 UTF-8은 코드 포인트의 크기에 따라 1\~4바이트를 쓰는 가변 길이 인코딩이다 [4].
@@ -175,7 +175,7 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc7 in position 0: invalid 
 - **UTF-8 바이트를 cp949로 읽기:** 6바이트를 cp949의 2바이트 단위로 잘못 묶어 전혀 다른 글자가 나왔다. `errors="replace"`는 해석할 수 없는 바이트를 `�`(U+FFFD)로 바꾸라는 뜻이며, 이 인수가 없으면 오류가 난다. 이처럼 잘못된 인코딩으로 읽어 뜻 없는 글자가 나오는 현상을 흔히 "글자가 깨진다"고 한다.
 - **cp949 바이트를 UTF-8로 읽기:** 첫 바이트 `0xC7`은 2진수 `11000111`로 2바이트 문자의 시작인데, 다음 바이트 `0xD1`(`11010001`)이 `10`으로 시작하지 않으므로 UTF-8의 규칙에 어긋난다. 그래서 `UnicodeDecodeError`가 난다.
 
-파일을 열 때도 같은 일이 생긴다. `open()`에 `encoding`을 주지 않으면 파이썬 3.13은 운영체제의 로캘 인코딩을 쓴다 [1]. macOS와 대부분의 리눅스에서 이 값은 UTF-8이지만, 한국어 Windows에서는 cp949이다. 다음 `win_default.py`는 UTF-8로 쓴 파일을 cp949로 읽는 상황을 `encoding="cp949"`로 재현한다.
+파일을 열 때도 같은 일이 생긴다. `open()`에 `encoding`을 주지 않으면 파이썬 3.14까지는 운영체제의 로캘 인코딩을 쓴다 [1]. macOS와 대부분의 리눅스에서 이 값은 UTF-8이지만, 한국어 Windows에서는 cp949이다. 파이썬 3.15부터는 UTF-8 모드가 기본으로 켜져 있어, `encoding`을 주지 않아도 운영체제와 관계없이 UTF-8을 쓴다 [5]. 다음 `win_default.py`는 UTF-8로 쓴 파일을 cp949로 읽는 상황을 `encoding="cp949"`로 재현한다.
 
 ```python wide-ok
 with open("memo.txt", "w", encoding="utf-8") as f:
@@ -193,7 +193,7 @@ Traceback (most recent call last):
 UnicodeDecodeError: 'cp949' codec can't decode byte 0x84 in position 9: illegal multibyte sequence
 ```
 
-macOS에서 `encoding` 없이 저장한 파일을 한국어 Windows에서 `encoding` 없이 읽으면 이 오류가 그대로 난다. 반대로 cp949로 쓸 수 없는 문자(이모지 등)를 cp949 파일에 쓰면 `UnicodeEncodeError`가 난다. 그래서 텍스트 파일을 열 때는 **항상 `encoding="utf-8"`을 밝혀 쓴다** [5]. 이 단원의 모든 예제가 그렇게 한다.
+한국어 Windows의 파이썬 3.14 이하에서 macOS에서 만든 UTF-8 파일을 `encoding` 없이 읽으면 이 오류가 그대로 난다. 거꾸로 파이썬 3.15 이상에서 한국어 Windows의 오래된 cp949 파일을 `encoding` 없이 읽으면 UTF-8로 해석하다가 `UnicodeDecodeError`가 난다. 또 cp949로 쓸 수 없는 문자(이모지 등)를 cp949 파일에 쓰면 `UnicodeEncodeError`가 난다. 그래서 어느 버전과 운영체제에서 실행하든 같게 동작하도록 텍스트 파일을 열 때는 **항상 `encoding="utf-8"`을 밝혀 쓴다** [5], [6]. 이 단원의 모든 예제가 그렇게 한다.
 
 > **주의:** 한국어 Windows에서 만든 오래된 텍스트 파일이나 일부 프로그램이 내보낸 CSV 파일은 cp949로 저장되어 있을 수 있다. 그런 파일은 `encoding="cp949"`로 읽어야 하며, 어떤 인코딩인지 모르면 바이트를 읽어 보고 판단해야 한다. 인코딩은 파일의 내용에서 확실하게 알아낼 수 없으므로, 파일을 주고받는 쪽이 인코딩을 약속하는 것이 가장 확실하다.
 
@@ -230,7 +230,7 @@ print(text, end="")
 
 `open(파일 이름, 모드, encoding=인코딩)`은 파일을 열고 그 파일을 다루는 객체를 반환한다.
 
-> **용어 정의:** **파일 객체(file object)** 는 열린 파일을 나타내며 `read()`, `write()` 같은 메서드로 그 파일의 데이터를 읽고 쓰게 하는 객체이다 [6]. 파일 객체는 다음에 읽거나 쓸 위치인 **파일 위치(file position)** 를 기억한다.
+> **용어 정의:** **파일 객체(file object)** 는 열린 파일을 나타내며 `read()`, `write()` 같은 메서드로 그 파일의 데이터를 읽고 쓰게 하는 객체이다 [7]. 파일 객체는 다음에 읽거나 쓸 위치인 **파일 위치(file position)** 를 기억한다.
 
 - **`"w"`로 열고 쓰기:** `write()`는 문자열을 파일에 쓰고 쓴 **문자 수**를 반환한다. `"첫째 줄\n"`은 한글 3자, 공백 1자, 줄바꿈 1자로 5자이다. 파일에는 UTF-8로 인코딩한 $3 \times 3 + 1 + 1 = 11$바이트가 저장된다.
 - **`write()`는 줄을 바꾸지 않는다:** `print()`와 달리 `write()`는 받은 문자열만 쓴다. 줄을 바꾸려면 문자열 끝에 `\n`을 직접 넣는다.
@@ -313,7 +313,7 @@ FileExistsError: [Errno 17] File exists: 'report.txt'
 
 열린 파일은 반드시 닫아야 한다. 닫지 않으면 마지막에 쓴 데이터가 파일에 기록되지 않을 수 있고(4.5절), 한 프로그램이 동시에 열 수 있는 파일 수에는 운영체제의 한도가 있다. 그런데 `f.close()`를 직접 호출하는 방식은 두 가지 약점이 있다. 호출하는 것을 잊기 쉽고, `close()`에 도달하기 전에 오류가 나면 호출되지 않는다.
 
-`with`문은 들여 쓴 블록이 끝날 때 파일을 자동으로 닫는다. 블록 안에서 오류가 나도 닫는다 [5].
+`with`문은 들여 쓴 블록이 끝날 때 파일을 자동으로 닫는다. 블록 안에서 오류가 나도 닫는다 [6].
 
 ```python
 with open("memo.txt", encoding="utf-8") as f:
@@ -390,7 +390,7 @@ with open("scores.txt", encoding="utf-8") as f:
 
 - **`read()`:** 파일 전체를 문자열 하나로 읽는다. 줄바꿈도 `\n` 문자로 들어 있으므로 길이는 $7 + 7 + 8 + 1 + 8 = 31$자이다.
 - **`read(n)`:** 파일 위치부터 최대 `n`자만 읽는다. 첫 `read(6)`이 `'Kim 85'`를 읽어 파일 위치가 그 뒤로 옮겨졌으므로, 두 번째 `read(6)`은 줄바꿈부터 읽는다.
-- **`tell()`:** 현재 파일 위치를 알려 준다. 이 파일은 ASCII 문자만 있어 12가 읽은 바이트 수와 같지만, 텍스트 모드의 `tell()`이 돌려주는 값은 일반적으로 문자 수도 바이트 수도 아닌, 다시 `seek()`에 넘길 때만 쓸 수 있는 값이다 [6].
+- **`tell()`:** 현재 파일 위치를 알려 준다. 이 파일은 ASCII 문자만 있어 12가 읽은 바이트 수와 같지만, 텍스트 모드의 `tell()`이 돌려주는 값은 일반적으로 문자 수도 바이트 수도 아닌, 다시 `seek()`에 넘길 때만 쓸 수 있는 값이다 [7].
 
 `read()`는 간단하지만 파일 전체를 메모리에 올린다. 수 GB의 로그 파일을 `read()`로 읽으면 메모리가 부족해질 수 있으므로, 큰 파일은 3.3절처럼 한 줄씩 처리한다.
 
@@ -414,7 +414,7 @@ with open("scores.txt", encoding="utf-8") as f:
 
 - **`readline()`:** 줄바꿈 문자까지 한 줄을 읽어 반환한다. 반환한 문자열 끝에 `\n`이 붙어 있다.
 - **`readlines()`:** 남은 모든 줄을 읽어 각 줄을 요소로 하는 리스트를 반환한다. 앞에서 두 줄을 읽었으므로 셋째 줄부터 들어 있다.
-- **파일 끝:** 더 읽을 것이 없으면 `readline()`은 빈 문자열 `''`을 반환한다. 빈 줄은 `'\n'`이므로 파일 끝과 구별된다 [5].
+- **파일 끝:** 더 읽을 것이 없으면 `readline()`은 빈 문자열 `''`을 반환한다. 빈 줄은 `'\n'`이므로 파일 끝과 구별된다 [6].
 
 이 성질을 이용하면 `while`문으로 파일을 한 줄씩 읽을 수 있다.
 
@@ -438,7 +438,7 @@ Choi 90
 
 ### 3.3 파일 객체의 순회
 
-파일 객체는 `for`문으로 순회할 수 있으며, 반복할 때마다 한 줄을 준다. 3.2절의 `while`문과 같은 일을 더 짧게 하고, 한 번에 한 줄만 메모리에 두므로 큰 파일에도 쓸 수 있다 [5]. 텍스트 파일을 줄 단위로 처리할 때는 이 방법이 기본이다.
+파일 객체는 `for`문으로 순회할 수 있으며, 반복할 때마다 한 줄을 준다. 3.2절의 `while`문과 같은 일을 더 짧게 하고, 한 번에 한 줄만 메모리에 두므로 큰 파일에도 쓸 수 있다 [6]. 텍스트 파일을 줄 단위로 처리할 때는 이 방법이 기본이다.
 
 ```python
 with open("scores.txt", encoding="utf-8") as f:
@@ -620,7 +620,7 @@ b'a\r\nb\r\n'
 
 ### 4.5 버퍼링과 flush()
 
-`write()`를 호출할 때마다 디스크에 바로 쓰면 매우 느리다. 디스크 접근은 메모리 접근보다 훨씬 오래 걸리기 때문이다. 그래서 파일 객체는 쓸 데이터를 메모리의 **버퍼(buffer)** 에 모아 두었다가, 버퍼가 차거나 파일을 닫을 때 한꺼번에 운영체제에 넘긴다. `flush()`는 버퍼에 모인 데이터를 즉시 내보낸다 [6].
+`write()`를 호출할 때마다 디스크에 바로 쓰면 매우 느리다. 디스크 접근은 메모리 접근보다 훨씬 오래 걸리기 때문이다. 그래서 파일 객체는 쓸 데이터를 메모리의 **버퍼(buffer)** 에 모아 두었다가, 버퍼가 차거나 파일을 닫을 때 한꺼번에 운영체제에 넘긴다. `flush()`는 버퍼에 모인 데이터를 즉시 내보낸다 [7].
 
 ```python wide-ok
 f = open("buf.txt", "w", encoding="utf-8")
@@ -652,7 +652,7 @@ f.close()
 
 ### 5.1 바이트의 읽기와 쓰기
 
-모드에 `b`를 붙이면 이진 모드로 열린다. 이진 모드에서는 인코딩과 줄바꿈 변환이 없고, `read()`는 `bytes`를 반환하며, `write()`는 `bytes`를 받는다 [5]. 다음 프로그램은 PNG 그림 파일의 시작 부분을 흉내 낸 파일을 만들어 읽는다. 모든 PNG 파일은 정해진 8바이트 `89 50 4E 47 0D 0A 1A 0A`로 시작하며, 프로그램은 이 서명(signature)을 보고 파일이 PNG인지 판단한다 [7].
+모드에 `b`를 붙이면 이진 모드로 열린다. 이진 모드에서는 인코딩과 줄바꿈 변환이 없고, `read()`는 `bytes`를 반환하며, `write()`는 `bytes`를 받는다 [6]. 다음 프로그램은 PNG 그림 파일의 시작 부분을 흉내 낸 파일을 만들어 읽는다. 모든 PNG 파일은 정해진 8바이트 `89 50 4E 47 0D 0A 1A 0A`로 시작하며, 프로그램은 이 서명(signature)을 보고 파일이 PNG인지 판단한다 [8].
 
 ```python wide-ok
 header = b"\x89PNG\r\n\x1a\n"
@@ -705,7 +705,7 @@ TypeError: a bytes-like object is required, not 'str'
 
 `bytes`를 인덱싱하면 0\~255의 정수(`0x89`는 137)가, 슬라이싱하면 `bytes`가 나온다. 이진 모드로 연 파일에 문자열을 쓰려면 먼저 `encode()`로 바꾸어야 한다. 또 이진 모드에는 `encoding`을 줄 수 없으며, `open("x.bin", "rb", encoding="utf-8")`은 `ValueError: binary mode doesn't take an encoding argument`가 난다.
 
-> **주의:** 그림, 음악, 압축 파일 같은 이진 파일을 텍스트 모드로 열면, 디코딩 오류가 나거나 줄바꿈 변환 때문에 바이트가 바뀌어 파일이 손상된다 [5]. 텍스트가 아닌 파일은 내용이 무엇이든 `"rb"`와 `"wb"`로 다룬다.
+> **주의:** 그림, 음악, 압축 파일 같은 이진 파일을 텍스트 모드로 열면, 디코딩 오류가 나거나 줄바꿈 변환 때문에 바이트가 바뀌어 파일이 손상된다 [6]. 텍스트가 아닌 파일은 내용이 무엇이든 `"rb"`와 `"wb"`로 다룬다.
 
 ### 5.2 seek()와 tell()
 
@@ -721,7 +721,7 @@ byte offset  0                       8           12                          21
 
 *그림 2. 21바이트 파일에서 seek()가 옮기는 파일 위치*
 
-이진 모드에서 파일 위치는 바이트 단위이므로 원하는 위치로 자유롭게 옮길 수 있다. 텍스트 모드에서는 한 문자가 여러 바이트일 수 있으므로, `seek()`에는 처음으로 가는 `seek(0)`, 끝으로 가는 `seek(0, 2)`, 이전에 `tell()`이 돌려준 값만 넘겨야 한다 [6].
+이진 모드에서 파일 위치는 바이트 단위이므로 원하는 위치로 자유롭게 옮길 수 있다. 텍스트 모드에서는 한 문자가 여러 바이트일 수 있으므로, `seek()`에는 처음으로 가는 `seek(0)`, 끝으로 가는 `seek(0, 2)`, 이전에 `tell()`이 돌려준 값만 넘겨야 한다 [7].
 
 ### 5.3 큰 파일을 나누어 복사하기
 
@@ -761,7 +761,7 @@ True
 
 ### 6.1 Path 객체
 
-경로를 `"data" + "/" + "scores.txt"`처럼 문자열로 이어 붙이면 운영체제마다 다른 구분자(`/`와 `\`)와 중복된 구분자를 직접 신경 써야 한다. 표준 모듈 `pathlib`의 `Path`는 경로를 객체로 다룬다 [8]. `Path`끼리 또는 `Path`와 문자열을 `/` 연산자로 이으면 하위 경로가 만들어진다. 이 `/`는 9강에서 다룬 연산자 오버로딩의 한 예이다.
+경로를 `"data" + "/" + "scores.txt"`처럼 문자열로 이어 붙이면 운영체제마다 다른 구분자(`/`와 `\`)와 중복된 구분자를 직접 신경 써야 한다. 표준 모듈 `pathlib`의 `Path`는 경로를 객체로 다룬다 [9]. `Path`끼리 또는 `Path`와 문자열을 `/` 연산자로 이으면 하위 경로가 만들어진다. 이 `/`는 9강에서 다룬 연산자 오버로딩의 한 예이다.
 
 ```python
 from pathlib import Path
@@ -824,7 +824,7 @@ True
 
 ### 6.2 파일과 폴더의 조작
 
-`Path`는 폴더를 만들고, 폴더 안을 살피고, 파일을 읽고 쓰고 지우는 메서드를 가진다 [8].
+`Path`는 폴더를 만들고, 폴더 안을 살피고, 파일을 읽고 쓰고 지우는 메서드를 가진다 [9].
 
 ```python wide-ok
 from pathlib import Path
@@ -854,9 +854,9 @@ True True
 16
 ```
 
-- **`mkdir(parents=True, exist_ok=True)`:** 폴더를 만든다. `parents=True`는 중간 폴더 `data`가 없으면 함께 만들고, `exist_ok=True`는 폴더가 이미 있어도 오류를 내지 않는다. 두 인수가 없으면 이미 있는 폴더에 대해 `FileExistsError`가, 중간 폴더가 없으면 `FileNotFoundError`가 난다 [8].
+- **`mkdir(parents=True, exist_ok=True)`:** 폴더를 만든다. `parents=True`는 중간 폴더 `data`가 없으면 함께 만들고, `exist_ok=True`는 폴더가 이미 있어도 오류를 내지 않는다. 두 인수가 없으면 이미 있는 폴더에 대해 `FileExistsError`가, 중간 폴더가 없으면 `FileNotFoundError`가 난다 [9].
 - **`write_text()`와 `read_text()`:** 파일을 열고, 쓰거나 읽고, 닫는 일을 한 번에 한다. 짧은 파일에 알맞으며 `encoding`을 밝혀 쓰는 것은 `open()`과 같다.
-- **`iterdir()`와 `glob()`:** `iterdir()`는 폴더 안의 모든 항목을, `glob("*.txt")`는 이름이 패턴에 맞는 항목만 `Path`로 하나씩 준다. `*`는 아무 글자들과 맞는다. 순서가 정해져 있지 않으므로 `sorted()`로 정렬하여 출력했다 [8].
+- **`iterdir()`와 `glob()`:** `iterdir()`는 폴더 안의 모든 항목을, `glob("*.txt")`는 이름이 패턴에 맞는 항목만 `Path`로 하나씩 준다. `*`는 아무 글자들과 맞는다. 순서가 정해져 있지 않으므로 `sorted()`로 정렬하여 출력했다 [9].
 - **`unlink()`:** 파일을 지운다. 지운 파일은 휴지통을 거치지 않으므로 되살릴 수 없다.
 - **`stat().st_size`:** 파일의 크기를 바이트로 알려 준다. `"a.txt의 내용\n"`은 ASCII 6자, 한글 3자, 줄바꿈 1자이므로 $6 + 3 \times 3 + 1 = 16$바이트이다.
 
@@ -870,7 +870,7 @@ True True
 
 > **용어 정의:** **CSV(comma-separated values)** 는 표의 한 행을 한 줄에, 행 안의 값을 쉼표로 구분하여 쓰는 텍스트 파일 형식이다.
 
-스프레드시트 프로그램과 데이터 분석 도구가 표를 주고받을 때 가장 흔히 쓰는 형식이다. 값 안에 쉼표, 큰따옴표, 줄바꿈이 있으면 그 값을 큰따옴표로 감싸고, 값 안의 큰따옴표는 두 번 겹쳐 쓴다. 이 규칙 때문에 CSV를 `split(",")`으로 직접 나누면 틀린다. 표준 모듈 `csv`가 규칙을 대신 처리한다 [9].
+스프레드시트 프로그램과 데이터 분석 도구가 표를 주고받을 때 가장 흔히 쓰는 형식이다. 값 안에 쉼표, 큰따옴표, 줄바꿈이 있으면 그 값을 큰따옴표로 감싸고, 값 안의 큰따옴표는 두 번 겹쳐 쓴다. 이 규칙 때문에 CSV를 `split(",")`으로 직접 나누면 틀린다. 표준 모듈 `csv`가 규칙을 대신 처리한다 [10].
 
 ### 7.2 csv.writer와 csv.reader
 
@@ -897,8 +897,8 @@ with open("scores.csv", encoding="utf-8", newline="") as f:
 
 - **`csv.writer(f)`:** 파일 객체를 받아 CSV를 쓰는 객체를 만든다. `writerow(리스트)`는 한 행을, `writerows(리스트의 리스트)`는 여러 행을 쓴다. 숫자 85는 자동으로 문자열 `85`로 쓰인다.
 - **따옴표 처리:** 쉼표가 든 `Lee, Jr.`와 큰따옴표가 든 값, 줄바꿈이 든 값은 큰따옴표로 감싸이고, 값 안의 `"`는 `""`로 쓰였다.
-- **행의 끝:** `csv` 모듈은 행 끝에 기본으로 `\r\n`을 쓴다 [9].
-- **`newline=""`:** `csv` 모듈은 줄바꿈을 스스로 처리하므로 파일은 줄바꿈 변환 없이 열어야 한다. 이 인수가 없으면 따옴표 안의 줄바꿈이 잘못 해석되고, Windows에서는 쓸 때 `\r`이 하나 더 붙는다 [9].
+- **행의 끝:** `csv` 모듈은 행 끝에 기본으로 `\r\n`을 쓴다 [10].
+- **`newline=""`:** `csv` 모듈은 줄바꿈을 스스로 처리하므로 파일은 줄바꿈 변환 없이 열어야 한다. 이 인수가 없으면 따옴표 안의 줄바꿈이 잘못 해석되고, Windows에서는 쓸 때 `\r`이 하나 더 붙는다 [10].
 
 ```python
 import csv
@@ -925,7 +925,7 @@ print(lines[2].split(","))
 
 - **`csv.reader(f)`:** 반복할 때마다 한 행을 문자열의 리스트로 준다. 따옴표로 감싼 값의 쉼표와 줄바꿈이 원래대로 돌아왔다.
 - **`next(reader)`:** 다음 행 하나를 꺼내는 내장 함수이다. 머리글 행을 먼저 꺼내 두면 `for`문은 데이터 행만 돈다.
-- **모든 값은 문자열:** 점수도 `'85'`로 읽히므로 계산하려면 `int()`로 바꾼다 [9].
+- **모든 값은 문자열:** 점수도 `'85'`로 읽히므로 계산하려면 `int()`로 바꾼다 [10].
 - **직접 나누기의 실패:** 마지막 줄처럼 줄과 쉼표를 직접 나누면 `Lee, Jr.`가 두 조각으로 갈라지고, 따옴표와 `\r`이 값에 섞인다.
 
 ### 7.3 DictWriter와 DictReader
@@ -960,7 +960,7 @@ print(total)
 255
 ```
 
-- **`DictWriter`:** `fieldnames`로 열의 이름과 순서를 정해야 한다. `writeheader()`가 첫 줄에 열 이름을 쓰고, `writerows()`가 각 딕셔너리의 값을 그 순서대로 쓴다. `fieldnames`에 없는 키가 딕셔너리에 있으면 기본으로 `ValueError`가 난다 [9].
+- **`DictWriter`:** `fieldnames`로 열의 이름과 순서를 정해야 한다. `writeheader()`가 첫 줄에 열 이름을 쓰고, `writerows()`가 각 딕셔너리의 값을 그 순서대로 쓴다. `fieldnames`에 없는 키가 딕셔너리에 있으면 기본으로 `ValueError`가 난다 [10].
 - **`DictReader`:** 첫 행을 열 이름으로 쓰고, 나머지 행을 `{열 이름: 값}` 딕셔너리로 준다. 값은 여전히 문자열이다.
 - **합계:** $85 + 92 + 78 = 255$이다.
 
@@ -976,7 +976,7 @@ print(total)
 
 > **용어 정의:** **JSON(JavaScript Object Notation)** 은 객체(이름과 값의 쌍들), 배열, 문자열, 수, 참과 거짓, null을 중첩하여 구조를 가진 데이터를 나타내는 텍스트 형식이다.
 
-CSV가 모든 행의 열이 같은 표에 알맞다면, JSON은 리스트 안에 딕셔너리가 있고 그 안에 다시 리스트가 있는 것처럼 중첩된 데이터에 알맞다. 웹 서비스가 데이터를 주고받는 형식으로 널리 쓰이고, 설정 파일에도 쓰인다. 표준 모듈 `json`은 파이썬 값과 JSON 텍스트를 다음과 같이 대응시킨다 [10].
+CSV가 모든 행의 열이 같은 표에 알맞다면, JSON은 리스트 안에 딕셔너리가 있고 그 안에 다시 리스트가 있는 것처럼 중첩된 데이터에 알맞다. 웹 서비스가 데이터를 주고받는 형식으로 널리 쓰이고, 설정 파일에도 쓰인다. 표준 모듈 `json`은 파이썬 값과 JSON 텍스트를 다음과 같이 대응시킨다 [11].
 
 | 파이썬 | JSON | 예 |
 |:-----|:-----|:-----|
@@ -993,7 +993,7 @@ JSON의 문자열은 반드시 큰따옴표로 감싸고, 참과 거짓은 소�
 
 ### 8.2 json.dump()와 json.load()
 
-`json.dump(값, 파일)`은 파이썬 값을 JSON 텍스트로 파일에 쓰고, `json.load(파일)`은 파일의 JSON 텍스트를 읽어 파이썬 값으로 돌려준다. 파일 대신 문자열을 주고받는 `json.dumps()`와 `json.loads()`도 있다(이름 끝의 `s`는 string의 뜻). JSON 파일은 UTF-8로 쓰고 읽는다 [5].
+`json.dump(값, 파일)`은 파이썬 값을 JSON 텍스트로 파일에 쓰고, `json.load(파일)`은 파일의 JSON 텍스트를 읽어 파이썬 값으로 돌려준다. 파일 대신 문자열을 주고받는 `json.dumps()`와 `json.loads()`도 있다(이름 끝의 `s`는 string의 뜻). JSON 파일은 UTF-8로 쓰고 읽는다 [6].
 
 ```python wide-ok
 import json
@@ -1035,8 +1035,8 @@ print(loaded == profile, type(loaded["scores"]))
 True <class 'list'>
 ```
 
-- **`ensure_ascii`:** 기본값 `True`에서는 ASCII가 아닌 문자를 `\ud64d` 같은 이스케이프로 바꾼다. 의미는 같지만 사람이 읽을 수 없으므로, 한글이 든 JSON은 `ensure_ascii=False`로 쓴다 [10].
-- **`indent=2`:** 중첩된 구조를 한 단계마다 두 칸씩 들여 써서 사람이 읽기 좋게 한다. 생략하면 한 줄로 쓴다 [10].
+- **`ensure_ascii`:** 기본값 `True`에서는 ASCII가 아닌 문자를 `\ud64d` 같은 이스케이프로 바꾼다. 의미는 같지만 사람이 읽을 수 없으므로, 한글이 든 JSON은 `ensure_ascii=False`로 쓴다 [11].
+- **`indent=2`:** 중첩된 구조를 한 단계마다 두 칸씩 들여 써서 사람이 읽기 좋게 한다. 생략하면 한 줄로 쓴다 [11].
 - **값의 대응:** `False`는 `false`로, `None`은 `null`로 쓰였고, 읽을 때는 다시 `False`와 `None`이 된다.
 - **되돌리기:** 다시 읽은 `loaded`는 원래 딕셔너리와 같다.
 
@@ -1059,7 +1059,7 @@ print(back == data)
 False
 ```
 
-- **키는 항상 문자열:** JSON 객체의 키는 문자열뿐이므로 정수 키 1이 `"1"`로 바뀌고, 읽으면 문자열 `'1'`로 돌아온다 [10].
+- **키는 항상 문자열:** JSON 객체의 키는 문자열뿐이므로 정수 키 1이 `"1"`로 바뀌고, 읽으면 문자열 `'1'`로 돌아온다 [11].
 - **튜플은 리스트로:** JSON에는 튜플이 없어 배열로 쓰이고, 읽으면 리스트가 된다.
 - **표현할 수 없는 값:** 세트나 직접 정의한 클래스의 객체는 대응하는 JSON 형식이 없다. `json.dumps({"s": {1, 2}})`는 `TypeError: Object of type set is not JSON serializable`이 나므로, 리스트나 딕셔너리로 바꾸어 저장한다.
 
@@ -1220,9 +1220,10 @@ False
 2. Python Software Foundation, "codecs - Codec registry and base classes," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/codecs.html
 3. Python Software Foundation, "Built-in Types," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/stdtypes.html
 4. F. Yergeau, "UTF-8, a transformation format of ISO 10646," RFC 3629, Nov. 2003. https://www.rfc-editor.org/rfc/rfc3629
-5. Python Software Foundation, "Input and Output," *The Python Tutorial*, Python 3.13. https://docs.python.org/3.13/tutorial/inputoutput.html
-6. Python Software Foundation, "io - Core tools for working with streams," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/io.html
-7. W3C, "Portable Network Graphics (PNG) Specification (Third Edition)," W3C Recommendation, 2025. https://www.w3.org/TR/png-3/
-8. Python Software Foundation, "pathlib - Object-oriented filesystem paths," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/pathlib.html
-9. Python Software Foundation, "csv - CSV File Reading and Writing," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/csv.html
-10. Python Software Foundation, "json - JSON encoder and decoder," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/json.html
+5. Python Software Foundation, "What's new in Python 3.15," *Python 3.15 Documentation*. https://docs.python.org/3.15/whatsnew/3.15.html
+6. Python Software Foundation, "Input and Output," *The Python Tutorial*, Python 3.13. https://docs.python.org/3.13/tutorial/inputoutput.html
+7. Python Software Foundation, "io - Core tools for working with streams," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/io.html
+8. W3C, "Portable Network Graphics (PNG) Specification (Third Edition)," W3C Recommendation, 2025. https://www.w3.org/TR/png-3/
+9. Python Software Foundation, "pathlib - Object-oriented filesystem paths," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/pathlib.html
+10. Python Software Foundation, "csv - CSV File Reading and Writing," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/csv.html
+11. Python Software Foundation, "json - JSON encoder and decoder," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/json.html

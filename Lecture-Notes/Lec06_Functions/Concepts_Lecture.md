@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain the concept and advantages of functions, and define and call functions with the `def` statement
@@ -1060,7 +1060,7 @@ TypeError: show() missing 1 required positional argument: 'c'
 - **Line 14:** 1 goes into `a`, the remaining positional arguments 2 and 3 into `args`, `sep="/"` into `sep`, and `x=9`, which has no matching name, into `kw`.
 - **Line 16:** Only two values are unpacked, so there is no argument for the parameter `c`, and a `TypeError` occurs.
 
-> **Note:** Since Python 3.8, placing `/` in a parameter list makes the parameters before it accept only positional arguments [5]. In `def f(a, b, /, c):`, `a` and `b` cannot be passed as keyword arguments. This syntax does not exist in Python 3.7, and it often appears in the descriptions of built-in functions, as `help(len)` shows `len(obj, /)`.
+> **Note:** Since Python 3.8, placing `/` in a parameter list makes the parameters before it accept only positional arguments [5]. In `def f(a, b, /, c):`, `a` and `b` cannot be passed as keyword arguments. This notation often appears in the descriptions of built-in functions, as `help(len)` shows `len(obj, /)`.
 
 ---
 
@@ -1113,6 +1113,8 @@ print(sorted([-5, 2, -1, 4], key=lambda v: abs(v)))
 
 The second line calls a lambda function with the arguments 3 and 4 right after creating it. The built-in function `sorted()` on the third line returns a new sorted list and sorts by the result of the function given as `key`. Here it sorts by absolute value, giving the order $\vert -1 \vert = 1$, $\vert 2 \vert = 2$, $\vert 4 \vert = 4$, $\vert -5 \vert = 5$.
 
+> **Supplement:** **`map()` and `filter()`.** Besides `sorted()`, the built-in functions that take a function as an argument include `map()` and `filter()`. `map(function, list)` yields the results of applying the function to each element, and `filter(function, list)` yields only the elements for which the function's result is true, one at a time [6]. Both return not a list but an iterator, which yields values one at a time, so wrap them in `list()` to see the results all at once. For example, `list(map(lambda n: n * n, [1, 2, 3]))` is `[1, 4, 9]`, and `list(filter(lambda n: n % 2 == 0, [1, 2, 3, 4]))` is `[2, 4]`. The same work can be written with the list comprehensions of [Lecture 7, Section 5](../Lec07_Lists-and-Dictionaries/Concepts_Lecture.md#5-list-comprehensions), as in `[n * n for n in [1, 2, 3]]` and `[n for n in [1, 2, 3, 4] if n % 2 == 0]`, and the Python documentation also explains that `filter(function, iterable)` is equivalent to the expression `(item for item in iterable if function(item))` [6].
+
 > **Caution:** PEP 8 recommends using a `def` statement rather than assigning a lambda function to a variable to give it a name [1]. If a function needs a name, `def` is easier to read and the function name also appears in error messages. Also, naming the variable `sum` as in the example above hides the built-in function `sum()`.
 
 ---
@@ -1134,7 +1136,7 @@ flowchart TB
 
 *Figure 7. A package made of the modules a.py and b.py and the initialization file __init__.py*
 
-`__init__.py` is a file that marks the folder as a package and holds initialization code to run when the package is first imported. A folder without this file can also be imported in a special form called a namespace package, but an ordinary package contains this file [6]. Dividing a program into modules lets related functions be managed together in one file and lets a function written once be reused in several programs.
+`__init__.py` is a file that marks the folder as a package and holds initialization code to run when the package is first imported. A folder without this file can also be imported in a special form called a namespace package, but an ordinary package contains this file [7]. Dividing a program into modules lets related functions be managed together in one file and lets a function written once be reused in several programs.
 
 ### 8.2 Writing and Using a Module
 
@@ -1201,7 +1203,7 @@ The forms of the `import` statement can be summarized as follows.
 
 ### 8.3 How the import Statement Finds a Module
 
-When `import h` is executed, Python does the following in order [6].
+When `import h` is executed, Python does the following in order [7].
 
 1. **Checks whether the module has already been imported.** If the module was already imported in the same program, that module is reused and the steps below are skipped.
 2. **Looks for `h.py` on the module search path.** The search path is stored in a list called `sys.path`, and it is searched in the order of the folder containing the program file that was run (the current folder for the interactive shell), the folders specified in the environment variable `PYTHONPATH`, and the folders holding the standard library and installed third-party packages.
@@ -1214,7 +1216,7 @@ With the layout of Figure 8, running `python main.py` makes the `project/` folde
 
 ### 8.4 Running Directly Versus Being Imported
 
-The top-level code of a module is executed when it is imported. If one wants to keep code that tests the functions inside a module file, it is a problem if that code runs on every import. In this case one uses the variable `__name__`, created automatically for each module. `__name__` is `"__main__"` when the file is run directly and the module name when another file imports it [6].
+The top-level code of a module is executed when it is imported. If one wants to keep code that tests the functions inside a module file, it is a problem if that code runs on every import. In this case one uses the variable `__name__`, created automatically for each module. `__name__` is `"__main__"` when the file is run directly and the module name when another file imports it [7].
 
 `calc_mod.py`:
 
@@ -1440,4 +1442,5 @@ When run directly, `__name__` is `"__main__"`, so the test code in the `if` stat
 3. Python Software Foundation, "Execution model," *The Python Language Reference*, Python 3.13. https://docs.python.org/3.13/reference/executionmodel.html
 4. Python Software Foundation, "Classes," *The Python Tutorial*, Python 3.13. https://docs.python.org/3.13/tutorial/classes.html
 5. Python Software Foundation, "What's New In Python 3.8," *Python 3 Documentation*, Python 3.13. https://docs.python.org/3.13/whatsnew/3.8.html
-6. Python Software Foundation, "Modules," *The Python Tutorial*, Python 3.13. https://docs.python.org/3.13/tutorial/modules.html
+6. Python Software Foundation, "Built-in Functions," *The Python Standard Library*, Python 3.13. https://docs.python.org/3.13/library/functions.html
+7. Python Software Foundation, "Modules," *The Python Tutorial*, Python 3.13. https://docs.python.org/3.13/tutorial/modules.html

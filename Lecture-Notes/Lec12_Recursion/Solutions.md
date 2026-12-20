@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 ---
 
@@ -229,7 +229,7 @@ print(math.comb(20, 10))
 
 - **The rule for the number of calls:** Every base case returns 1, so the result $\binom{n}{k}$ equals the number of base-case calls. In the call tree, the calls that branch into two are one fewer than the base cases, so the total number of calls is $2\binom{n}{k} - 1$. $2 \times 10 - 1 = 19$ and $2 \times 184756 - 1 = 369511$, the same as the output. This is the same structure as the Fibonacci case of Section 4.2.
 - **The effect of memoization:** `comb_memo` computed only the 120 distinct `(n, k)` pairs and got the same answer. About 370,000 calls were reduced to 120.
-- **`math.comb`:** It agrees with the result of the standard function. `math.comb` was added in Python 3.8, so it is not available in 3.7.
+- **`math.comb`:** It agrees with the result of the standard function. `math.comb` is a function added in Python 3.8.
 
 ---
 

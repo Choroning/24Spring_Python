@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 ---
 
@@ -188,7 +188,7 @@ else:
 ```
 
 - **`item in items`:** `in` on a dictionary tests the keys, so it is `True` for the name of an item that is sold.
-- **`%s` formatting:** The `%` operator puts the entered name in place of `%s` in the string ([Lecture 3, Section 4.3](../Lec03_Data-Types/Concepts_Lecture.md#43-string-formatting)). The Korean particle depends on whether the preceding syllable has a final consonant, so it is written as `은(는)`.
+- **`%s` formatting:** The `%` operator puts the entered name in place of `%s` in the string ([Lecture 3, Section 4.4](../Lec03_Data-Types/Concepts_Lecture.md#44-the-format-method-and-printf-style-formatting)). The Korean particle depends on whether the preceding syllable has a final consonant, so it is written as `은(는)`.
 
 > **Note:** Instead of `if`-`else`, giving `get()` a default of 0, as in `print(items.get(item, 0))`, prints a stock of 0 for an item that is not sold. Choose one of the two approaches depending on whether an item with zero stock must be distinguished from an item that is not sold.
 

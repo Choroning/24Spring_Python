@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Define a subclass that extends an existing class through inheritance, and explain that attribute lookup proceeds from the object to the subclass and then to the superclass
@@ -579,7 +579,7 @@ True False
 - **`bool` and `int`:** The Boolean type is a subclass of the integer type [1]. Therefore `True` is an instance of `int` and `True + True` is 2.
 - **Tuples:** If the second argument is a tuple of classes, the result is true when the object is an instance of any one of them [2].
 
-> **Note:** Since Python 3.10, types joined by `|`, as in `isinstance(3.5, int | float)`, can also be used as the second argument [2]. In Python 3.7 this form raises a `TypeError`, so to check several classes at once, use the tuple form, which works in every version.
+> **Note:** Since Python 3.10, types joined by `|`, as in `isinstance(3.5, int | float)`, can also be used as the second argument, and the result is the same as with the tuple form `isinstance(3.5, (int, float))` [2]. Code that must also run on versions before 3.10 uses the tuple form.
 
 Code that checks kinds with `isinstance()` to choose what to do runs in the opposite direction from polymorphism. If the shape example of Section 3.1 were written as `if isinstance(s, Circle): ... elif isinstance(s, Rectangle): ...`, this `if` statement would have to be found and edited every time a new shape is added. Keep behavior that varies with the kind of object in each class's methods, and use `isinstance()` where the kind itself matters, such as validating a function's input.
 

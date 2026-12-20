@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain the problems that arise when related data are stored in several separate lists, and compare ways of bundling the data together
@@ -783,7 +783,7 @@ p = (3, 4)
 ```
 
 - **Default output:** An object of `Point`, which has no `__str__()`, is printed in the form `<__main__.Point object at 0x...>`. The hexadecimal number after `0x` is the identity of the object (the value of `id()`); in CPython, the standard implementation, it is the memory address of the object, so it may differ from run to run.
-- **`__str__()`:** Takes only `self` as a parameter and must return a string. Here `%` formatting ([Lecture 3, Section 4.3](../Lec03_Data-Types/Concepts_Lecture.md#43-string-formatting)) builds `'(3, 4)'`.
+- **`__str__()`:** Takes only `self` as a parameter and must return a string. Here `%` formatting ([Lecture 3, Section 4.4](../Lec03_Data-Types/Concepts_Lecture.md#44-the-format-method-and-printf-style-formatting)) builds `'(3, 4)'`.
 - **When it is called:** `print(p)`, `str(p)`, and `print("p =", p)` all call `__str__()` internally, so the same string is printed. Methods whose names have two underscores on each side, like `__init__()`, are **special methods** that Python calls automatically in particular situations.
 
 ### 6.4 `__repr__()` and `__str__()`
@@ -815,7 +815,7 @@ Point(3, 4)
 
 - **Line 11:** When the interactive shell shows the value of an expression, it uses `__repr__()`, so the result differs from `print(p)`.
 - **Line 15:** When a list is shown, the list represents its elements with `__repr__()`. If only `__str__()` were defined without `__repr__()`, the objects in the list would appear in the form `<__main__.Point object at 0x...>` of Section 6.3.
-- **Line 19:** A replacement field of an f-string (Lecture 3, Section 4.4) uses `__str__()`, and appending `!r` after the expression uses `__repr__()`.
+- **Line 19:** A replacement field of an f-string (Lecture 3, Section 4.3) uses `__str__()`, and appending `!r` after the expression uses `__repr__()`.
 
 If a class defines only `__repr__()` and not `__str__()`, the result of `__repr__()` is also used by `print()` and `str()` [4]. So if only one is to be defined, defining `__repr__()` covers both cases. Built-in types also distinguish the two representations, as `str()` of the string `"hi"` is `hi` while `repr()` is `'hi'` with quotes.
 

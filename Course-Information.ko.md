@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-16
+> **최종 수정일:** 2026-12-20
 
 ## 목차
 
@@ -90,7 +90,7 @@
 | 15주차 | 6/10, 6/13 | 재귀 | 기말고사(6/13) |
 | 16주차 | 6/17, 6/20 | 기말고사 | 수업 없음 |
 
-`Lec09`\~`Lec12`는 강의계획서에만 있고 수업에서 진행하지 않은 주제를 보충한 단원입니다.
+`Lec09`\~`Lec12`는 강의계획서에만 있고 수업에서 진행하지 않은 주제를 보충한 단원입니다. `Lec13`\~`Lec14`는 수업에서 다루지 않은 주제를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
 
 ---
 
@@ -103,4 +103,4 @@
 | 참고 도서 | 천인국, *두근두근 파이썬*. 파주: 생능출판사, 2017. |
 | 참고 도서 | 김성백, 김철민, 박찬정, *컴퓨팅 사고와 함께하는 파이썬 기초부터 인공지능 응용까지*. 연두에디션, 2019. |
 | 강의자료 | 교수자가 제공한 장별 슬라이드 PDF(CH0\~CH7)와 보충 자료(CH1_2 연산자, CH3_2 조건문_추가문제), 일부 주차의 녹화 강의 |
-| 보충 단원 참고 자료 | Python Software Foundation, *The Python Tutorial*, *The Python Language Reference*, *The Python Standard Library*, Python 3.13 (<https://docs.python.org/3.13/>) |
+| 보충 단원 참고 자료 | Python Software Foundation, *The Python Tutorial*, *The Python Language Reference*, *The Python Standard Library*, Python 3.13 (<https://docs.python.org/3.13/>); Python Software Foundation, "Time complexity of operations on built-in types," Python 3.15 (<https://docs.python.org/3.15/builtins/time-complexity.html>) |

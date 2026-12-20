@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 ---
 
@@ -81,7 +81,7 @@ If the boundary value 15 is entered, `15 >= 15` is true, so the user may watch.
 
 - **`t.penup()`, `t.pendown()`:** With the pen up, no line is drawn when the turtle moves; with the pen down, a line is drawn along the path.
 - **`t.goto(x, y)`:** Moves the turtle straight to the coordinates (x, y).
-- **Input:** `turtle.textinput()` returns a string, so it is converted to an integer with `int()` ([Lecture 3, Section 7.1](../Lec03_Data-Types/Concepts_Lecture.md#71-string-input)).
+- **Input:** `turtle.textinput()` returns a string, so it is converted to an integer with `int()` ([Lecture 3, Section 7](../Lec03_Data-Types/Concepts_Lecture.md#7-string-input-and-output-in-turtle-graphics)).
 - **Decision:** The three conditions for positive, zero, and negative cannot be true at the same time, so even checking them with three independent `if` statements executes exactly one.
 
 **Code:**
@@ -407,7 +407,7 @@ print("답은 %s입니다." % val)
 - **Line 2:** Sets one of 1-10 as the answer.
 - **Lines 4-5:** If the input is larger than the answer, that is, if the answer is smaller than the input, prints `입력 값보다 작습니다.` ("Smaller than your input."). The subject of the message is the answer.
 - **Lines 6-9:** If the input is smaller than the answer, prints that the answer is larger; if neither, prints that the guess is correct.
-- **Line 10:** Not indented, so it always reveals the answer ("The answer is ..."). `%d` may be used instead of `%s` ([Lecture 3, Section 4.3](../Lec03_Data-Types/Concepts_Lecture.md#43-string-formatting)).
+- **Line 10:** Not indented, so it always reveals the answer ("The answer is ..."). `%d` may be used instead of `%s` ([Lecture 3, Section 4.4](../Lec03_Data-Types/Concepts_Lecture.md#44-the-format-method-and-printf-style-formatting)).
 
 **Output:** The answer changes on every run. The following are three runs in which the answer was 4, 9, and 6.
 

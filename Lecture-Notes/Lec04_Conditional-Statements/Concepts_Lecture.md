@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Distinguish the three basic control structures of sequence, selection, and iteration, and represent them as flowcharts
@@ -684,7 +684,7 @@ For 85, `score >= 90` is false and `score >= 80` is true, so the grade is B. Rea
 C
 ```
 
-> **Note:** **The `match` statement.** Since Python 3.10, the `match` statement, which compares one value with several patterns in turn, can also be used [4]. It does not exist in Python 3.7 [7]; when `case` clauses such as `case "start":`, `case "stop" | "quit":`, and `case _:` are placed under `match command:`, only the block of the first pattern that `command` matches is executed, `|` means one of several patterns, and `_` means the remaining case that matches any value. If `command = "quit"`, the block of the second `case` is executed. `match` suits deciding which of a fixed set of candidates a value is, while `if-elif-else` statements suit comparisons of ranges such as the one above.
+> **Note:** **The `match` statement.** Since Python 3.10, the `match` statement, which compares one value with several patterns in turn, can also be used [4], [7]. When `case` clauses such as `case "start":`, `case "stop" | "quit":`, and `case _:` are placed under `match command:`, only the block of the first pattern that `command` matches is executed, `|` means one of several patterns, and `_` means the remaining case that matches any value. If `command = "quit"`, the block of the second `case` is executed. `match` suits deciding which of a fixed set of candidates a value is, while `if-elif-else` statements suit comparisons of ranges such as the one above.
 
 ### 5.3 Conditions That Are Complete and Nonoverlapping
 

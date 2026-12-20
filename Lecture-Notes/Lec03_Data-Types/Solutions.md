@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 ---
 
@@ -30,7 +30,7 @@
 - **Input:** `textinput()` returns the input name as a string, so it can be used in the concatenation directly without conversion.
 - **Greeting:** `"안녕하세요? " + s + "씨, 터틀 인사드립니다."` is the concatenation of three strings. `+` does not insert spaces, so the space after the question mark is put directly into the first string.
 - **Square:** The turtle starts at the origin (0, 0) facing right (east). `t.left(90)` turns the turtle 90 degrees to the left in place, and `t.forward(100)` moves it 100 in the direction it faces while drawing a line.
-- **Keeping the window:** `turtle.done()` on the last line keeps the drawing window from closing immediately even when the program is run from a command window ([Lecture 3, Section 7.2](Concepts_Lecture.md#72-string-output)).
+- **Keeping the window:** `turtle.done()` on the last line keeps the drawing window from closing immediately even when the program is run from a command window ([Lecture 2, Section 6](../Lec02_Getting-Started-with-Python/Concepts_Lecture.md#6-turtle-graphics)).
 
 **Code:**
 
@@ -108,7 +108,7 @@ print("내년이면", str(age+1), "이 되시는군요.")
 내년이면 22 이 되시는군요.
 ```
 
-> **Note:** The `str()` on line 9 is unnecessary, because `print()` converts the values it receives with commas to strings itself ([Lecture 3, Section 3.2](Concepts_Lecture.md#32-converting-numbers-to-strings)). To print a natural sentence without the space between `22` and `이`, use a format specifier ([Lecture 3, Section 4.3](Concepts_Lecture.md#43-string-formatting)). `age + 1` must be enclosed in parentheses so that the addition is computed before the `%` operation.
+> **Note:** The `str()` on line 9 is unnecessary, because `print()` converts the values it receives with commas to strings itself ([Lecture 3, Section 3.2](Concepts_Lecture.md#32-converting-numbers-to-strings)). To print a natural sentence without the space between `22` and `이`, use a format specifier ([Lecture 3, Section 4.4](Concepts_Lecture.md#44-the-format-method-and-printf-style-formatting)). `age + 1` must be enclosed in parentheses so that the addition is computed before the `%` operation.
 > ```python wide-ok
 > age = int(input("나이가 어떻게 되나요? "))
 > print("내년이면 %d살이 되시는군요." % (age + 1))

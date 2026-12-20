@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Distinguish syntax errors from exceptions, and read a traceback from the bottom up to find the kind of exception, where it occurred, and the call path
@@ -165,7 +165,7 @@ The `most recent call last` on the first line means "the most recent call comes 
 
 The place to fix the cause may not be the line where the exception was raised. The division on line 2 is not wrong in itself; the problem is line 9, which passed an empty list, or the design of `average()`, which did not prepare for an empty list. A traceback shows the path along which to trace back in search of the cause.
 
-> **Note:** Since Python 3.11, tracebacks mark the exact position of the expression with `^` and `~` below the failing line [3], and since 3.10, `NameError` and `AttributeError` show suggestions of similar names in the form `Did you mean: ...?`, and syntax errors have more specific messages such as `SyntaxError: expected ':'` [4]. In Python 3.7 the same errors appear without these markers, showing only the file, line number, source line, and error message, and syntax error messages are more general, as in `SyntaxError: invalid syntax`. Reading a traceback from the bottom up works the same way in every version.
+> **Note:** Since Python 3.11, tracebacks mark the exact position of the expression with `^` and `~` below the failing line [3], and since 3.10, `NameError` and `AttributeError` show suggestions of similar names in the form `Did you mean: ...?`, and syntax errors have more specific messages such as `SyntaxError: expected ':'` [4]. Tracebacks in earlier versions lack these markers and their syntax error messages are more general, as in `SyntaxError: invalid syntax`, but reading a traceback from the bottom up works the same way in every version.
 
 ### 1.4 Exception Objects
 
@@ -1336,7 +1336,7 @@ print("프로그램 계속")
 
 `suppress(FileNotFoundError)` is a context manager whose `__exit__()` returns true when that exception occurs in the block. When the second `unlink()` raised the exception, the rest of the block was skipped and execution went on after the `with` statement. As with every means of making exceptions disappear, use it only for specific exceptions for which continuing silently is known to be right [9].
 
-> **Note:** Since Python 3.11, adding an explanation to an exception object with `add_note(string)` makes the explanation appear below the last line of the traceback [3]. For example, when a `ValueError` occurs while interpreting each line of a file, the handler can call `e.add_note("파일의 2번째 줄: 'Lee 구십'")` and raise it again with `raise`, leaving in the traceback which line was the problem. The same version also added `ExceptionGroup`, which raises several exceptions at once, and `except*`, which handles them [3]. Python 3.7 has neither feature, so in 3.7 chain a new exception that carries the information with `from`, as in Section 5.4.
+> **Note:** Since Python 3.11, adding an explanation to an exception object with `add_note(string)` makes the explanation appear below the last line of the traceback [3]. For example, when a `ValueError` occurs while interpreting each line of a file, the handler can call `e.add_note("파일의 2번째 줄: 'Lee 구십'")` and raise it again with `raise`, leaving in the traceback which line was the problem. The same version also added `ExceptionGroup`, which raises several exceptions at once, and `except*`, which handles them [3]. In earlier versions, the same information is kept by chaining a new exception that carries it with `from`, as in Section 5.4.
 
 ### 7.4 The Order in Which Several Resources Are Cleaned Up
 

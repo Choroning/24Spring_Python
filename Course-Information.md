@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 ## Table of Contents
 
@@ -90,7 +90,7 @@
 | W15 | 6/10, 6/13 | Recursion | Final exam (6/13) |
 | W16 | 6/17, 6/20 | Final Exam | No class |
 
-`Lec09`-`Lec12` are supplementary units on topics that were only in the syllabus and were not taught in class.
+`Lec09`-`Lec12` are supplementary units on topics that were only in the syllabus and were not taught in class. `Lec13`-`Lec14` are supplementary units on topics that were not covered in class, so they do not correspond to any week of the progress table above.
 
 ---
 
@@ -103,4 +103,4 @@
 | Reference Book | I. Chun, *두근두근 파이썬*. Paju, South Korea: Life & Power Press, 2017. |
 | Reference Book | S. Kim, C. Kim, and C. Park, *컴퓨팅 사고와 함께하는 파이썬 기초부터 인공지능 응용까지*. Yeondu Edition, 2019. |
 | Lecture Slides | PDF slides for each chapter provided by the instructor (CH0-CH7), supplementary decks (CH1_2 연산자, CH3_2 조건문_추가문제), and recorded lectures for some weeks |
-| Supplementary-Unit Reference | Python Software Foundation, *The Python Tutorial*, *The Python Language Reference*, *The Python Standard Library*, Python 3.13 (<https://docs.python.org/3.13/>) |
+| Supplementary-Unit Reference | Python Software Foundation, *The Python Tutorial*, *The Python Language Reference*, *The Python Standard Library*, Python 3.13 (<https://docs.python.org/3.13/>); Python Software Foundation, "Time complexity of operations on built-in types," Python 3.15 (<https://docs.python.org/3.15/builtins/time-complexity.html>) |

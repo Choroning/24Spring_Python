@@ -24,7 +24,7 @@ This repository archives lecture notes and coursework for the Python course.
 
 - `Lecture-Notes/` holds lecture notes in the order of the lecture decks, and some units also hold exercises collected from the problems in the decks or written for the unit, with their solutions.
 - `Coursework/` holds the Python lab code written in class for each unit (`Lab04`-`Lab08`) with explanations, and the library reading room seat reservation program presented in a voluntary presentation.
-- Units follow the order of the lecture decks (`Lec01`-`Lec08`), and `Lec09`-`Lec12` are supplementary units on topics that were only in the syllabus and were not taught in class. Every document comes as an English (`.md`) and Korean (`.ko.md`) pair.
+- Units follow the order of the lecture decks (`Lec01`-`Lec08`), and `Lec09`-`Lec12` are supplementary units on topics that were only in the syllabus and were not taught in class. `Lec13`-`Lec14` are supplementary units on testing and debugging and on efficiency and complexity, which were not covered in class, so they do not correspond to any week of the progress table. Every document comes as an English (`.md`) and Korean (`.ko.md`) pair.
 
 > **🤖 Use of Generative AI Tools**
 > This repository uses [Claude Code](https://claude.ai/download) for documentation.

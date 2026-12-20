@@ -2,12 +2,12 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Distinguish Python's basic data types, integers, floats, and strings, and explain the difference between `is` and `==` using the facts that values are objects and variables are names that refer to objects
 > 2. Convert between strings and numbers with `int()`, `float()`, and `str()`, and explain the unlimited precision of integers, the rounding error of floats, and the behavior of `round()`
-> 3. Concatenate, repeat, and format strings with the `+`, `*`, and `%` operators, f-strings, and `format()`, and process strings with string methods
+> 3. Concatenate and repeat strings with the `+` and `*` operators, format strings with f-strings, `format()`, and the `%` operator, and process strings with string methods
 > 4. Extract characters and substrings from a string with indexing and slicing with a step, and represent special characters with escape sequences
 > 5. Read and write strings in turtle graphics with `textinput()` and `write()`
 > 6. Create a list, add elements with `append()`, and access elements by index
@@ -31,8 +31,8 @@
 - [4. String Operations](#4-string-operations)
   - [4.1 Concatenation](#41-concatenation)
   - [4.2 Repetition](#42-repetition)
-  - [4.3 String Formatting](#43-string-formatting)
-  - [4.4 f-Strings and format()](#44-f-strings-and-format)
+  - [4.3 String Formatting and f-Strings](#43-string-formatting-and-f-strings)
+  - [4.4 The format() Method and printf-Style Formatting](#44-the-format-method-and-printf-style-formatting)
   - [4.5 String Methods](#45-string-methods)
 - [5. Indexing and Slicing](#5-indexing-and-slicing)
   - [5.1 Indexes](#51-indexes)
@@ -41,8 +41,6 @@
   - [5.4 Slicing with a Step and the Rules of Slicing](#54-slicing-with-a-step-and-the-rules-of-slicing)
 - [6. Escape Sequences](#6-escape-sequences)
 - [7. String Input and Output in Turtle Graphics](#7-string-input-and-output-in-turtle-graphics)
-  - [7.1 String Input](#71-string-input)
-  - [7.2 String Output](#72-string-output)
 - [8. Lists](#8-lists)
   - [8.1 Creating a List](#81-creating-a-list)
   - [8.2 Adding Elements](#82-adding-elements)
@@ -229,7 +227,7 @@ False
 True
 ```
 
-`f"{2.675:.20f}"` is an f-string that prints 2.675 to 20 decimal places (Section 4.4). The value actually stored is 2.67499999999999982236..., slightly less than 2.675. Because of this, a comparison with `==` can give `False` even when calculation results look equal, so floats are compared with `math.isclose()`, which checks whether they are close enough rather than exactly equal [5].
+`f"{2.675:.20f}"` is an f-string that prints 2.675 to 20 decimal places (Section 4.3). The value actually stored is 2.67499999999999982236..., slightly less than 2.675. Because of this, a comparison with `==` can give `False` even when calculation results look equal, so floats are compared with `math.isclose()`, which checks whether they are close enough rather than exactly equal [5].
 
 There are several functions that convert a float to an integer or reduce its digits, and their results differ for negative numbers.
 
@@ -539,54 +537,20 @@ TypeError: can't multiply sequence by non-int of type 'float'
 - The order of the integer and the string does not matter, so `3 * "ab"` is also `'ababab'`. Multiplying by an integer of 0 or less gives the empty string `''`, which has no characters.
 - The repetition count must be an integer, so multiplying by the floating-point number 2.5 raises a `TypeError`.
 
-### 4.3 String Formatting
+### 4.3 String Formatting and f-Strings
 
-To insert the value of a variable into a string for output, use the `%` symbol. Creating a string by filling values into a fixed template in this way is called **string formatting**.
+It is often necessary to insert the value of a variable into a string for output. Creating a string by filling values into a fixed template in this way is called **string formatting**. Python has three ways of formatting, and among them the one that writes the expression right where its value goes is the **f-string**, a string literal prefixed with `f`. An f-string evaluates the expression written inside braces `{}` when it runs and puts the result in that position of the string [7]. The braces together with the expression inside them are called a replacement field.
 
 ```pycon wide-ok
 >>> price = 10000
->>> print("상품의 가격은 %s원입니다." % price)
+>>> name = "홍길동"
+>>> print(f"상품의 가격은 {price}원입니다.")
 상품의 가격은 10000원입니다.
-```
-
-`"상품의 가격은 %s원입니다."` ("The price of the product is %s won.") is a template that marks the place for a value with `%s`, and such a placeholder is called a **format specifier**. The `%` operator between the template and the value creates a new string in which the value of `price`, converted to a string, is placed at `%s`. Joining the number 10000 directly with `+` would require `str()` (Section 3.2), but `%s` converts the value to a string by itself. The main format specifiers are as follows [1].
-
-| Format Specifier | Meaning | Example | Result |
-|:-----|:-----|:-----|:-----|
-| `%s` | Inserts the value converted to a string | `"%s원" % 10000` | `'10000원'` |
-| `%d` | Inserts an integer in decimal | `"%d세" % 21` | `'21세'` |
-| `%f` | Inserts a floating-point number with 6 digits after the decimal point | `"%f" % 3.14` | `'3.140000'` |
-| `%.2f` | Inserts a floating-point number rounded to 2 digits after the decimal point | `"%.2f" % 3.14159` | `'3.14'` |
-| `%%` | Inserts the character `%` itself | `"%d%%" % 30` | `'30%'` |
-
-*Table 5. Main format specifiers*
-
-For several values, pass them in order inside parentheses, separated by commas. A collection of values grouped in parentheses is a data type called a tuple, which is covered in Lecture 7.
-
-```pycon wide-ok
->>> name = "홍길동"
->>> age = 21
->>> height = 175.5
->>> print("%s의 나이는 %d세, 키는 %.1fcm입니다." % (name, age, height))
-홍길동의 나이는 21세, 키는 175.5cm입니다.
-```
-
-> **Note:** Format specifiers such as `%d`, `%f`, and `%s` come from the `printf()` function of the C language, and the Python documentation calls this approach printf-style string formatting [1]. Since Python 3.6, formatted string literals (f-strings), which put `f` before the string and write expressions directly inside braces, can also be used [7]. `f"상품의 가격은 {price}원입니다."` creates the same string as the example above.
-
-### 4.4 f-Strings and format()
-
-Besides the `%` operator, Python has two more ways to format strings. An **f-string**, a string literal prefixed with `f`, evaluates the expression written inside braces `{}` when it runs and puts the result in that position of the string [7]. The braces together with the expression inside them are called a replacement field.
-
-```pycon wide-ok
->>> price = 10000
->>> name = "홍길동"
->>> f"상품의 가격은 {price}원입니다."
-'상품의 가격은 10000원입니다.'
 >>> f"{name}의 나이는 {20 + 1}세"
 '홍길동의 나이는 21세'
 ```
 
-As `{20 + 1}` in the second example shows, any expression, not only a variable, can be written inside the braces. How the value is inserted is set by placing a colon (`:`) after the expression and writing a format specification.
+The first example prints "The price of the product is 10000 won." Joining the number 10000 with `+` would require `str()` (Section 3.2), but a replacement field converts the value to a string by itself. As `{20 + 1}` in the second example shows, any expression, not only a variable, can be written inside the braces. How the value is inserted is set by placing a colon (`:`) after the expression and writing a format specification.
 
 ```pycon wide-ok
 >>> f"{3.14159:.2f}"
@@ -609,9 +573,13 @@ As `{20 + 1}` in the second example shows, any expression, not only a variable, 
 | `05d` | An integer in a width of 5, with empty places filled with 0 | `f"[{42:05d}]"` | `'[00042]'` |
 | `.1%` | Multiplied by 100, with `%` appended and 1 decimal place | `f"{0.256:.1%}"` | `'25.6%'` |
 
-*Table 6. Frequently used format specifications*
+*Table 5. Frequently used format specifications*
 
-`.2f` means the same as `%.2f` in Section 4.3, and the three spaces before `홍길동` in the result of `>6` appear because the three characters were placed at the right of a width of 6. The same format specifications are used with the `format()` method of strings. `format()` puts its arguments into the empty braces of the template in order, and the number or name inside the braces can also choose which argument to insert.
+The three spaces before `홍길동` in the result of `>6` appear because the three characters were placed at the right of a width of 6.
+
+### 4.4 The format() Method and printf-Style Formatting
+
+The same format specifications as in f-strings are used with the `format()` method of strings. `format()` puts its arguments into the empty braces of the template in order, and the number or name inside the braces can also choose which argument to insert.
 
 ```pycon wide-ok
 >>> "{}의 나이는 {}세".format(name, 21)
@@ -622,7 +590,22 @@ As `{20 + 1}` in the second example shows, any expression, not only a variable, 
 '홍길동님 10,000원'
 ```
 
-`"{1}, {0}"` inserts argument 1, `"b"`, first and argument 0, `"a"`, second. The three methods can produce the same results, but f-strings are easy to read because the expression is written right where its value goes, `format()` is convenient when a template is made in advance and filled in later, and `%` formatting uses the same notation as `printf()` in C. The Python documentation explains that `%` formatting is prone to common errors such as displaying tuples and dictionaries incorrectly, and that f-strings or `format()` may help avoid them [1].
+`"{1}, {0}"` inserts argument 1, `"b"`, first and argument 0, `"a"`, second. `format()` is convenient when a template is made in advance and filled in later.
+
+Existing code also contains many strings formatted with the `%` operator. When the places for values in a template are marked with **format specifiers** such as `%s`, `%d`, and `%.2f`, the `%` operator between the template and the values creates a new string with the values put in those places. This notation comes from the `printf()` function of the C language, and the Python documentation calls this approach printf-style string formatting [1].
+
+```pycon wide-ok
+>>> print("상품의 가격은 %s원입니다." % price)
+상품의 가격은 10000원입니다.
+>>> age = 21
+>>> height = 175.5
+>>> print("%s의 나이는 %d세, 키는 %.1fcm입니다." % (name, age, height))
+홍길동의 나이는 21세, 키는 175.5cm입니다.
+```
+
+`%s` inserts the value converted to a string, `%d` an integer in decimal, and `%.1f` a float rounded to 1 decimal place. The two notations correspond to each other, as the format specification `.2f` and the format specifier `%.2f` do, and the character `%` itself is written `%%` (`"%d%%" % 30` is `'30%'`). For several values, pass them in order inside parentheses, separated by commas. A collection of values grouped in parentheses is a data type called a tuple, which is covered in Lecture 7.
+
+The three methods can produce the same results, but f-strings are easy to read because the expression is written right where its value goes. The Python documentation explains that `%` formatting is prone to common errors such as displaying tuples and dictionaries incorrectly, and that f-strings or `format()` may help avoid them [1]. So new code uses f-strings, and it is enough to recognize `%` formatting when reading code written by others.
 
 Two mistakes are common in formatting.
 
@@ -656,7 +639,7 @@ A string has many functions that process it. A function attached to a particular
 | `startswith(p)`, `endswith(p)` | A Boolean telling whether the string starts or ends with `p` | `"hello".startswith("he")` | `True` |
 | `isdigit()` | A Boolean telling whether there is at least one character and all characters are digits | `"2024".isdigit()` | `True` |
 
-*Table 7. Frequently used string methods*
+*Table 6. Frequently used string methods*
 
 ```pycon
 >>> s = "  Hello, Python  "
@@ -849,9 +832,9 @@ Characters collected:          t   y   P  space  y   →  'tyP y'
 | Negative step | From right to left, with an omitted start meaning the last character | `s[::-1]` is `'nohtyP ytnoM'` |
 | Step of 0 | `ValueError` | `s[::0]` |
 
-*Table 8. Boundary rules of indexing and slicing*
+*Table 7. Boundary rules of indexing and slicing*
 
-Note the difference between the first two rows of Table 8. Indexing must take out one character, so it raises an error for a position that does not exist, but slicing collects the characters within a range, so it answers with an empty string when there is nothing to collect. That is why `s[12]` is an error while `s[12:13]` is `''`. Slicing always creates a new string and never changes the original.
+Note the difference between the first two rows of Table 7. Indexing must take out one character, so it raises an error for a position that does not exist, but slicing collects the characters within a range, so it answers with an empty string when there is nothing to collect. That is why `s[12]` is an error while `s[12:13]` is `''`. Slicing always creates a new string and never changes the original.
 
 ---
 
@@ -869,7 +852,7 @@ Characters that are hard to type directly into a string, such as a line break or
 | `\"` | The double quote itself |
 | `\'` | The single quote itself |
 
-*Table 9. Main escape sequences*
+*Table 8. Main escape sequences*
 
 ```pycon wide-ok
 >>> print("말 한마디로\n천 냥 빚을 갚는다")
@@ -888,7 +871,7 @@ He said "Hi"
 - Printing `\n` breaks the line at that point.
 - `\t` moves to the next tab stop.
 - A backslash marks the start of an escape sequence, so the backslash character itself is written twice, as in `\\`.
-- The escape sequences of Table 9 are written with two characters, but each is a single character, so `len("\n")` is 1.
+- The escape sequences of Table 8 are written with two characters, but each is a single character, so `len("\n")` is 1.
 
 > **Caution:** Writing a Windows path as a string with single backslashes creates unintended escape sequences. In `"C:\new\test"`, `\n` and `\t` are interpreted as a newline character and a tab character. Write each backslash twice, or put `r` before the quote to make a raw string, in which escape sequences are not interpreted [6].
 > ```pycon
@@ -907,47 +890,23 @@ He said "Hi"
 
 ## 7. String Input and Output in Turtle Graphics
 
-Turtle graphics is a facility that draws pictures by moving a turtle-shaped cursor on the screen, and Python provides it in the standard module `turtle` (Lecture 2). Strings can also be read and written in a turtle graphics window.
-
-### 7.1 String Input
-
-To read a string in turtle graphics, use `turtle.textinput()`. The module must first be loaded with `import turtle`.
+Turtle graphics is a facility that draws pictures by moving a turtle-shaped cursor on the screen, and Python provides it in the standard module `turtle` (Lecture 2). Strings can also be read and written in a turtle graphics window. `turtle.textinput(title, prompt)` opens an input dialog whose title is `title` and whose prompt is `prompt`, and when the user types and presses OK, it returns the input as a string. The turtle's `write()` writes the string given as its argument starting at the turtle's current position and extending to the right, and the turtle does not move after writing [9].
 
 ```python wide-ok
 import turtle
 t = turtle.Turtle()
 t.shape("turtle")
 s = turtle.textinput("", "이름을 입력하시오: ")
-```
-
-- **Line 1:** Loads the `turtle` module. A module is a file that collects functions and data and is covered in Lecture 6.
-- **Line 2:** Creates a turtle and stores it in the variable `t`. Commands are then given to `t`, as in `t.forward(100)`.
-- **Line 3:** Changes the shape of the cursor to a turtle. The default shape is an arrow.
-- **Line 4:** `textinput(title, prompt)` opens an input dialog. The first argument is the title of the dialog, and the second is the prompt shown inside it ("Enter your name: "). This example gives the empty string `""` as the title. When the user types and presses OK, the input is returned as a string and stored in `s` [9].
-
-![Figure 7. Input dialog opened by textinput()](../../images/Lec03_p13.png)
-
-*Figure 7. Input dialog opened by textinput()*
-
-Like `input()`, `textinput()` always returns a string, so to compute with a number, convert it with `int()` or `float()` (Section 3.1).
-
-> **Caution:** If the user presses Cancel, `textinput()` returns `None`, a special value meaning no value, instead of a string [9]. Concatenating a string to this value with `+` raises a `TypeError`.
-
-### 7.2 String Output
-
-To write a string in the turtle graphics window, use the turtle's `write()`.
-
-```python wide-ok
 t.write("안녕하세요? 터틀 인사드립니다.")
 ```
 
-`write()` writes the string given as its argument at the turtle's current position. By default the string starts at the turtle's position and extends to the right, and the turtle does not move after writing [9]. In the following figure, the string ("Hello? The turtle greets you.") starts at the lower right corner of the square, where the turtle is, and extends to the right.
+Lines 1-3 load the `turtle` module (Lecture 6), create a turtle and store it in `t`, and change the shape of the cursor from the default arrow to a turtle. Line 4 opens a dialog with no title and only the prompt ("Enter your name: ") and stores the entered string in `s`, and line 5 writes a greeting ("Hello? The turtle greets you.") at the turtle's position. In the following figure, the string starts at the lower right corner of the square, where the turtle is, and extends to the right.
 
-![Figure 8. String written with write() in the turtle graphics window](../../images/Lec03_p14.png)
+![Figure 7. String written with write() in the turtle graphics window](../../images/Lec03_p14.png)
 
-*Figure 8. String written with write() in the turtle graphics window*
+*Figure 7. String written with write() in the turtle graphics window*
 
-> **Caution:** If a turtle graphics program is run from a command window with `python3 filename.py` instead of from IDLE, the drawing window closes as soon as the program ends. Placing `turtle.done()` on the last line of the program keeps the window open until the user closes it [9].
+Like `input()`, `textinput()` always returns a string, so to compute with a number, convert it with `int()` or `float()` (Section 3.1). If the user presses Cancel, `textinput()` returns `None`, a special value meaning no value, instead of a string, so concatenating a string to this value with `+` raises a `TypeError` [9].
 
 ---
 
@@ -969,7 +928,7 @@ The variable `slist` refers to the whole list of four elements (English, mathema
 |:-----|:-----|:-----|:-----|:-----|
 | Element | `'영어'` | `'수학'` | `'사회'` | `'과학'` |
 
-*Table 10. Indexes and elements of the list slist*
+*Table 9. Indexes and elements of the list slist*
 
 A single list can also hold values of different data types together.
 
@@ -1095,8 +1054,8 @@ print(slist[0])
 | String | A sequence of characters enclosed in double or single quotes; the opening and closing quotes must be of the same kind. |
 | Type conversion | `int()` and `float()` convert strings to numbers, `str()` converts numbers to strings, and the result of `input()` is always a string. |
 | Concatenation and repetition | `+` between strings joins them, `*` on a string and an integer repeats the string, and `+` between a string and a number is a `TypeError`. |
-| String formatting | The `%` operator fills values into a template containing format specifiers such as `%s`, `%d`, and `%.2f`. |
-| f-strings and `format()` | `f"{expression:format spec}"` evaluates the expression at run time and inserts it, `format()` inserts its arguments into the braces of a template in order, and both use format specifications such as `.2f`, `,`, and `>6`. |
+| String formatting and f-strings | Formatting fills values into a template to make a string, and `f"{expression:format spec}"` evaluates the expression at run time, inserts it, and shapes it with format specifications such as `.2f`, `,`, and `>6`. |
+| `format()` and `%` formatting | `format()` inserts its arguments into the braces of a template in order, and the `%` operator fills values into a template containing format specifiers such as `%s`, `%d`, and `%.2f`. |
 | String methods | `upper()`, `strip()`, `split()`, `join()`, `replace()`, `find()`, and others return new results without changing the original string, so the result must be assigned. |
 | Indexing | Indexes start at 0, negative indexes count from the end, and `-1` is the last character. |
 | Slicing | `s[start:end]` runs from `start` to `end - 1`; the character at the end index is not included. |
